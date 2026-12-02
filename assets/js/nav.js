@@ -554,3 +554,34 @@
   addEventListener('scroll', cache, { passive: true });
   addEventListener('keydown', function (e) { if (e.key === 'Escape') cache(); });
 })();
+
+/* Images en cours de chargement : un petit message et une barre animée occupent la place
+   au lieu d'un espace vide. N'apparaît que si l'image met plus d'un quart de seconde. */
+(function () {
+  'use strict';
+  function suit(img) {
+    if (img.dataset.chargeVu) return;
+    img.dataset.chargeVu = '1';
+    if (img.complete && img.naturalWidth) return;
+    function fini() { img.classList.remove('img-charge'); }
+    img.addEventListener('load', fini);
+    img.addEventListener('error', fini);
+    setTimeout(function () {
+      if (img.complete && img.naturalWidth) return;
+      var r = img.getBoundingClientRect();
+      if (r.width && r.width < 60) return;
+      img.classList.add('img-charge');
+    }, 250);
+  }
+  function tout(racine) { (racine.querySelectorAll ? racine.querySelectorAll('img') : []).forEach(suit); }
+  function demarre() {
+    tout(document);
+    new MutationObserver(function (ms) {
+      ms.forEach(function (m) {
+        m.addedNodes.forEach(function (n) { if (n.nodeType === 1) { if (n.tagName === 'IMG') suit(n); else tout(n); } });
+        if (m.type === 'attributes' && m.target.tagName === 'IMG') { delete m.target.dataset.chargeVu; m.target.classList.remove('img-charge'); suit(m.target); }
+      });
+    }).observe(document.documentElement, { childList: true, subtree: true, attributes: true, attributeFilter: ['src', 'srcset'] });
+  }
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', demarre); else demarre();
+})();

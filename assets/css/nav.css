@@ -335,16 +335,20 @@
 /* ══ Frise en fer forgé, commune à toutes les pages (comme sur les affiches) ══
    La tuile (ferronnerie.svg) fait 3 travées : croix de Lorraine et alérion alternent tous les 420 u.
    - une croix de Lorraine au centre de la page ;
-   - un nombre impair de colonnes : la frise s'arrête entre deux motifs, aucun n'est coupé au bord ;
+   - la frise court d'un bord à l'autre de la page ;
    - recadrée sous la rangée de quadrilobes, sans les pieds ni la poussière du dessin d'origine. */
 html body .ferronnerie {
   --fer-h: clamp(68px, 8vw, 104px);
   --fer-col: calc(var(--fer-h) * 420 / 1170);
   display: block; height: var(--fer-h);
   width: 100%;
-  width: calc(round(down, 100% + var(--fer-col), 2 * var(--fer-col)) - var(--fer-col));
   margin-top: 2.5rem; margin-left: auto; margin-right: auto;
   color: #4a1518; background: currentColor; opacity: .55;
   -webkit-mask: url(/assets/ornements/ferronnerie.svg?v=2) calc(50% + var(--fer-col)) 0 / auto 100% repeat-x;
           mask: url(/assets/ornements/ferronnerie.svg?v=2) calc(50% + var(--fer-col)) 0 / auto 100% repeat-x;
+}
+
+/* ══ Image en cours de chargement (posé par nav.js) ══ */
+img.img-charge {
+  background: #efe9e0 url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 240 44'%3E%3Ctext x='120' y='17' text-anchor='middle' font-family='Helvetica Neue,Helvetica,Arial,sans-serif' font-size='12' fill='%234a1518' fill-opacity='.8'%3EChargement du contenu en cours%3C/text%3E%3Crect x='50' y='28' width='140' height='3' rx='1.5' fill='%234a1518' fill-opacity='.15'/%3E%3Crect x='50' y='28' width='42' height='3' rx='1.5' fill='%234a1518' fill-opacity='.75'%3E%3Canimate attributeName='x' values='50;148;50' dur='1.6s' repeatCount='indefinite'/%3E%3C/rect%3E%3C/svg%3E") center / min(300px, 86%) auto no-repeat;
 }

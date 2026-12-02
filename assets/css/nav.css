@@ -336,7 +336,8 @@
    La tuile (ferronnerie.svg) fait 3 travées : croix de Lorraine et alérion alternent tous les 420 u.
    - une croix de Lorraine au centre de la page ;
    - la frise court d'un bord à l'autre de la page ;
-   - recadrée sous la rangée de quadrilobes, sans les pieds ni la poussière du dessin d'origine. */
+   - recadrée sous la rangée de quadrilobes, sans les pieds ni la poussière du dessin d'origine ;
+   - le dessin d'origine penche : la tuile est redressée par bandes pour que ses deux bords se raccordent. */
 html body .ferronnerie {
   --fer-h: clamp(68px, 8vw, 104px);
   --fer-col: calc(var(--fer-h) * 420 / 1170);
@@ -344,8 +345,8 @@ html body .ferronnerie {
   width: 100%;
   margin-top: 2.5rem; margin-left: auto; margin-right: auto;
   color: #4a1518; background: currentColor; opacity: .55;
-  -webkit-mask: url(/assets/ornements/ferronnerie.svg?v=2) calc(50% + var(--fer-col)) 0 / auto 100% repeat-x;
-          mask: url(/assets/ornements/ferronnerie.svg?v=2) calc(50% + var(--fer-col)) 0 / auto 100% repeat-x;
+  -webkit-mask: url(/assets/ornements/ferronnerie.svg?v=3) calc(50% + var(--fer-col)) 0 / auto 100% repeat-x;
+          mask: url(/assets/ornements/ferronnerie.svg?v=3) calc(50% + var(--fer-col)) 0 / auto 100% repeat-x;
 }
 
 /* ══ Image en cours de chargement (posé par nav.js) ══ */

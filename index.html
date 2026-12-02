@@ -87,8 +87,8 @@
   .entete .rosace { width: 42px; height: 42px; margin: 0 auto .5rem; }
   .entete small { display: block; font-size: .8rem; letter-spacing: .3em; text-transform: uppercase; opacity: .85; }
   .badge { position: absolute; left: 50%; bottom: 7vh; font-weight: 600; font-size: .95rem !important; translate: -50% 0; display: flex; flex-direction: column; align-items: center; gap: .4rem; color: var(--blanc); font-size: .78rem; letter-spacing: .3em; text-transform: uppercase; transition: opacity .3s; }
-  .badge svg { animation: descend 2s ease-in-out infinite; }
-  @keyframes descend { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(8px); } }
+  .badge svg { animation: fleche-rebond 2s ease-in-out infinite; }
+  @keyframes fleche-rebond { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(8px); } }
   /* Grand titre qui monte d'une ligne, coupé en bas comme un mot gravé qui sort du sol */
   .titre { position: absolute; left: 0; right: 0; bottom: 8vh; text-align: center; color: var(--blanc); pointer-events: none; }
   .titre .fente { display: block; overflow: hidden; padding-top: .1em; }

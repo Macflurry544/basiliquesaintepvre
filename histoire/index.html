@@ -186,7 +186,7 @@
     .q-acte[open] .q-acte-c { animation: volet .4s ease; }
     @keyframes volet { from { opacity: 0; translate: 0 -6px; } }
 
-    /* III · Le concours */
+    /* III — Le concours */
     .q-intro { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: clamp(2rem, 5vw, 5rem); align-items: end; margin-bottom: clamp(2.6rem, 5vw, 4rem); }
     .q-intro .argument { margin: 0; }
     .q-facades { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1.4rem; margin: 0 0 clamp(3rem, 6vw, 4.5rem); }
@@ -195,7 +195,15 @@
     .q-facades .f-dessin { padding: 22px 22px 0; background: var(--papier); border-bottom: 1px solid var(--filet); }
     .q-facades figcaption { padding: 1.1rem 1.3rem 1.4rem; font-size: 1rem; line-height: 1.5; color: var(--gris); }
     .q-facades figcaption b { display: block; margin-bottom: .4rem; font: 500 1.35rem/1.05 var(--titre); letter-spacing: -.03em; text-transform: uppercase; color: var(--navy); }
-    .q-recit { max-width: 760px; }
+    .q-recit { max-width: none; }
+    /* Le récit du concours : les quatre parties dépliées, côte à côte sur toute la largeur */
+    .q-parties { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 2.4rem clamp(1.4rem, 2.4vw, 2.6rem); }
+    .q-partie { font-size: 1rem; line-height: 1.6; }
+    .q-partie blockquote { font-size: 1.05rem; }
+    @media (max-width: 1100px) { .q-parties { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+    .q-partie { padding-top: 1.4rem; border-top: 2px solid currentColor; }
+    .q-partie h3 { margin: 0 0 1rem; font: 500 clamp(1.6rem, 2.6vw, 2.2rem)/1.08 var(--titre); letter-spacing: -.03em; color: var(--bordeaux); }
+    .q-partie p:last-child { margin-bottom: 0; }
     .q-recit p { margin: 0 0 1.1em; }
     .q-recit blockquote { margin: 1.6rem 0; padding-left: 1.2rem; border-left: 3px solid var(--bordeaux); font-style: italic; font-size: 1.15rem; line-height: 1.5; }
     .q-recit blockquote cite { display: block; margin-top: .5rem; font: 400 .78rem/1.4 var(--titre); font-style: normal; letter-spacing: .12em; text-transform: uppercase; opacity: .7; }
@@ -205,7 +213,7 @@
     .q-camps h4 { margin: 0 0 .7rem; font: 600 .8rem/1.3 var(--titre); letter-spacing: .16em; text-transform: uppercase; opacity: .85; }
     .q-camps p { margin: 0; font-size: 1.02rem; line-height: 1.55; }
     .q-note { font-size: .98rem; opacity: .85; }
-    .q-sources { margin-top: 2.4rem; max-width: 760px; font-size: .88rem; line-height: 1.55; opacity: .7; }
+    .q-sources { margin-top: 2.4rem; font-size: .88rem; line-height: 1.55; opacity: .7; }
 
     /* Sources, cul-de-lampe, pied de page */
     .sources-a { max-width: 740px; margin: 4rem auto 0; padding: 0 max(22px, env(safe-area-inset-left, 0px)); list-style: none; font-size: .92rem; line-height: 1.6; color: var(--gris); }
@@ -244,7 +252,7 @@
       .visuel.planche { max-width: 300px; }
       .q-facades { grid-template-columns: 1fr 1fr; }
       .q-facades figure:last-child { grid-column: 1 / -1; }
-      .q-camps { grid-template-columns: 1fr; }
+      .q-camps, .q-parties { grid-template-columns: 1fr; }
     }
     @media (max-width: 560px) {
       body { font-size: 18px; }
@@ -312,16 +320,16 @@
             <p>René II, duc de Lorraine, <strong>défait Charles le Téméraire</strong> sous les murs de la ville. Sa statue équestre, œuvre du jeune Nancéien <a class="lien-perso" href="/personnages/#schiff">Mathias Schiff</a>, coulée en fonte par la maison Daubrée et offerte par <a class="lien-perso" href="/personnages/#trouillet">Mgr Trouillet</a>, domine depuis les années 1880 la fontaine dessinée par l’architecte Cuny, face à la basilique.</p>
           </li>
         </ol>
-        <figure class="planche"><img src="/assets/img/cartes/place-1850.webp" loading="lazy" alt="La place Saint-Epvre vers 1850, avec l’église gothique du XVᵉ siècle" data-leg="La place Saint-Epvre vers 1850, d’après J.-J. Thorelle · Bibliothèque de Nancy, domaine public"><figcaption><b>La place vers 1850</b>L’église du XVᵉ siècle, d’après J.-J. Thorelle. Bibliothèque de Nancy, domaine public</figcaption></figure>
+        <figure class="planche"><img src="/assets/img/cartes/place-1850.webp" loading="lazy" alt="La place Saint-Epvre vers 1850, avec l’église gothique du XVᵉ siècle" data-leg="La place Saint-Epvre vers 1850, d’après J.-J. Thorelle — Bibliothèque de Nancy, domaine public"><figcaption><b>La place vers 1850</b>L’église du XVᵉ siècle, d’après J.-J. Thorelle. Bibliothèque de Nancy, domaine public</figcaption></figure>
       </div>
     </div>
   </section>
-  <figure class="photo-large"><img src="/assets/img/cartes/chantier-1864-1871.webp" alt="Le chantier de la nouvelle église, la vieille tour encore debout" loading="lazy" data-leg="Le chantier, 1864 – 1871 · Bibliothèque municipale de Nancy (Limédia), domaine public"><figcaption>Le chantier entre 1864 et 1871 : la vieille tour est encore debout à côté des échafaudages. Bibliothèque municipale de Nancy (Limédia), domaine public</figcaption></figure>
+  <figure class="photo-large"><img src="/assets/img/cartes/chantier-1864-1871.webp" alt="Le chantier de la nouvelle église, la vieille tour encore debout" loading="lazy" data-leg="Le chantier, 1864 – 1871 — Bibliothèque municipale de Nancy (Limédia), domaine public"><figcaption>Le chantier entre 1864 et 1871 : la vieille tour est encore debout à côté des échafaudages. Bibliothèque municipale de Nancy (Limédia), domaine public</figcaption></figure>
 
   <section class="bande b-bordeaux" id="reconstruction">
     <div class="sep apparait" aria-hidden="true"><div class="ouv-filet"><span class="orn" style="--src:url(/assets/ornements/rosace-p.svg?v=2)"></span></div></div>
     <div class="bande-grille">
-      <figure class="visuel planche"><img src="/assets/img/biblio/morey.jpg" alt="Le projet de façade de Prosper Morey" data-leg="Le projet de Prosper Morey, 1862-1864 · Wikimedia Commons, domaine public"><figcaption><b>Le projet de <a class="lien-perso" href="/personnages/#morey">Prosper Morey</a></b>1862 – 1864</figcaption></figure>
+      <figure class="visuel planche"><img src="/assets/img/biblio/morey.jpg" alt="Le projet de façade de Prosper Morey" data-leg="Le projet de Prosper Morey, 1862-1864 — Wikimedia Commons, domaine public"><figcaption><b>Le projet de <a class="lien-perso" href="/personnages/#morey">Prosper Morey</a></b>1862 – 1864</figcaption></figure>
       <div class="bande-texte">
         <span class="b-num">II</span>
         <h2 id="t-reconstruction">La grande reconstruction</h2>
@@ -397,36 +405,38 @@
           <span class="b-num">III</span>
           <h2 id="t-concours">Le concours</h2>
         </div>
-        <p class="argument">1862 – 1891 · La basilique a failli ne jamais ressembler à ce que vous voyez. Voici l’histoire du concours, racontée par ses deux camps.</p>
+        <p class="argument">1862 – 1891 — La basilique a failli ne jamais ressembler à ce que vous voyez. Voici l’histoire du concours, racontée par ses deux camps.</p>
       </div>
       <div class="q-facades">
-        <figure><div class="f-dessin"><span class="orn" style="--src:url(/assets/ornements/architecture/premier-projet-morey.svg?v=1);aspect-ratio:853 / 1317" role="img" aria-label="Le premier projet de Prosper Morey, avec la vieille tour conservée"></span></div><figcaption><b>N° 5 · Morey</b>« Fais ce que dois, advienne que pourra ». La vieille tour est conservée, coiffée de machicoulis.</figcaption></figure>
-        <figure><div class="f-dessin"><span class="orn" style="--src:url(/assets/ornements/architecture/projet-gigout.svg?v=1);aspect-ratio:1085 / 1837" role="img" aria-label="Le projet lauréat de Léopold Gigout, à deux flèches"></span></div><figcaption><b>N° 6 · Gigout, 1ᵉʳ prix</b>« Seigneur, j’ai aimé la beauté de votre maison ». Deux flèches, cinq nefs, un plan en croix de Lorraine.</figcaption></figure>
-        <figure><div class="f-dessin"><span class="orn" style="--src:url(/assets/ornements/facade.svg?v=1);aspect-ratio:1253 / 1976" role="img" aria-label="La façade réellement construite, par Morey"></span></div><figcaption><b>Construite · Morey</b>Une seule tour, la vieille tour abattue : le projet revu après le concours.</figcaption></figure>
+        <figure><div class="f-dessin"><span class="orn" style="--src:url(/assets/ornements/architecture/premier-projet-morey.svg?v=1);aspect-ratio:853 / 1317" role="img" aria-label="Le premier projet de Prosper Morey, avec la vieille tour conservée"></span></div><figcaption><b>N° 5 – Morey</b>« Fais ce que dois, advienne que pourra ». La vieille tour est conservée, coiffée de machicoulis.</figcaption></figure>
+        <figure><div class="f-dessin"><span class="orn" style="--src:url(/assets/ornements/architecture/projet-gigout.svg?v=1);aspect-ratio:1085 / 1837" role="img" aria-label="Le projet lauréat de Léopold Gigout, à deux flèches"></span></div><figcaption><b>N° 6 – Gigout, 1ᵉʳ prix</b>« Seigneur, j’ai aimé la beauté de votre maison ». Deux flèches, cinq nefs, un plan en croix de Lorraine.</figcaption></figure>
+        <figure><div class="f-dessin"><span class="orn" style="--src:url(/assets/ornements/facade.svg?v=1);aspect-ratio:1253 / 1976" role="img" aria-label="La façade réellement construite, par Morey"></span></div><figcaption><b>Construite – Morey</b>Une seule tour, la vieille tour abattue : le projet revu après le concours.</figcaption></figure>
       </div>
       <div class="q-recit">
-        <details class="q-acte"><summary><span>Acte I</span>Un concours ouvert à tous… ou presque</summary><div class="q-acte-c">
+        <div class="q-parties">
+        <article class="q-partie"><h3>Un concours ouvert à tous… ou presque</h3>
         <p>Le 31 janvier 1862, le maire, le baron Buquet, ouvre un concours public : l’opinion l’exige. Le programme fixe une dépense de 500 000 à 600 000 francs et demande, « autant que possible », de conserver la vieille tour. Mais son article VI réserve à la Ville le droit de faire exécuter le projet de son choix « par l’architecte de son choix ».</p>
         <p>Prosper Morey, architecte de la ville et prix de Rome, travaille au sujet depuis des années : Gigout signale dans les archives de la mairie un plan de sa main daté de 1855. Il expose son projet, le n° 5. Le 30 avril, vers quatre heures, la veille de la clôture, arrive le n° 6, déposé par un jeune garçon qui refuse de dire d’où il vient. Selon Gigout, Morey, « atterré », demande dès le lendemain à se retirer du concours.</p>
         <blockquote>« Le plan qui porte le n° 1 ne mérite que l’oubli. » <cite>L’Impartial, 9 mai 1862, ouvrant sa revue des neuf projets</cite></blockquote>
         <p>La presse nancéienne ne retient que deux projets sérieux, les n° 5 et 6. Elle admire chez le n° 6 l’emploi du terrain : « pas un pouce de terrain n’a été perdu ».</p>
-        </div></details>
+        </article>
 
-        <details class="q-acte"><summary><span>Acte II</span>Le jury parisien</summary><div class="q-acte-c">
+        <article class="q-partie"><h3>Le jury parisien</h3>
         <p>Le Conseil des bâtiments civils, à Paris, classe premier le n° 6, celui de Léopold Gigout, vingt-cinq ans, devant le n° 8 et le n° 3 de Toussaint. Mais il juge les trois projets « assez faibles ». La Ville lui a aussi soumis le projet de Morey, que celui-ci avait retiré, et le conseil le trouve « bien conçu, dans d’excellentes proportions, d’un très heureux effet ».</p>
         <p>Gigout, lui, accuse : un « grand personnage » serait venu à Paris convaincre le jury, et le projet envoyé n’était plus celui exposé à Nancy, mais une version « revue, corrigée », débarrassée de la vieille tour.</p>
-        </div></details>
+        </article>
 
-        <details class="q-acte"><summary><span>Acte III</span>Le conseil municipal tranche</summary><div class="q-acte-c">
+        <article class="q-partie"><h3>Le conseil municipal tranche</h3>
         <p>Le 19 août 1862, en pleines vacances, le conseil municipal confie les travaux à Morey, à l’unanimité. Gigout l’apprend en octobre. Le 13 octobre, une lettre du maire lui annonce sa médaille d’or et sa prime de 2 000 francs, sans un mot de regret. On lui remet la médaille à la mairie, et les 2 000 francs à la Recette générale.</p>
         <blockquote>« Si M. Morey veut bâtir une église il fera bien d’aller en voir. » <cite>Viollet-le-Duc sur le projet exposé au Salon de 1863, Moniteur universel, 10 juin 1863, cité par Gigout</cite></blockquote>
-        </div></details>
+        </article>
 
-        <details class="q-acte"><summary><span>Épilogue</span>La découverte de Bonsecours</summary><div class="q-acte-c">
+        <article class="q-partie"><h3>La découverte de Bonsecours</h3>
         <p>Vingt-cinq ans plus tard, en voyage en Normandie, Gigout monte à Notre-Dame de Bonsecours, au-dessus de Rouen. C’est son fils qui l’appelle le premier. Devant la façade, il croit rêver : « le Portail, un peu réduit, mais tout entier et très au complet de l’Église Saint-Epvre ». Mêmes gâbles sur les trois portes, même rosace, même flèche octogonale ajourée.</p>
         <p>Bonsecours, œuvre de l’architecte rouennais <a class="lien-perso" href="/personnages/#barthelemy">Jacques-Eugène Barthélémy</a>, avait été commencée en 1840, bien avant Saint-Epvre. En juin 1891, cinq ans après la mort de Morey, Gigout publie <em>La Vérité sur la reconstruction de la basilique de St-Epvre</em> : 205 pages où il accuse son rival de plagiat et dresse une liste de cinquante défauts de l’édifice.</p>
         <blockquote>« Mieux vaut rester petit et ignoré, mais constamment digne, que d’être grand en entachant son honneur ! » <cite>Léopold Gigout, conclusion de La Vérité…, 1891</cite></blockquote>
-        </div></details>
+        </article>
+        </div>
 
         <div class="q-camps">
           <div><h4>Ce que dit la monographie (1890)</h4><p>Morey se retire du concours ; le jury juge les projets primés faibles mais admire le n° 5, que le conseil adopte à l’unanimité. Pas un mot sur Bonsecours.</p></div>
@@ -437,7 +447,7 @@
       <p class="q-sources">Sources : Léopold Gigout, <em>La Vérité sur la reconstruction de la basilique de St-Epvre à Nancy</em>, Nancy, R. Vagner, 1891, chap. II et III, <a href="https://gallica.bnf.fr/ark:/12148/bpt6k9625291w" target="_blank" rel="noopener">Gallica ↗</a> ; <em>Monographie de l’église Saint-Epvre</em>, 1890, p. 32-33, <a href="https://archive.org/details/gri_33125013356007/page/n51/mode/1up" target="_blank" rel="noopener">Internet Archive ↗</a>. Les dessins des projets n° 5 et 6 sont vectorisés d’après les vignettes de la monographie.</p>
     </div>
   </section>
-  <figure class="photo-large"><img src="/assets/img/cartes/cp-00075.webp" alt="Dégâts causés à l’église Saint-Epvre par les bombes du zeppelin, décembre 1914" loading="lazy" data-leg="Dégâts après les bombes du zeppelin, décembre 1914 · Bibliothèques de Nancy, P-FG-CP-00075, domaine public"><figcaption>Les dégâts après les bombes du zeppelin, décembre 1914. Bibliothèques de Nancy, P-FG-CP-00075, domaine public</figcaption></figure>
+  <figure class="photo-large"><img src="/assets/img/cartes/cp-00075.webp" alt="Dégâts causés à l’église Saint-Epvre par les bombes du zeppelin, décembre 1914" loading="lazy" data-leg="Dégâts après les bombes du zeppelin, décembre 1914 — Bibliothèques de Nancy, P-FG-CP-00075, domaine public"><figcaption>Les dégâts après les bombes du zeppelin, décembre 1914. Bibliothèques de Nancy, P-FG-CP-00075, domaine public</figcaption></figure>
 
   <section class="bande b-navy" id="xxe-siecle">
     <div class="sep apparait" aria-hidden="true"><div class="ouv-filet"><span class="orn" style="--src:url(/assets/ornements/rosace-p.svg?v=2)"></span></div></div>

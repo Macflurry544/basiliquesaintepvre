@@ -80,7 +80,9 @@
   .vis-fond { position: absolute; inset: -2%; background: center 55% / cover no-repeat; opacity: 0; transform: scale(1.06); filter: contrast(1.06); transition: opacity 1.1s ease, transform 6s ease; }
   .vis-fond.on { opacity: 1; transform: scale(1); }
   .vis-voile { position: absolute; inset: 0; background: rgba(24,18,20,.32); }
-  .vis-med { position: absolute; width: calc(var(--t) * 1.35); height: calc(var(--t) * 1.35); translate: -50% -50%; border-radius: 50%; overflow: hidden; border: 2px solid rgba(251,249,245,.9); box-shadow: 0 10px 28px rgba(0,0,0,.45); background: #4a1518; transition: transform .45s cubic-bezier(.22,1,.36,1), box-shadow .45s; z-index: 2; }
+  .vis-med { position: absolute; width: calc(var(--t) * 1.35); height: calc(var(--t) * 1.35); translate: -50% -50%; border-radius: 50%; overflow: hidden; border: 2px solid rgba(251,249,245,.9); box-shadow: 0 10px 28px rgba(0,0,0,.45); background: #4a1518; transition: scale .45s cubic-bezier(.22,1,.36,1), box-shadow .45s; z-index: 2; }
+  .vis { margin-top: clamp(2.4rem, 6vw, 4.5rem); }
+  .vis-med.on { scale: 1.22; }
   .vis-med img { width: 100%; height: 100%; object-fit: cover; filter: grayscale(1) contrast(1.05); transition: filter .4s; }
   .vis-med .vis-orn { position: absolute; inset: 16%; background: #f1e8dc; -webkit-mask: var(--src) center / contain no-repeat; mask: var(--src) center / contain no-repeat; }
   .vis-med:hover, .vis-med.on { box-shadow: 0 16px 40px rgba(0,0,0,.55); z-index: 3; }
@@ -94,6 +96,7 @@
   .carte.sombre .portrait { border-color: rgba(251,249,245,.5); }
   .carte .portrait ~ .orn { display: none; }
 </style><script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Basilique Saint-Epvre", "item": "https://basiliquesaintepvre.com/"}, {"@type": "ListItem", "position": 2, "name": "Personnages", "item": "https://basiliquesaintepvre.com/personnages/"}]}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebPage", "@id": "https://basiliquesaintepvre.com/personnages/#page", "url": "https://basiliquesaintepvre.com/personnages/", "name": "Les personnages de la Basilique Saint-Epvre de Nancy", "description": "Mgr Trouillet, Prosper Morey, Léopold Gigout, Lavigerie, François-Joseph, Geyling, Sublet… Les hommes qui ont bâti, payé, décoré ou contesté la basilique Saint-Epvre de Nancy, et leurs liens.", "inLanguage": "fr-FR", "isPartOf": {"@type": "WebSite", "@id": "https://basiliquesaintepvre.com/#site", "url": "https://basiliquesaintepvre.com/", "name": "Basilique Saint-Epvre de Nancy"}, "about": {"@type": "Church", "@id": "https://basiliquesaintepvre.com/#basilique", "name": "Basilique Saint-Epvre", "url": "https://basiliquesaintepvre.com/"}, "primaryImageOfPage": {"@type": "ImageObject", "url": "https://basiliquesaintepvre.com/assets/img/site/1KsnaVUGmNyYVbxjMUoRgWTl4B44Ikh3n.jpg"}}</script>
 </head>
 <body>
 <header class="tete">
@@ -309,13 +312,19 @@
 (function () {
   var V = document.querySelector('.vis'), M = [].slice.call(document.querySelectorAll('.vis-med')), nom = document.getElementById('vis-nom'); if (!V) return;
   var n = M.length, pause = false, a0 = 0, last = performance.now(), red = matchMedia('(prefers-reduced-motion: reduce)').matches;
-  // chaque médaillon garde sa place dans l'image et tourne lentement sur un petit cercle, chacun à son rythme
-  M.forEach(function (m, i) { m._x = parseFloat(m.style.left); m._y = parseFloat(m.style.top); m._R = 14 + (i * 7) % 22; m._v = (.00028 + (i % 5) * .00006) * (i % 2 ? 1 : -1); m._p = i * 1.7;
+  // les médaillons forment un anneau autour de la bulle « Personnages » et tournent lentement (un tour en trois minutes)
+  var TOUR = 180000;
+  M.forEach(function (m, i) { m.style.left = '50%'; m.style.top = '50%'; m._a = i / n * Math.PI * 2; m._k = i % 2 ? .84 : 1;
     m.addEventListener('mouseenter', function () { pause = true; nom.textContent = m.getAttribute('aria-label'); M.forEach(function (x) { x.classList.toggle('on', x === m); }); });
+    m.addEventListener('focus', function () { nom.textContent = m.getAttribute('aria-label'); });
     m.addEventListener('mouseleave', function () { pause = false; m.classList.remove('on'); nom.textContent = 'Personnages'; }); });
   function place(t) {
     var dt = Math.min(64, t - last); last = t; if (!pause && !red) a0 += dt;
-    M.forEach(function (m) { var a = m._p + a0 * m._v; m.style.transform = 'translate(' + (Math.cos(a) * m._R).toFixed(1) + 'px,' + (Math.sin(a) * m._R).toFixed(1) + 'px)' + (m.classList.contains('on') ? ' scale(1.22)' : ''); });
+    var W = V.clientWidth, H = V.clientHeight, big = 0;
+    M.forEach(function (m) { big = Math.max(big, m.offsetWidth); });
+    var rx = Math.max(90, Math.min(W * .4, H * .7) - big / 2), cr = V.querySelector('.vis-credit'), ry = Math.max(90, H / 2 - big / 2 - (cr ? cr.offsetHeight + 24 : 46));
+    M.forEach(function (m) { var a = m._a + a0 / TOUR * Math.PI * 2 - Math.PI / 2;
+      m.style.transform = 'translate(' + (Math.cos(a) * rx * m._k).toFixed(1) + 'px,' + (Math.sin(a) * ry * m._k).toFixed(1) + 'px)'; });
     requestAnimationFrame(place);
   }
   requestAnimationFrame(place);

@@ -26,10 +26,9 @@
   <meta name="twitter:image"         content="https://basiliquesaintepvre.com/assets/img/site/1KsnaVUGmNyYVbxjMUoRgWTl4B44Ikh3n.jpg">
 
   <!-- Fonts -->
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Familjen+Grotesk:wght@400;500;600;700&family=Source+Sans+3:ital,wght@0,400;0,600;0,700;1,400&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="../assets/css/nav.css?v=13">
+  <link rel="preload" href="/assets/fonts/cabinet-grotesk/CabinetGrotesk-Variable.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="/assets/css/polices.css?v=1">
+  <link rel="stylesheet" href="../assets/css/nav.css?v=14">
   <style>
     /* ══ Les Grandes Orgues — mise en page inspirée de la Monographie de 1890 ══
        Trois couleurs : bordeaux, bleu marine, blanc (jamais bordeaux et bleu marine côte à côte).
@@ -37,7 +36,7 @@
     :root {
       --bordeaux: #4a1518; --navy: #213448; --blanc: #ffffff; --papier: #fbf9f5;
       --gris: #59626e; --filet: rgba(33,52,72,.18);
-      --titre: 'Familjen Grotesk', 'Helvetica Neue', Arial, sans-serif; --texte: 'Source Sans 3', 'Helvetica Neue', Arial, sans-serif;
+      --titre: 'Cabinet Grotesk', 'Helvetica Neue', Arial, sans-serif; --texte: 'Cabinet Grotesk', 'Helvetica Neue', Arial, sans-serif;
     }
     * { box-sizing: border-box; }
     html { scroll-behavior: smooth; }
@@ -417,7 +416,7 @@
     .extrait { display: grid; grid-template-columns: 140px minmax(0, 1fr); gap: 1.4rem; align-items: start; margin: 2.4rem 0 .4rem; padding: 1.5rem 0 0; border-top: 1px solid currentColor; }
     .extrait-grav { width: 100%; background: currentColor; opacity: .92; }
     .extrait-lab { display: block; font: 600 .72rem/1 var(--titre); letter-spacing: .22em; text-transform: uppercase; opacity: .7; margin-bottom: .7rem; }
-    .extrait blockquote { margin: 0 0 .7rem; font: italic 400 1.25rem/1.15 'Source Sans 3', 'Helvetica Neue', Arial, sans-serif; }
+    .extrait blockquote { margin: 0 0 .7rem; font: italic 400 1.25rem/1.15 'Cabinet Grotesk', 'Helvetica Neue', Arial, sans-serif; }
     .extrait p { margin: 0 0 .6rem !important; font-size: .98rem; }
     .extrait cite { font: italic 400 .85rem/1.4 var(--texte); opacity: .7; }
     @media (max-width: 560px) { .extrait { grid-template-columns: 90px minmax(0, 1fr); gap: 1rem; } .extrait blockquote { font-size: 1.35rem; } }
@@ -429,7 +428,7 @@
     .savez:last-of-type { border-bottom: 1px solid color-mix(in srgb, currentColor 35%, transparent); }
     .savez summary { list-style: none; cursor: pointer; display: grid; grid-template-columns: minmax(0, 1fr) 22px; gap: .2rem 1rem; align-items: center; padding: 1rem 0; }
     .savez summary::-webkit-details-marker { display: none; }
-    .savez-lab { grid-column: 1; font: italic 400 0.94rem/1 'Source Sans 3', 'Helvetica Neue', Arial, sans-serif; opacity: .75; }
+    .savez-lab { grid-column: 1; font: italic 400 0.94rem/1 'Cabinet Grotesk', 'Helvetica Neue', Arial, sans-serif; opacity: .75; }
     .savez-t { grid-column: 1; font: 500 1.2rem/1.2 var(--titre); letter-spacing: -.01em; }
     .savez-plus { grid-column: 2; grid-row: 1 / span 2; width: 22px; height: 22px; position: relative; transition: rotate .3s; }
     .savez-plus::before, .savez-plus::after { content: ""; position: absolute; left: 50%; top: 50%; width: 16px; height: 2px; background: currentColor; translate: -50% -50%; }
@@ -486,14 +485,14 @@
     .sc-img { position: absolute; inset: 0; z-index: -2; background: var(--img) center 35% / cover no-repeat; filter: grayscale(.45) contrast(1.05); }
     .sc-img::after { content: ''; position: absolute; inset: 0; background: linear-gradient(180deg, rgba(251,249,245,.7), rgba(251,249,245,.84)); }
     .sc-svg { position: absolute; inset: 0; width: 100%; height: 100%; z-index: -1; }
-    .sc-svg text { font-family: 'Familjen Grotesk', sans-serif; font-weight: 700; letter-spacing: -24px; }
+    .sc-svg text { font-family: 'Cabinet Grotesk', sans-serif; font-weight: 700; letter-spacing: -24px; }
     .sc-tete { position: absolute; z-index: 1; max-width: min(30rem, 40%); color: #213448; }
     .bg .sc-tete { left: clamp(1rem, 3vw, 2.6rem); bottom: clamp(1rem, 3vw, 2.4rem); }
     .bd .sc-tete { right: clamp(1rem, 3vw, 2.6rem); bottom: clamp(1rem, 3vw, 2.4rem); text-align: right; }
     .hd .sc-tete { right: clamp(1rem, 3vw, 2.6rem); top: 50%; text-align: right; }
-    .sc-tete small { display: inline-block; padding: .3rem .7rem; background: #4a1518; color: #fbf9f5; font: 600 .72rem 'Familjen Grotesk', sans-serif; letter-spacing: .14em; text-transform: uppercase; }
-    .sc-tete .sc-titre { margin: .6rem 0 .5rem; font: 700 clamp(1.5rem, 3vw, 2.5rem)/1 'Familjen Grotesk', sans-serif; text-transform: uppercase; letter-spacing: -.01em; color: #4a1518; }
-    .sc-tete p { margin: 0; font: 500 clamp(1rem, 1.6vw, 1.2rem)/1.4 'Familjen Grotesk', sans-serif; }
+    .sc-tete small { display: inline-block; padding: .3rem .7rem; background: #4a1518; color: #fbf9f5; font: 600 .72rem 'Cabinet Grotesk', sans-serif; letter-spacing: .14em; text-transform: uppercase; }
+    .sc-tete .sc-titre { margin: .6rem 0 .5rem; font: 700 clamp(1.5rem, 3vw, 2.5rem)/1 'Cabinet Grotesk', sans-serif; text-transform: uppercase; letter-spacing: -.01em; color: #4a1518; }
+    .sc-tete p { margin: 0; font: 500 clamp(1rem, 1.6vw, 1.2rem)/1.4 'Cabinet Grotesk', sans-serif; }
     .sc-credit { position: absolute; z-index: 1; left: clamp(1rem, 3vw, 2.6rem); top: 1rem; margin: 0; font-size: .7rem; max-width: 22rem; color: rgba(33,52,72,.6); }
     .bg .sc-credit { left: auto; right: clamp(1rem, 3vw, 2.6rem); text-align: right; }
 
@@ -523,7 +522,7 @@
       .jalons { margin-top: clamp(3rem, 6vw, 5rem) !important; }
       .jalon { display: grid !important; grid-template-columns: minmax(0, .9fr) minmax(0, 1.4fr); grid-template-areas: "d t" "d x"; column-gap: clamp(2.5rem, 5vw, 5rem); align-items: start; padding: clamp(2.6rem, 4.5vw, 4rem) 0 !important; border-top: 1px solid rgba(127,127,127,.22); margin: 0 !important; }
       .jalon:nth-child(even) { grid-template-columns: minmax(0, 1.4fr) minmax(0, .9fr); grid-template-areas: "t d" "x d"; }
-      .jalon > .jalon-date { grid-area: d; align-self: center; font: 700 clamp(4.6rem, 9vw, 8.4rem)/.85 'Familjen Grotesk', sans-serif !important; letter-spacing: -.05em; color: transparent !important; -webkit-text-stroke: 1.6px currentColor; opacity: .9; }
+      .jalon > .jalon-date { grid-area: d; align-self: center; font: 700 clamp(4.6rem, 9vw, 8.4rem)/.85 'Cabinet Grotesk', sans-serif !important; letter-spacing: -.05em; color: transparent !important; -webkit-text-stroke: 1.6px currentColor; opacity: .9; }
       .jalon:nth-child(even) > .jalon-date { text-align: right; }
       .jalon > h3 { grid-area: t; font-size: clamp(1.5rem, 2.4vw, 2.1rem) !important; margin: 0 0 .8rem !important; }
       .jalon > :not(.jalon-date):not(h3) { grid-column: auto; }
@@ -863,8 +862,8 @@
     document.querySelectorAll('.sommaire a').forEach(function (a) { io.observe(a); });
   })();
 </script>
-<script defer src="../assets/js/nav.js?v=36"></script>
-<script src="/assets/js/visionneuse.js?v=3"></script>
+<script defer src="../assets/js/nav.js?v=37"></script>
+<script src="/assets/js/visionneuse.js?v=4"></script>
 <script>
 (function () {
   if (!matchMedia('(min-width: 1000px)').matches || matchMedia('(prefers-reduced-motion: reduce)').matches) return;

@@ -85,10 +85,10 @@
     return '<a href="' + l.href + '"' + cls + ' style="--k:' + j + '"><span>' + l.label + '</span></a>';
   }).join('');
 
-  /* Police grotesque du menu, chargée une seule fois */
-  if (!document.querySelector('link[href*="Familjen+Grotesk"]')) {
+  /* Police du site (Cabinet Grotesk), chargée une seule fois si la page ne l'a pas déjà */
+  if (!document.querySelector('link[href*="polices.css"]')) {
     var lf = document.createElement('link'); lf.rel = 'stylesheet';
-    lf.href = 'https://fonts.googleapis.com/css2?family=Familjen+Grotesk:wght@400;500;600&display=swap';
+    lf.href = '/assets/css/polices.css?v=1';
     document.head.appendChild(lf);
   }
 
@@ -274,14 +274,14 @@
     var b = document.getElementById('navLoupe'), pn = document.getElementById('navCherche'), q = document.getElementById('navQ'), ul = document.getElementById('navRes'), D = null;
     var st = document.createElement('style');
     st.textContent = '.nav-cherche{position:fixed;z-index:400;top:76px;left:50%;transform:translateX(-50%);width:min(560px,calc(100vw - 32px));box-sizing:border-box;background:#fbf9f5;color:#213448;border-radius:18px;box-shadow:0 18px 50px rgba(0,0,0,.25);padding:12px}'
-      + '.nav-cherche input{width:100%;box-sizing:border-box;font:400 1.1rem "Source Sans 3",sans-serif;padding:.75rem 1rem;border:1px solid rgba(33,52,72,.3);border-radius:999px;background:#fff;color:#213448}'
+      + '.nav-cherche input{width:100%;box-sizing:border-box;font:400 1.1rem "Cabinet Grotesk",sans-serif;padding:.75rem 1rem;border:1px solid rgba(33,52,72,.3);border-radius:999px;background:#fff;color:#213448}'
       + '.nav-cherche ul{list-style:none;margin:0;padding:0;max-height:min(60vh,460px);overflow-y:auto}'
       + '.nav-cherche li a{display:block;padding:.7rem .6rem;border-bottom:1px solid rgba(33,52,72,.1);text-decoration:none;color:#213448}'
       + '.nav-cherche li a:hover{background:rgba(74,21,24,.06)}'
-      + '.nav-cherche .p{display:block;font:600 .72rem "Familjen Grotesk",sans-serif;letter-spacing:.12em;text-transform:uppercase;opacity:.6}'
-      + '.nav-cherche .t{display:block;font:500 1.02rem/1.3 "Familjen Grotesk",sans-serif;color:#4a1518}'
+      + '.nav-cherche .p{display:block;font:600 .72rem "Cabinet Grotesk",sans-serif;letter-spacing:.12em;text-transform:uppercase;opacity:.6}'
+      + '.nav-cherche .t{display:block;font:500 1.02rem/1.3 "Cabinet Grotesk",sans-serif;color:#4a1518}'
       + '.nm-loupe{position:absolute;right:70px;top:50%;transform:translateY(-50%);width:44px;height:44px;padding:6px;border:0;background:none;color:#fff;cursor:pointer}.nm-loupe svg{width:100%;height:100%}.nm-haut{position:relative}'
-      + '.nav-cherche .tout{font:600 .9rem "Familjen Grotesk",sans-serif;color:#4a1518;border-bottom:0}';
+      + '.nav-cherche .tout{font:600 .9rem "Cabinet Grotesk",sans-serif;color:#4a1518;border-bottom:0}';
     document.head.appendChild(st);
     function n(s) { return s.normalize('NFD').replace(/[̀-ͯ]/g, '').replace(/[’']/g, ' ').toLowerCase(); }
     function e(s) { return s.replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); }
@@ -339,7 +339,7 @@
     b.className = 'se-trad'; b.setAttribute('role', 'region'); b.setAttribute('aria-label', 'Translation');
     b.innerHTML = '<span>' + t[0] + '</span><a href="https://translate.google.com/translate?sl=fr&tl=' + tl + '&u=' + encodeURIComponent(location.href) + '" rel="noopener">' + t[1] + ' →</a><button type="button" aria-label="Close">×</button>';
     var st = document.createElement('style');
-    st.textContent = '.se-trad{position:fixed;z-index:150;left:50%;bottom:calc(16px + env(safe-area-inset-bottom,0px));transform:translateX(-50%);width:max-content;max-width:calc(100vw - 32px);box-sizing:border-box;display:flex;flex-wrap:wrap;align-items:center;gap:.5rem 1rem;padding:.75rem .8rem .75rem 1.1rem;background:#213448;color:#fbf9f5;border-radius:999px;box-shadow:0 10px 30px rgba(0,0,0,.25);font:500 .95rem/1.3 "Familjen Grotesk","Helvetica Neue",Arial,sans-serif}'
+    st.textContent = '.se-trad{position:fixed;z-index:150;left:50%;bottom:calc(16px + env(safe-area-inset-bottom,0px));transform:translateX(-50%);width:max-content;max-width:calc(100vw - 32px);box-sizing:border-box;display:flex;flex-wrap:wrap;align-items:center;gap:.5rem 1rem;padding:.75rem .8rem .75rem 1.1rem;background:#213448;color:#fbf9f5;border-radius:999px;box-shadow:0 10px 30px rgba(0,0,0,.25);font:500 .95rem/1.3 "Cabinet Grotesk","Helvetica Neue",Arial,sans-serif}'
       + '.se-trad a{color:#fbf9f5;font-weight:600;text-underline-offset:3px}'
       + '.se-trad button{margin-left:auto;width:32px;height:32px;border:0;border-radius:50%;background:rgba(251,249,245,.14);color:#fbf9f5;font-size:1.2rem;line-height:1;cursor:pointer}'
       + '@media (max-width:520px){.se-trad{border-radius:14px}}';
@@ -382,7 +382,7 @@
     if (!pied || location.pathname === '/' || location.pathname === '/index.html') return;
     var st = document.createElement('style');
     st.textContent = [
-      '.retour-accueil{display:block;max-width:1240px;margin:0 auto;padding:3.4rem max(22px,env(safe-area-inset-left,0px)) 4.4rem;text-decoration:none;color:#4a1518;font-family:"Familjen Grotesk","Helvetica Neue",Arial,sans-serif}',
+      '.retour-accueil{display:block;max-width:1240px;margin:0 auto;padding:3.4rem max(22px,env(safe-area-inset-left,0px)) 4.4rem;text-decoration:none;color:#4a1518;font-family:"Cabinet Grotesk","Helvetica Neue",Arial,sans-serif}',
       '.retour-accueil .ra-filet{display:block;border-top:1px solid rgba(33,52,72,.18);margin-bottom:2.4rem}',
       '.retour-accueil .ra-lab{display:block;font-weight:600;font-size:.78rem;letter-spacing:.24em;text-transform:uppercase;color:#59626e;margin-bottom:1rem}',
       '.retour-accueil .ra-ligne{display:flex;align-items:center;gap:clamp(1rem,3vw,2.4rem)}',
@@ -412,7 +412,7 @@
     if (location.pathname === '/' || location.pathname === '/index.html' || /^\/carte\//.test(location.pathname)) return;
     var st = document.createElement('style');
     st.textContent = [
-      '.retour-haut{position:absolute;z-index:60;top:calc(18px + env(safe-area-inset-top,0px));left:max(18px,env(safe-area-inset-left,0px));display:flex;align-items:center;gap:.55rem;padding:.55rem .7rem;text-decoration:none;font:600 .78rem/1 "Familjen Grotesk","Helvetica Neue",Arial,sans-serif;letter-spacing:.18em;text-transform:uppercase;color:#fff;transition:transform .35s cubic-bezier(.22,1,.36,1),opacity .3s}',
+      '.retour-haut{position:absolute;z-index:60;top:calc(18px + env(safe-area-inset-top,0px));left:max(18px,env(safe-area-inset-left,0px));display:flex;align-items:center;gap:.55rem;padding:.55rem .7rem;text-decoration:none;font:600 .78rem/1 "Cabinet Grotesk","Helvetica Neue",Arial,sans-serif;letter-spacing:.18em;text-transform:uppercase;color:#fff;transition:transform .35s cubic-bezier(.22,1,.36,1),opacity .3s}',
       '.retour-haut.clair{color:#4a1518}',
       '.retour-haut svg{width:34px;height:22px;overflow:visible}',
       '.retour-haut span{opacity:.85}',
@@ -505,8 +505,8 @@
     '.gl{white-space:nowrap}',
     '.gl-i{display:inline-grid;place-items:center;width:1.05em;height:1.05em;margin-left:.18em;vertical-align:.12em;border:1px solid currentColor;border-radius:50%;background:none;color:inherit;font:600 .62em/1 Georgia,serif;font-style:italic;cursor:help;opacity:.7;padding:0}',
     '.gl-i:hover,.gl-i:focus-visible,.gl-i[aria-expanded="true"]{opacity:1}',
-    '.gl-bulle{position:fixed;z-index:200;max-width:min(300px,calc(100vw - 32px));padding:.75rem .9rem;background:#213448;color:#fbf9f5;border-radius:4px;font:400 .9rem/1.45 "Source Sans 3","Helvetica Neue",Arial,sans-serif;box-shadow:0 10px 30px rgba(0,0,0,.25);border:1px solid rgba(251,249,245,.25);white-space:normal;text-transform:none;letter-spacing:0;pointer-events:none;opacity:0;transform:translateY(4px);transition:opacity .18s,transform .18s}',
-    '.gl-bulle b{display:block;font:600 .72rem/1.2 "Familjen Grotesk",Arial,sans-serif;letter-spacing:.16em;text-transform:uppercase;opacity:.7;margin-bottom:.3rem}',
+    '.gl-bulle{position:fixed;z-index:200;max-width:min(300px,calc(100vw - 32px));padding:.75rem .9rem;background:#213448;color:#fbf9f5;border-radius:4px;font:400 .9rem/1.45 "Cabinet Grotesk","Helvetica Neue",Arial,sans-serif;box-shadow:0 10px 30px rgba(0,0,0,.25);border:1px solid rgba(251,249,245,.25);white-space:normal;text-transform:none;letter-spacing:0;pointer-events:none;opacity:0;transform:translateY(4px);transition:opacity .18s,transform .18s}',
+    '.gl-bulle b{display:block;font:600 .72rem/1.2 "Cabinet Grotesk",Arial,sans-serif;letter-spacing:.16em;text-transform:uppercase;opacity:.7;margin-bottom:.3rem}',
     '.gl-bulle.on{opacity:1;transform:none}'
   ].join('');
   document.head.appendChild(st);

@@ -19,13 +19,12 @@
   <meta property="og:locale" content="fr_FR">
   <meta property="og:site_name" content="Basilique Saint-Epvre">
   <meta name="twitter:card" content="summary_large_image">
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Familjen+Grotesk:wght@400;500;600;700&family=Source+Sans+3:ital,wght@0,400;0,600;0,700;1,400&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="/assets/css/nav.css?v=13">
+  <link rel="preload" href="/assets/fonts/cabinet-grotesk/CabinetGrotesk-Variable.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="/assets/css/polices.css?v=1">
+  <link rel="stylesheet" href="/assets/css/nav.css?v=14">
   <style>
     :root { --bordeaux: #4a1518; --navy: #213448; --papier: #fbf9f5; --blanc: #fff;
-      --grot: 'Familjen Grotesk', 'Helvetica Neue', Arial, sans-serif; --sans: 'Source Sans 3', 'Helvetica Neue', Arial, sans-serif; }
+      --grot: 'Cabinet Grotesk', 'Helvetica Neue', Arial, sans-serif; --sans: 'Cabinet Grotesk', 'Helvetica Neue', Arial, sans-serif; }
     * { box-sizing: border-box; }
     body { margin: 0; background: var(--papier); color: var(--navy); font: 400 19px/1.65 var(--sans); }
     a { color: inherit; }
@@ -78,11 +77,11 @@
     .fv-ligne, .fv-tete { z-index: 1; }
     .fv-tete { position: relative; display: grid; grid-template-columns: 1fr clamp(110px, 13vw, 170px) 1fr; margin-bottom: 1rem; }
     .fv-tete .an { grid-column: 2; background: none; padding: 0; }
-    .fv-tete h2 { grid-column: 3; margin: 0; padding-left: clamp(1rem, 2.4vw, 2rem); font: 700 clamp(2rem, 4.4vw, 3.6rem)/.95 'Familjen Grotesk', sans-serif; color: #213448; letter-spacing: -.03em; }
+    .fv-tete h2 { grid-column: 3; margin: 0; padding-left: clamp(1rem, 2.4vw, 2rem); font: 700 clamp(2rem, 4.4vw, 3.6rem)/.95 'Cabinet Grotesk', sans-serif; color: #213448; letter-spacing: -.03em; }
     .fv-tete h2 span { color: #4a1518; }
-    .fv-tete small { display: block; font: 700 .8rem 'Familjen Grotesk', sans-serif; letter-spacing: .1em; text-transform: uppercase; color: #4a1518; margin-bottom: .5rem; }
+    .fv-tete small { display: block; font: 700 .8rem 'Cabinet Grotesk', sans-serif; letter-spacing: .1em; text-transform: uppercase; color: #4a1518; margin-bottom: .5rem; }
     .fv-ligne { position: relative; display: grid; grid-template-columns: 1fr clamp(110px, 13vw, 170px) 1fr; align-items: center; margin: 0 0 clamp(.6rem, 2vw, 1.4rem); }
-    .an { grid-column: 2; grid-row: 1; justify-self: center; text-align: center; color: #4a1518; background: #f3f0eb; padding: .5rem .3rem; border-radius: 999px; font: 700 clamp(2.4rem, 5.4vw, 4.4rem)/.86 'Familjen Grotesk', sans-serif; letter-spacing: -.02em; }
+    .an { grid-column: 2; grid-row: 1; justify-self: center; text-align: center; color: #4a1518; background: #f3f0eb; padding: .5rem .3rem; border-radius: 999px; font: 700 clamp(2.4rem, 5.4vw, 4.4rem)/.86 'Cabinet Grotesk', sans-serif; letter-spacing: -.02em; }
     .an span { display: block; }
     .fv-ligne.petite .an { font-size: clamp(1.3rem, 2.4vw, 1.8rem); }
     .fv-corps { grid-row: 1; display: flex; align-items: center; gap: clamp(1rem, 2.4vw, 2rem); }
@@ -90,9 +89,9 @@
     .droite .fv-corps { grid-column: 3; padding-left: clamp(1rem, 2.4vw, 2rem); }
     .gauche .fv-corps { flex-direction: row; }
     .fv-txt { max-width: 22rem; }
-    .fv-txt b { display: block; font: 700 1.05rem/1.2 'Familjen Grotesk', sans-serif; color: #4a1518; margin-bottom: .25rem; }
-    .fv-txt p { margin: 0 0 .3rem; font: 500 1rem/1.35 'Familjen Grotesk', sans-serif; color: #213448; }
-    .fv-txt a { font: 600 .8rem 'Familjen Grotesk', sans-serif; color: #4a1518; }
+    .fv-txt b { display: block; font: 700 1.05rem/1.2 'Cabinet Grotesk', sans-serif; color: #4a1518; margin-bottom: .25rem; }
+    .fv-txt p { margin: 0 0 .3rem; font: 500 1rem/1.35 'Cabinet Grotesk', sans-serif; color: #213448; }
+    .fv-txt a { font: 600 .8rem 'Cabinet Grotesk', sans-serif; color: #4a1518; }
     .fv-ill { flex: 0 0 auto; margin: 0; }
     .fv-ill img { display: block; width: clamp(150px, 20vw, 280px); height: auto; mix-blend-mode: multiply; filter: sepia(.55) saturate(.9) contrast(1.08); }
     .fv-ill .orn { display: block; width: clamp(130px, 17vw, 240px); aspect-ratio: var(--ar); background: #5a2a2e; -webkit-mask: var(--src) center / contain no-repeat; mask: var(--src) center / contain no-repeat; }
@@ -168,8 +167,8 @@
   <span>Nancy</span>
 </footer>
 
-<script src="/assets/js/nav.js?v=36"></script>
-<script src="/assets/js/visionneuse.js?v=3"></script>
+<script src="/assets/js/nav.js?v=37"></script>
+<script src="/assets/js/visionneuse.js?v=4"></script>
 <script>
 (function () {
   var F = document.getElementById('frise'), S = document.getElementById('fil'), T = document.getElementById('fil-trace'), B = document.getElementById('fil-fond'), A = document.getElementById('fil-pointe'), L = 0;

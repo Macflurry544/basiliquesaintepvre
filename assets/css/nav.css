@@ -7,7 +7,7 @@
   --nav-h:      80px;   /* espace body sur pages sans hero */
   --pill-h:     52px;   /* hauteur étendue */
   --pill-h-sm:  36px;   /* hauteur compacte */
-  --nav-font:   'Familjen Grotesk', 'Helvetica Neue', Arial, sans-serif;
+  --nav-font:   'Cabinet Grotesk', 'Helvetica Neue', Arial, sans-serif;
 
   /* Palette neutre — gris Apple */
   --glass-dark:      rgba(14, 14, 14, 0.52);
@@ -91,7 +91,7 @@
 
 /* ── Logo ─────────────────────────────────────────────────────────── */
 .nav-logo {
-  font-family: 'Familjen Grotesk', 'Helvetica Neue', Arial, sans-serif;
+  font-family: 'Cabinet Grotesk', 'Helvetica Neue', Arial, sans-serif;
   font-weight: 600;
   text-transform: uppercase;
   letter-spacing: -.01em;
@@ -247,7 +247,7 @@
   position: fixed; inset: 0; z-index: 300;
   overflow-y: auto; -webkit-overflow-scrolling: touch;
   background: var(--nm-rouge); color: var(--nm-blanc);
-  font-family: 'Familjen Grotesk', 'Helvetica Neue', Arial, sans-serif;
+  font-family: 'Cabinet Grotesk', 'Helvetica Neue', Arial, sans-serif;
   padding: calc(22px + env(safe-area-inset-top, 0px)) clamp(20px, 5vw, 64px) calc(36px + env(safe-area-inset-bottom, 0px));
   display: flex; flex-direction: column;
   clip-path: circle(0% at var(--ox, calc(100% - 40px)) var(--oy, 40px));
@@ -269,7 +269,7 @@
 
 .nm-groupes { margin-top: clamp(2rem, 6vh, 4rem); }
 .nm-titre { display: flex; align-items: center; gap: .35em; background: none; border: 0; padding: .04em 0; color: inherit; cursor: pointer; text-align: left;
-  font: 500 clamp(2.8rem, 8.5vw, 6.2rem)/1 'Familjen Grotesk', 'Helvetica Neue', Arial, sans-serif; text-transform: uppercase; letter-spacing: -.04em; }
+  font: 500 clamp(2.8rem, 8.5vw, 6.2rem)/1 'Cabinet Grotesk', 'Helvetica Neue', Arial, sans-serif; text-transform: uppercase; letter-spacing: -.04em; }
 .nm-chev { width: .42em; height: .42em; margin-left: .2em; transition: transform .45s cubic-bezier(.22,1,.36,1); }
 .nm-groupe.ouvert .nm-chev { transform: rotate(180deg); }
 .nm-sous { display: grid; grid-template-rows: 0fr; transition: grid-template-rows .55s cubic-bezier(.22,1,.36,1); }
@@ -327,7 +327,7 @@
 .nav-langue:hover { background: rgba(255,255,255,.16); }
 .nav.compact .nav-langue { width: 28px; height: 28px; padding: 5px; }
 .nav-langues { position: fixed; z-index: 260; min-width: 190px; padding: .6rem; border-radius: 18px; background: #4a1518; color: #fff;
-  box-shadow: 0 18px 40px -16px rgba(0,0,0,.45); font-family: 'Familjen Grotesk', 'Helvetica Neue', Arial, sans-serif; }
+  box-shadow: 0 18px 40px -16px rgba(0,0,0,.45); font-family: 'Cabinet Grotesk', 'Helvetica Neue', Arial, sans-serif; }
 .nav-langues span { display: block; padding: .4rem .7rem .5rem; font-size: .72rem; letter-spacing: .2em; text-transform: uppercase; opacity: .7; }
 .nav-langues a { display: block; padding: .55rem .7rem; border-radius: 10px; color: #fff; text-decoration: none; font-size: 1rem; font-weight: 500; }
 .nav-langues a:hover { background: rgba(255,255,255,.12); }

@@ -61,16 +61,15 @@
   </script>
 
   <!-- ══ FONTS ══════════════════════════════════════════════════ -->
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Familjen+Grotesk:wght@400;500;600;700&family=Source+Sans+3:ital,wght@0,400;0,600;0,700;1,400&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="assets/css/nav.css?v=13">
+  <link rel="preload" href="/assets/fonts/cabinet-grotesk/CabinetGrotesk-Variable.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="/assets/css/polices.css?v=1">
+  <link rel="stylesheet" href="assets/css/nav.css?v=14">
 
 <style>
   /* Maquette d'accueil : la vidéo naît dans une baie en ogive sur fond bordeaux,
      la baie s'ouvre au défilement jusqu'à remplir l'écran, puis le grand titre monte. */
   :root { --bordeaux: #4a1518; --navy: #213448; --blanc: #fff; --papier: #fbf9f5; --gris: #59626e; --filet: rgba(33,52,72,.18);
-    --titre: 'Familjen Grotesk', 'Helvetica Neue', Arial, sans-serif; --grot: 'Familjen Grotesk', 'Helvetica Neue', Arial, sans-serif; --texte: 'Source Sans 3', 'Helvetica Neue', Arial, sans-serif; }
+    --titre: 'Cabinet Grotesk', 'Helvetica Neue', Arial, sans-serif; --grot: 'Cabinet Grotesk', 'Helvetica Neue', Arial, sans-serif; --texte: 'Cabinet Grotesk', 'Helvetica Neue', Arial, sans-serif; }
   * { box-sizing: border-box; }
   body { margin: 0; background: var(--papier); color: var(--navy); font-family: var(--texte); font-size: 19px; line-height: 1.7; }
   a { color: inherit; }
@@ -202,7 +201,7 @@
   @media (prefers-reduced-motion: reduce) { .apparait { opacity: 1; translate: none; transition: none; } .badge svg, .defile span { animation: none; } }
 
   /* Typographie moderne, un peu brutaliste : grotesque en capitales pour les titres et les repères,
-     Garamond conservé pour le texte courant (l'ancien sous le moderne). */
+     Cabinet Grotesk partout, titres comme texte courant. */
   .titre h1, .geant, .bienvenue h2, .defile, .ouvert b, .liste h3, .bloc h3, .colonnes h3, .pied b { font-family: var(--grot); font-weight: 500; text-transform: uppercase; letter-spacing: -.035em; line-height: .9; }
   .liste h3, .colonnes h3, .bloc.mince h3 { text-transform: none; letter-spacing: -.02em; line-height: 1.05; }
   .badge, .ouvert small, .liste small, .colonnes small, .etiquette, .titre-lien a, .bienvenue a, .pied span, .boutons a { font-family: var(--grot); }
@@ -261,7 +260,7 @@
   .livret { display: grid; grid-template-columns: auto minmax(0, 1fr) auto; align-items: center; gap: clamp(1.2rem, 3vw, 2.6rem); margin-top: clamp(3rem, 7vw, 6rem); margin-bottom: clamp(3rem, 7vw, 6rem); padding: clamp(1.6rem, 4vw, 2.6rem); background: #4a1518; color: #fff; text-decoration: none; border: 1px solid rgba(255,255,255,.28); border-radius: 4px; }
   .livret-orn { width: 34px; height: 140px; background: currentColor; -webkit-mask: var(--src) center / contain no-repeat; mask: var(--src) center / contain no-repeat; }
   .livret-t small { display: block; font-size: .75rem; letter-spacing: .22em; text-transform: uppercase; opacity: .7; margin-bottom: .4rem; }
-  .livret-t b { display: block; font-family: "Familjen Grotesk", sans-serif; font-size: clamp(1.6rem, 3.6vw, 2.4rem); font-weight: 500; letter-spacing: -.03em; line-height: 1.05; }
+  .livret-t b { display: block; font-family: "Cabinet Grotesk", sans-serif; font-size: clamp(1.6rem, 3.6vw, 2.4rem); font-weight: 500; letter-spacing: -.03em; line-height: 1.05; }
   .livret-t > span { display: block; margin-top: .5rem; opacity: .85; max-width: 52ch; }
   .livret-btn { padding: .8rem 1.4rem; border: 1px solid #fff; border-radius: 999px; font-weight: 600; white-space: nowrap; transition: background .25s, color .25s; }
   .livret-l { display: flex; flex-direction: column; gap: .5rem; }
@@ -376,7 +375,7 @@
   <span>Nancy</span>
 </footer>
 
-<script src="/assets/js/nav.js?v=36"></script>
+<script src="/assets/js/nav.js?v=37"></script>
 <script>
   (function () {
     var sec = document.getElementById('ouverture'), v = sec.querySelector('video'), sc = sec.querySelector('.scene');

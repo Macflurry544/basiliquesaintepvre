@@ -9,7 +9,7 @@
     '.vz.ouverte{opacity:1;visibility:visible;transition:opacity .35s}',
     '.vz img{max-width:100%;max-height:calc(100svh - 7rem);border-radius:12px;object-fit:contain;transform:scale(.94);transition:transform .5s cubic-bezier(.22,1,.36,1)}',
     '.vz.ouverte img{transform:none}',
-    '.vz p{position:absolute;left:0;right:0;bottom:18px;margin:0;text-align:center;color:#fff;font:500 1rem "Familjen Grotesk",Arial,sans-serif;opacity:.85;padding:0 70px}',
+    '.vz p{position:absolute;left:0;right:0;bottom:18px;margin:0;text-align:center;color:#fff;font:500 1rem "Cabinet Grotesk",Arial,sans-serif;opacity:.85;padding:0 70px}',
     '.vz button{position:absolute;top:14px;right:14px;width:64px;height:64px;padding:14px;border:0;background:none;color:#fff;cursor:pointer;transition:transform .35s}',
     '.vz button:hover{transform:rotate(90deg)}',
     '.vz button svg{width:100%;height:100%}'

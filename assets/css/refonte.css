@@ -1,12 +1,12 @@
 /* ══ Refonte — style commun à toutes les pages (comme l'accueil et les grandes orgues) ══
-   Titres : grotesque capitale serrée (Familjen Grotesk). Paragraphes : Source Sans 3.
+   Une seule police, Cabinet Grotesk (assets/css/polices.css), pour les titres comme pour les paragraphes.
    Couleurs : bordeaux, bleu marine, blanc — jamais bordeaux et bleu marine côte à côte.
    Chargée en dernier : elle prend le pas sur site.css et les styles propres à chaque page. */
 
 html:root, html:root body {
   --bordeaux: #4a1518; --navy: #213448;
-  --grot: 'Familjen Grotesk', 'Helvetica Neue', Arial, sans-serif;
-  --sans: 'Source Sans 3', 'Helvetica Neue', Arial, sans-serif;
+  --grot: 'Cabinet Grotesk', 'Helvetica Neue', Arial, sans-serif;
+  --sans: 'Cabinet Grotesk', 'Helvetica Neue', Arial, sans-serif;
   --font-titre: var(--grot); --font-display: var(--grot); --l-titre: var(--grot); --titre: var(--grot);
   --font-texte: var(--sans); --font-body: var(--sans); --l-texte: var(--sans); --texte: var(--sans);
   --l-gold: var(--bordeaux); --gold: var(--bordeaux);

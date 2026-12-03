@@ -17,13 +17,12 @@
   <meta property="og:description" content="Mobilier, trésor, cloches et architecture, d'après la monographie de 1890.">
   <meta property="og:locale" content="fr_FR">
   <meta property="og:site_name" content="Basilique Saint-Epvre">
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Familjen+Grotesk:wght@400;500;600;700&family=Source+Sans+3:ital,wght@0,400;0,600;0,700;1,400&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="/assets/css/nav.css?v=13">
+  <link rel="preload" href="/assets/fonts/cabinet-grotesk/CabinetGrotesk-Variable.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="/assets/css/polices.css?v=1">
+  <link rel="stylesheet" href="/assets/css/nav.css?v=14">
   <style>
     :root { --bordeaux: #4a1518; --navy: #213448; --papier: #fbf9f5; --blanc: #fff; --gris: #59626e; --filet: rgba(33,52,72,.14);
-      --titre: 'Familjen Grotesk', 'Helvetica Neue', Arial, sans-serif; --texte: 'Source Sans 3', 'Helvetica Neue', Arial, sans-serif; }
+      --titre: 'Cabinet Grotesk', 'Helvetica Neue', Arial, sans-serif; --texte: 'Cabinet Grotesk', 'Helvetica Neue', Arial, sans-serif; }
     * { box-sizing: border-box; }
     body { margin: 0; background: var(--papier); color: var(--navy); font: 400 18px/1.6 var(--texte); overflow-x: hidden; }
     a { color: inherit; }
@@ -199,7 +198,7 @@
   <span>Nancy</span>
 </footer>
 
-<script src="/assets/js/nav.js?v=36"></script>
+<script src="/assets/js/nav.js?v=37"></script>
 <script>
   (function () {
     // apparition des fiches
@@ -224,6 +223,6 @@
     else { addEventListener('scroll', function () { requestAnimationFrame(maj); }, { passive: true }); maj(); }
   })();
 </script>
-<script src="/assets/js/visionneuse.js?v=3"></script>
+<script src="/assets/js/visionneuse.js?v=4"></script>
 </body>
 </html>

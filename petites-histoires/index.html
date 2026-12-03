@@ -19,12 +19,11 @@
   <meta property="og:locale" content="fr_FR">
   <meta property="og:site_name" content="Basilique Saint-Epvre">
   <meta name="twitter:card" content="summary_large_image">
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Familjen+Grotesk:wght@400;500;600;700&family=Source+Sans+3:ital,wght@0,400;0,600;0,700;1,400&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="/assets/css/nav.css?v=13">
+  <link rel="preload" href="/assets/fonts/cabinet-grotesk/CabinetGrotesk-Variable.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="/assets/css/polices.css?v=1">
+  <link rel="stylesheet" href="/assets/css/nav.css?v=14">
   <style>
-  :root { --b: #4a1518; --n: #213448; --p: #fbf9f5; --g: 'Familjen Grotesk', 'Helvetica Neue', Arial, sans-serif; --s: 'Source Sans 3', 'Helvetica Neue', Arial, sans-serif; }
+  :root { --b: #4a1518; --n: #213448; --p: #fbf9f5; --g: 'Cabinet Grotesk', 'Helvetica Neue', Arial, sans-serif; --s: 'Cabinet Grotesk', 'Helvetica Neue', Arial, sans-serif; }
   * { box-sizing: border-box; }
   body { margin: 0; background: var(--p); color: var(--n); font: 400 18px/1.65 var(--s); }
   a { color: inherit; }
@@ -74,13 +73,13 @@
 </style>
 <style>
   .sommaire { max-width: 1180px; margin: 0 auto 6rem; padding: 0 max(22px, env(safe-area-inset-left, 0px)); }
-  .sommaire h2 { margin: 0 0 2rem; font: 500 clamp(2rem, 5vw, 3.2rem)/1 'Familjen Grotesk', sans-serif; letter-spacing: -.03em; color: #4a1518; }
+  .sommaire h2 { margin: 0 0 2rem; font: 500 clamp(2rem, 5vw, 3.2rem)/1 'Cabinet Grotesk', sans-serif; letter-spacing: -.03em; color: #4a1518; }
   .sommaire ol { list-style: none; margin: 0; padding: 0; columns: 3 300px; column-gap: 3rem; border-top: 1px solid rgba(33,52,72,.16); }
   .sommaire li { break-inside: avoid; border-bottom: 1px solid rgba(33,52,72,.12); }
   .sommaire a { display: grid; grid-template-columns: 2.4rem 1fr; gap: 0 .6rem; padding: .75rem 0; text-decoration: none; color: #213448; }
-  .sommaire .sn { grid-row: span 2; font: 600 .95rem/1.5 'Familjen Grotesk', sans-serif; color: #4a1518; font-variant-numeric: tabular-nums; }
-  .sommaire .st { font: 500 1.05rem/1.3 'Familjen Grotesk', sans-serif; overflow-wrap: anywhere; }
-  .sommaire .sq { font: italic 400 .85rem/1.4 'Source Sans 3', sans-serif; opacity: .65; }
+  .sommaire .sn { grid-row: span 2; font: 600 .95rem/1.5 'Cabinet Grotesk', sans-serif; color: #4a1518; font-variant-numeric: tabular-nums; }
+  .sommaire .st { font: 500 1.05rem/1.3 'Cabinet Grotesk', sans-serif; overflow-wrap: anywhere; }
+  .sommaire .sq { font: italic 400 .85rem/1.4 'Cabinet Grotesk', sans-serif; opacity: .65; }
   .sommaire a:hover .st { color: #4a1518; text-decoration: underline; text-underline-offset: 3px; }
   .carte { scroll-margin-top: 110px; }
 </style>
@@ -488,7 +487,7 @@
   <div class="rosace" aria-hidden="true"></div>
   <span>Nancy</span>
 </footer>
-<script src="/assets/js/nav.js?v=36"></script>
+<script src="/assets/js/nav.js?v=37"></script>
 <script>
 (function () {
   var mots = document.querySelectorAll('.lecture-texte span'); if (!mots.length) return;
@@ -503,6 +502,6 @@
   var att = false; addEventListener('scroll', function () { if (!att) { att = true; requestAnimationFrame(function () { att = false; maj(); }); } }, { passive: true }); maj();
 })();
 </script>
-<script src="/assets/js/visionneuse.js?v=3"></script>
+<script src="/assets/js/visionneuse.js?v=4"></script>
 </body>
 </html>

@@ -19,12 +19,11 @@
   <meta property="og:locale" content="fr_FR">
   <meta property="og:site_name" content="Basilique Saint-Epvre">
   <meta name="twitter:card" content="summary_large_image">
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Familjen+Grotesk:wght@400;500;600;700&family=Source+Sans+3:ital,wght@0,400;0,600;0,700;1,400&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="/assets/css/nav.css?v=13">
+  <link rel="preload" href="/assets/fonts/cabinet-grotesk/CabinetGrotesk-Variable.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="/assets/css/polices.css?v=1">
+  <link rel="stylesheet" href="/assets/css/nav.css?v=14">
   <style>
-  :root { --b: #4a1518; --n: #213448; --p: #fbf9f5; --g: 'Familjen Grotesk', 'Helvetica Neue', Arial, sans-serif; --s: 'Source Sans 3', 'Helvetica Neue', Arial, sans-serif; }
+  :root { --b: #4a1518; --n: #213448; --p: #fbf9f5; --g: 'Cabinet Grotesk', 'Helvetica Neue', Arial, sans-serif; --s: 'Cabinet Grotesk', 'Helvetica Neue', Arial, sans-serif; }
   * { box-sizing: border-box; }
   body { margin: 0; background: var(--p); color: var(--n); font: 400 18px/1.65 var(--s); }
   a { color: inherit; }
@@ -87,7 +86,7 @@
   .vis-med:hover, .vis-med.on { box-shadow: 0 16px 40px rgba(0,0,0,.55); z-index: 3; }
   .vis-med:hover img, .vis-med.on img { filter: none; }
   @keyframes flotte { 0%, 100% { margin-top: 0; } 50% { margin-top: -10px; } }
-  .vis-nom { position: absolute; left: 50%; top: 50%; translate: -50% -50%; margin: 0; padding: .6rem 1.4rem; border-radius: 999px; background: #4a1518; color: #fbf9f5; font: 600 clamp(1rem, 1.8vw, 1.35rem) 'Familjen Grotesk', sans-serif; letter-spacing: .02em; white-space: nowrap; z-index: 1; box-shadow: 0 8px 26px rgba(0,0,0,.35); pointer-events: none; }
+  .vis-nom { position: absolute; left: 50%; top: 50%; translate: -50% -50%; margin: 0; padding: .6rem 1.4rem; border-radius: 999px; background: #4a1518; color: #fbf9f5; font: 600 clamp(1rem, 1.8vw, 1.35rem) 'Cabinet Grotesk', sans-serif; letter-spacing: .02em; white-space: nowrap; z-index: 1; box-shadow: 0 8px 26px rgba(0,0,0,.35); pointer-events: none; }
   .vis-credit { position: absolute; left: 1rem; right: 1rem; bottom: .8rem; margin: 0; font-size: .66rem; color: rgba(251,249,245,.6); text-align: center; z-index: 2; }
   @media (max-width: 700px) { .vis-med { width: calc(var(--t) * .75); height: calc(var(--t) * .75); } }
   @media (prefers-reduced-motion: reduce) { .vis-med { animation: none; } .vis-fond { transition: opacity .3s; } }
@@ -305,7 +304,7 @@
   <div class="rosace" aria-hidden="true"></div>
   <span>Nancy</span>
 </footer>
-<script src="/assets/js/nav.js?v=36"></script>
+<script src="/assets/js/nav.js?v=37"></script>
 <script>
 (function () {
   var V = document.querySelector('.vis'), M = [].slice.call(document.querySelectorAll('.vis-med')), nom = document.getElementById('vis-nom'); if (!V) return;
@@ -318,8 +317,6 @@
     var dt = Math.min(64, t - last); last = t; if (!pause && !red) a0 += dt;
     M.forEach(function (m) { var a = m._p + a0 * m._v; m.style.transform = 'translate(' + (Math.cos(a) * m._R).toFixed(1) + 'px,' + (Math.sin(a) * m._R).toFixed(1) + 'px)' + (m.classList.contains('on') ? ' scale(1.22)' : ''); });
     requestAnimationFrame(place);
-  }
-  requestAnimationFrame(place);
   }
   requestAnimationFrame(place);
 })();

@@ -25,10 +25,9 @@
   <meta name="twitter:title"       content="Sauvegarde &amp; Restauration — Basilique Saint-Epvre">
   <meta name="twitter:description" content="Chronologie des travaux de restauration de la Basilique Saint-Epvre, monument historique de Nancy.">
   <meta name="twitter:image"       content="https://basiliquesaintepvre.com/assets/img/site/1KsnaVUGmNyYVbxjMUoRgWTl4B44Ikh3n.jpg">
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Familjen+Grotesk:wght@400;500;600;700&family=Source+Sans+3:ital,wght@0,400;0,600;0,700;1,400&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="../assets/css/nav.css?v=13">
+  <link rel="preload" href="/assets/fonts/cabinet-grotesk/CabinetGrotesk-Variable.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="/assets/css/polices.css?v=1">
+  <link rel="stylesheet" href="../assets/css/nav.css?v=14">
   <style>
     /* ══ Les Grandes Orgues — mise en page inspirée de la Monographie de 1890 ══
        Trois couleurs : bordeaux, bleu marine, blanc (jamais bordeaux et bleu marine côte à côte).
@@ -36,7 +35,7 @@
     :root {
       --bordeaux: #4a1518; --navy: #213448; --blanc: #ffffff; --papier: #fbf9f5;
       --gris: #59626e; --filet: rgba(33,52,72,.18);
-      --titre: 'Familjen Grotesk', 'Helvetica Neue', Arial, sans-serif; --texte: 'Source Sans 3', 'Helvetica Neue', Arial, sans-serif;
+      --titre: 'Cabinet Grotesk', 'Helvetica Neue', Arial, sans-serif; --texte: 'Cabinet Grotesk', 'Helvetica Neue', Arial, sans-serif;
     }
     * { box-sizing: border-box; }
     html { scroll-behavior: smooth; }
@@ -442,7 +441,7 @@
 
     /* Ce qui suit une bande empilée doit passer au-dessus d'elle, sinon la bande collée le recouvre et la page semble bloquée */
     main > .pile ~ * { position: relative; z-index: 1; }
-.alerte { margin: 0 0 1.4rem; font: 600 clamp(1.7rem, 4.2vw, 2.6rem)/1.12 'Familjen Grotesk', 'Helvetica Neue', Arial, sans-serif; letter-spacing: -.02em; }
+.alerte { margin: 0 0 1.4rem; font: 600 clamp(1.7rem, 4.2vw, 2.6rem)/1.12 'Cabinet Grotesk', 'Helvetica Neue', Arial, sans-serif; letter-spacing: -.02em; }
 </style>
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Basilique Saint-Epvre", "item": "https://basiliquesaintepvre.com/"}, {"@type": "ListItem", "position": 2, "name": "Sauvegarde et restauration", "item": "https://basiliquesaintepvre.com/sauvegarde-et-restauration/"}]}</script>
 </head>
@@ -629,12 +628,12 @@
     document.querySelectorAll('.sommaire a').forEach(function (a) { io.observe(a); });
   })();
 </script>
-<script defer src="../assets/js/nav.js?v=36"></script>
+<script defer src="../assets/js/nav.js?v=37"></script>
 <script>
   (function () { var b = document.querySelector('.barre'); if (!b) return;
     if (!('IntersectionObserver' in window)) { b.classList.add('vu'); return; }
     new IntersectionObserver(function (es, o) { if (es[0].isIntersecting) { b.classList.add('vu'); o.disconnect(); } }, { threshold: .5 }).observe(b); })();
 </script>
-<script src="/assets/js/visionneuse.js?v=3"></script>
+<script src="/assets/js/visionneuse.js?v=4"></script>
 </body>
 </html>

@@ -19,13 +19,12 @@
   <meta property="og:locale" content="fr_FR">
   <meta property="og:site_name" content="Basilique Saint-Epvre">
   <meta name="twitter:card" content="summary_large_image">
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Familjen+Grotesk:wght@400;500;600;700&family=Source+Sans+3:ital,wght@0,400;0,600;0,700;1,400&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="/assets/css/nav.css?v=13">
+  <link rel="preload" href="/assets/fonts/cabinet-grotesk/CabinetGrotesk-Variable.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="/assets/css/polices.css?v=1">
+  <link rel="stylesheet" href="/assets/css/nav.css?v=14">
   <style>
     :root { --bordeaux: #4a1518; --navy: #213448; --papier: #fbf9f5; --blanc: #fff;
-      --grot: 'Familjen Grotesk', 'Helvetica Neue', Arial, sans-serif; --sans: 'Source Sans 3', 'Helvetica Neue', Arial, sans-serif; }
+      --grot: 'Cabinet Grotesk', 'Helvetica Neue', Arial, sans-serif; --sans: 'Cabinet Grotesk', 'Helvetica Neue', Arial, sans-serif; }
     * { box-sizing: border-box; }
     body { margin: 0; background: var(--papier); color: var(--navy); font: 400 19px/1.65 var(--sans); }
     a { color: inherit; }
@@ -73,27 +72,27 @@
     .plan-vue.tire { cursor: grabbing; }
     .plan { display: block; width: 100%; height: 100%; user-select: none; -webkit-user-select: none; }
     .plan-ctrl { position: absolute; right: max(16px, 2vw); bottom: max(16px, 3vh); display: grid; gap: 8px; z-index: 2; }
-    .plan-ctrl button { width: 46px; height: 46px; border-radius: 50%; border: 1px solid rgba(251,249,245,.35); background: rgba(33,52,72,.85); color: #fbf9f5; font: 500 1.4rem/1 'Familjen Grotesk', sans-serif; cursor: pointer; }
-    .plan-aide { position: absolute; left: max(16px, 2vw); bottom: max(16px, 3vh); z-index: 2; margin: 0; font: 500 .85rem 'Familjen Grotesk', sans-serif; color: rgba(251,249,245,.7); }
+    .plan-ctrl button { width: 46px; height: 46px; border-radius: 50%; border: 1px solid rgba(251,249,245,.35); background: rgba(33,52,72,.85); color: #fbf9f5; font: 500 1.4rem/1 'Cabinet Grotesk', sans-serif; cursor: pointer; }
+    .plan-aide { position: absolute; left: max(16px, 2vw); bottom: max(16px, 3vh); z-index: 2; margin: 0; font: 500 .85rem 'Cabinet Grotesk', sans-serif; color: rgba(251,249,245,.7); }
     .carte-txt { padding: 0 max(16px, 4vw); }
     .plan .parcs path { fill: rgba(251,249,245,.07); }
     .plan .rues path { fill: none; stroke: rgba(251,249,245,.2); stroke-linecap: round; stroke-linejoin: round; }
     .plan .bati { fill: #4a1518; stroke: #fbf9f5; stroke-width: 1.5; }
     .plan .lignes path { fill: none; stroke: #fbf9f5; stroke-width: 2; stroke-dasharray: 7 7; opacity: .85; }
     .plan .pt { fill: #213448; stroke: #fbf9f5; stroke-width: 2.5; }
-    .plan .lieu { fill: #fbf9f5; font: 700 15px 'Familjen Grotesk', sans-serif; letter-spacing: .08em; paint-order: stroke; stroke: #213448; stroke-width: 5px; }
+    .plan .lieu { fill: #fbf9f5; font: 700 15px 'Cabinet Grotesk', sans-serif; letter-spacing: .08em; paint-order: stroke; stroke: #213448; stroke-width: 5px; }
     .plan .dist rect { fill: #fbf9f5; }
-    .plan .dist text { fill: #213448; font: 700 15px 'Familjen Grotesk', sans-serif; text-anchor: middle; }
+    .plan .dist text { fill: #213448; font: 700 15px 'Cabinet Grotesk', sans-serif; text-anchor: middle; }
     .plan .basil path { fill: #fbf9f5; }
-    .plan .basil text { fill: #4a1518; font: 700 11px 'Familjen Grotesk', sans-serif; text-anchor: middle; letter-spacing: .05em; }
+    .plan .basil text { fill: #4a1518; font: 700 11px 'Cabinet Grotesk', sans-serif; text-anchor: middle; letter-spacing: .05em; }
     .carte-txt { max-width: 1100px; margin: 3rem auto 0; display: grid; grid-template-columns: 1.1fr 1fr; gap: 2rem 4rem; }
-    .carte-txt h2 { margin: 0 0 1rem; font: 600 clamp(2rem, 5vw, 3.4rem)/1 'Familjen Grotesk', sans-serif; text-transform: uppercase; letter-spacing: -.02em; color: #fbf9f5; }
+    .carte-txt h2 { margin: 0 0 1rem; font: 600 clamp(2rem, 5vw, 3.4rem)/1 'Cabinet Grotesk', sans-serif; text-transform: uppercase; letter-spacing: -.02em; color: #fbf9f5; }
     .carte-txt p { margin: 0 0 1rem; font-size: 1.15rem; line-height: 1.55; opacity: .9; }
     .carte-txt ul { list-style: none; margin: 0; padding: 0; }
-    .carte-txt li { margin: 0 0 .8rem; padding: 0; font: 500 1rem 'Familjen Grotesk', sans-serif; letter-spacing: .06em; text-transform: uppercase; opacity: .85; }
+    .carte-txt li { margin: 0 0 .8rem; padding: 0; font: 500 1rem 'Cabinet Grotesk', sans-serif; letter-spacing: .06em; text-transform: uppercase; opacity: .85; }
     .carte-txt li::before { display: none; }
     .carte-txt li b { font-weight: 700; opacity: 1; }
-    .carte-txt a { color: #fbf9f5; font: 600 1rem 'Familjen Grotesk', sans-serif; }
+    .carte-txt a { color: #fbf9f5; font: 600 1rem 'Cabinet Grotesk', sans-serif; }
     .carte-txt small { display: block; margin-top: 2rem; font-size: .8rem; opacity: .55; }
     @media (max-width: 760px) { .carte-txt { grid-template-columns: 1fr; } .plan .lieu { font-size: 22px; } .plan .dist text { font-size: 20px; } }
   </style>
@@ -136,8 +135,8 @@
   <span>Nancy</span>
 </footer>
 
-<script src="/assets/js/nav.js?v=36"></script>
-<script src="/assets/js/visionneuse.js?v=3"></script>
+<script src="/assets/js/nav.js?v=37"></script>
+<script src="/assets/js/visionneuse.js?v=4"></script>
 <script>
 (function () {
   var v = document.getElementById('vue'), s = document.getElementById('plan'); if (!s) return;

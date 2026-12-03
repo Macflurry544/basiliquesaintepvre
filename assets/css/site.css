@@ -13,8 +13,8 @@
   --l-gold:   #a8874a;
   --l-lapis:  #213448;
   --l-ease:   cubic-bezier(0.22, 1, 0.36, 1);
-  --l-titre:  'Uncial Antiqua', Georgia, serif;
-  --l-texte:  'EB Garamond', Georgia, serif;
+  --l-titre:  'Cabinet Grotesk', 'Helvetica Neue', Arial, sans-serif;
+  --l-texte:  'Cabinet Grotesk', 'Helvetica Neue', Arial, sans-serif;
 }
 
 /* ── Lecture ────────────────────────────────────────────────────── */

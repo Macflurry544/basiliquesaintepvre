@@ -25,10 +25,9 @@
   <meta name="twitter:title"       content="Les Grandes Orgues — Basilique Saint-Epvre">
   <meta name="twitter:description" content="Histoire et caractéristiques des grandes orgues de la Basilique Saint-Epvre à Nancy.">
   <meta name="twitter:image"       content="https://basiliquesaintepvre.com/assets/img/site/1KsnaVUGmNyYVbxjMUoRgWTl4B44Ikh3n.jpg">
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Familjen+Grotesk:wght@400;500;600;700&family=Source+Sans+3:ital,wght@0,400;0,600;0,700;1,400&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="../assets/css/nav.css?v=13">
+  <link rel="preload" href="/assets/fonts/cabinet-grotesk/CabinetGrotesk-Variable.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="/assets/css/polices.css?v=1">
+  <link rel="stylesheet" href="../assets/css/nav.css?v=14">
   <style>
     /* ══ Les Grandes Orgues — mise en page inspirée de la Monographie de 1890 ══
        Trois couleurs : bordeaux, bleu marine, blanc (jamais bordeaux et bleu marine côte à côte).
@@ -36,7 +35,7 @@
     :root {
       --bordeaux: #4a1518; --navy: #213448; --blanc: #ffffff; --papier: #fbf9f5;
       --gris: #59626e; --filet: rgba(33,52,72,.18);
-      --titre: 'Familjen Grotesk', 'Helvetica Neue', Arial, sans-serif; --texte: 'Source Sans 3', 'Helvetica Neue', Arial, sans-serif;
+      --titre: 'Cabinet Grotesk', 'Helvetica Neue', Arial, sans-serif; --texte: 'Cabinet Grotesk', 'Helvetica Neue', Arial, sans-serif;
     }
     * { box-sizing: border-box; }
     html { scroll-behavior: smooth; }
@@ -483,7 +482,7 @@
 
     .photo-large { margin: 0; background: #1e2b3a; }
     .photo-large img { width: 100%; max-height: 92vh; object-fit: cover; display: block; }
-    .photo-large figcaption { padding: .8rem max(16px, 5vw) 1rem; font: 400 .9rem/1.4 'Source Sans 3', sans-serif; color: rgba(251,249,245,.8); }
+    .photo-large figcaption { padding: .8rem max(16px, 5vw) 1rem; font: 400 .9rem/1.4 'Cabinet Grotesk', sans-serif; color: rgba(251,249,245,.8); }
 </style>
   <script type="application/ld+json">
   {
@@ -882,7 +881,7 @@
     document.querySelectorAll('.sommaire a').forEach(function (a) { io.observe(a); });
   })();
 </script>
-<script defer src="../assets/js/nav.js?v=36"></script>
+<script defer src="../assets/js/nav.js?v=37"></script>
 <script>
   // Schéma du buffet : la pastille et la légende du même numéro s'allument ensemble
   (function () {
@@ -901,6 +900,6 @@
     if (sch) sch.addEventListener('mouseleave', function () { allume(''); });
   })();
 </script>
-<script src="/assets/js/visionneuse.js?v=3"></script>
+<script src="/assets/js/visionneuse.js?v=4"></script>
 </body>
 </html>

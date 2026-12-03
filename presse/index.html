@@ -25,10 +25,9 @@
   <meta name="twitter:title"       content="Presse de l'époque — Basilique Saint-Epvre">
   <meta name="twitter:description" content="Archives de presse du XIXe et XXe siècle sur la Basilique Saint-Epvre à Nancy.">
   <meta name="twitter:image"       content="https://basiliquesaintepvre.com/assets/img/site/1KsnaVUGmNyYVbxjMUoRgWTl4B44Ikh3n.jpg">
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Familjen+Grotesk:wght@400;500;600;700&family=Source+Sans+3:ital,wght@0,400;0,600;0,700;1,400&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="../assets/css/nav.css?v=13">
+  <link rel="preload" href="/assets/fonts/cabinet-grotesk/CabinetGrotesk-Variable.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="/assets/css/polices.css?v=1">
+  <link rel="stylesheet" href="../assets/css/nav.css?v=14">
   <style>
     /* ══ Les Grandes Orgues — mise en page inspirée de la Monographie de 1890 ══
        Trois couleurs : bordeaux, bleu marine, blanc (jamais bordeaux et bleu marine côte à côte).
@@ -36,7 +35,7 @@
     :root {
       --bordeaux: #4a1518; --navy: #213448; --blanc: #ffffff; --papier: #fbf9f5;
       --gris: #59626e; --filet: rgba(33,52,72,.18);
-      --titre: 'Familjen Grotesk', 'Helvetica Neue', Arial, sans-serif; --texte: 'Source Sans 3', 'Helvetica Neue', Arial, sans-serif;
+      --titre: 'Cabinet Grotesk', 'Helvetica Neue', Arial, sans-serif; --texte: 'Cabinet Grotesk', 'Helvetica Neue', Arial, sans-serif;
     }
     * { box-sizing: border-box; }
     html { scroll-behavior: smooth; }
@@ -431,7 +430,7 @@
     .poeme-auteur { display: block; margin-top: 1.2rem; font-size: .85rem; letter-spacing: .2em; text-transform: uppercase; opacity: .75; }
     @media (max-width: 820px) { .art-gauche { position: relative; top: 0; } .bande.art .bande-grille { grid-template-columns: 1fr; gap: 1rem; } }
   .discours { margin: 1.4rem 0; border-top: 1px solid currentColor; border-bottom: 1px solid currentColor; }
-  .discours summary { list-style: none; cursor: pointer; padding: .9rem 0; font: 600 1rem var(--titre, 'Familjen Grotesk', sans-serif); display: flex; align-items: center; gap: .6rem; }
+  .discours summary { list-style: none; cursor: pointer; padding: .9rem 0; font: 600 1rem var(--titre, 'Cabinet Grotesk', sans-serif); display: flex; align-items: center; gap: .6rem; }
   .discours summary::-webkit-details-marker { display: none; }
   .discours .plus { display: inline-grid; place-items: center; width: 1.6rem; height: 1.6rem; border: 1px solid currentColor; border-radius: 50%; font-size: 1.1rem; line-height: 1; transition: transform .3s; }
   .discours[open] .plus { transform: rotate(45deg); }
@@ -753,7 +752,7 @@
     document.querySelectorAll('.sommaire a').forEach(function (a) { io.observe(a); });
   })();
 </script>
-<script defer src="../assets/js/nav.js?v=36"></script>
-<script src="/assets/js/visionneuse.js?v=3"></script>
+<script defer src="../assets/js/nav.js?v=37"></script>
+<script src="/assets/js/visionneuse.js?v=4"></script>
 </body>
 </html>

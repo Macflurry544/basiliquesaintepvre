@@ -38,6 +38,7 @@
 
     /* Contenu : titres et listes à puces carrées, sans rien de plus */
     main.col { padding-top: 5.5rem; padding-bottom: 6rem; }
+    .non-affilie { margin: .8rem 0 0; font-size: .95rem; opacity: .75; }
     h2 { margin: 0 0 1rem; font: 500 clamp(1.9rem, 4vw, 2.6rem)/1.05 var(--grot); letter-spacing: -.025em; }
     h2 + ul { margin-top: 0; }
     section + section { margin-top: 3.4rem; }
@@ -95,7 +96,7 @@
   <p class="etat" id="etat" aria-live="polite"></p>
 
   <section>
-    <h2>Nos horaires</h2>
+    <h2>Les horaires</h2>
     <ul>
       <li>Le <strong>samedi</strong>, de <strong>16h30 à 18h30</strong> : confessions et visites libres.</li>
       <li>Dernière entrée à <strong>18h20</strong>.</li>
@@ -114,6 +115,7 @@
       <li>Du <strong>lundi au vendredi</strong> à <strong>8h30</strong>, à la crypte.</li>
       <li>Horaires à jour sur le <a href="https://www.oratoire-nancy.org/messes-et-offices-a-st-epvre/" target="_blank" rel="noopener">site de l'Oratoire ↗</a>.</li>
     </ul>
+    <p class="non-affilie"><em>Ce site n’est pas affilié à l’Oratoire.</em></p>
   </div>
   </section>
 
@@ -143,7 +145,7 @@
       var d = new Date(), m = d.getHours() * 60 + d.getMinutes(), sam = d.getDay() === 6;
       var ouverte = sam && m >= 990 && m < 1100;
       e.classList.toggle('ouverte', ouverte); document.body.classList.toggle('ouverte', ouverte);
-      e.textContent = ouverte ? 'Ouverte en ce moment, jusqu\'à 18h30' : sam && m < 990 ? 'Ouverture aujourd\'hui à 16h30' : 'Fermée en ce moment · prochaine ouverture samedi à 16h30';
+      e.textContent = ouverte ? 'Ouverte en ce moment, jusqu\'à 18h30' : sam && m < 990 ? 'Ouverture aujourd\'hui à 16h30' : 'Fermée en ce moment – prochaine ouverture samedi à 16h30';
     }
     maj(); setInterval(maj, 60000);
   })();

@@ -92,6 +92,10 @@
     document.head.appendChild(lf);
   }
 
+  /* Easter eggs (assets/js/oeufs.js), chargés une fois la page en place */
+  function oeufs() { if (document.querySelector('script[src*="oeufs.js"]')) return; var so = document.createElement('script'); so.src = '/assets/js/oeufs.js?v=2'; so.async = true; document.body.appendChild(so); }
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', oeufs); else oeufs();
+
   var closeSVG =
     '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true">'
     + '<line x1="4" y1="4" x2="20" y2="20"/><line x1="20" y1="4" x2="4" y2="20"/></svg>';

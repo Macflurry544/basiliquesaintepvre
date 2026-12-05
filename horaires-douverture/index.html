@@ -38,7 +38,14 @@
 
     /* Contenu : titres et listes à puces carrées, sans rien de plus */
     main.col { padding-top: 5.5rem; padding-bottom: 6rem; }
-    .non-affilie { margin: .8rem 0 0; font-size: .95rem; opacity: .75; }
+    .oratoire { display: flex; align-items: center; justify-content: space-between; gap: 1.4rem; margin-top: 1.8rem; padding: 1.3rem 1.6rem; border-radius: 14px;
+      background: var(--bordeaux); color: var(--blanc); text-decoration: none; font: 400 1.05rem/1.45 var(--grot); transition: transform .3s, box-shadow .3s; }
+    .oratoire b { display: block; margin-top: .25rem; font-weight: 600; font-size: 1.2rem; }
+    .oratoire .fl { flex: none; font-size: 1.8rem; line-height: 1; transition: translate .3s; }
+    .oratoire:hover { transform: translateY(-3px); box-shadow: 0 10px 24px rgba(74,21,24,.18); }
+    .oratoire:hover .fl { translate: 4px 0; }
+    .oratoire:focus-visible { outline: 3px solid var(--navy); outline-offset: 3px; }
+    @media (max-width: 560px) { .oratoire { gap: .8rem; padding: 1.1rem 1.15rem; font-size: .95rem; } .oratoire b { font-size: 1.05rem; } .oratoire .fl { font-size: 1.4rem; } }
     .susceptible { margin: 4rem 0 0; padding-top: 1.6rem; border-top: 1px solid rgba(33,52,72,.14); font-size: .95rem; opacity: .75; text-align: center; }
     h2 { margin: 0 0 1rem; font: 500 clamp(1.9rem, 4vw, 2.6rem)/1.05 var(--grot); letter-spacing: -.025em; }
     h2 + ul { margin-top: 0; }
@@ -113,9 +120,11 @@
     <ul>
       <li>Le <strong>dimanche</strong> à <strong>9h30</strong> et <strong>11h</strong>.</li>
       <li>Du <strong>lundi au vendredi</strong> à <strong>8h30</strong>, à la crypte.</li>
-      <li>Tous les horaires sont disponibles sur le <a href="https://www.oratoire-nancy.org/messes-et-offices-a-st-epvre/" target="_blank" rel="noopener">site de l’Oratoire ↗</a>.</li>
     </ul>
-    <p class="non-affilie"><em>Ce site n’est pas affilié à l’Oratoire.</em></p>
+    <a class="oratoire" href="https://www.oratoire-nancy.org/messes-et-offices-a-st-epvre/" target="_blank" rel="noopener">
+      <span>Ce site n’est pas affilié à la communauté qui gère la paroisse. <b>Les horaires officiels se trouvent sur leur site</b></span>
+      <span class="fl" aria-hidden="true">→</span>
+    </a>
   </div>
   </section>
 

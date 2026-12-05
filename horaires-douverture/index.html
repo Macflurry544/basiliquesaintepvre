@@ -38,7 +38,7 @@
 
     /* Contenu : titres et listes à puces carrées, sans rien de plus */
     main.col { padding-top: 5.5rem; padding-bottom: 6rem; }
-    .oratoire { display: flex; align-items: center; justify-content: space-between; gap: 1.4rem; margin-top: 1.8rem; padding: 1.3rem 1.6rem; border-radius: 14px;
+    .oratoire { display: flex; align-items: center; justify-content: space-between; gap: 1.4rem; margin: 0 0 2.4rem; padding: 1.3rem 1.6rem; border-radius: 14px;
       background: var(--bordeaux); color: var(--blanc); text-decoration: none; font: 400 1.05rem/1.45 var(--grot); transition: transform .3s, box-shadow .3s; }
     .oratoire b { display: block; margin-top: .25rem; font-weight: 600; font-size: 1.2rem; }
     .oratoire .fl { flex: none; font-size: 1.8rem; line-height: 1; transition: translate .3s; }
@@ -101,6 +101,10 @@
 <div class="orn ferronnerie" style="--src:url(/assets/ornements/grille-lorraine.svg?v=4)" aria-hidden="true"></div>
 
 <main class="col">
+  <a class="oratoire" href="https://www.oratoire-nancy.org/messes-et-offices-a-st-epvre/" target="_blank" rel="noopener">
+    <span>Ce site n’est pas affilié à la communauté qui gère la paroisse. <b>Les horaires officiels se trouvent sur leur site</b></span>
+    <span class="fl" aria-hidden="true">→</span>
+  </a>
   <p class="etat" id="etat" aria-live="polite"></p>
 
   <section>
@@ -121,10 +125,6 @@
       <li>Le <strong>dimanche</strong> à <strong>9h30</strong> et <strong>11h</strong>.</li>
       <li>Du <strong>lundi au vendredi</strong> à <strong>8h30</strong>, à la crypte.</li>
     </ul>
-    <a class="oratoire" href="https://www.oratoire-nancy.org/messes-et-offices-a-st-epvre/" target="_blank" rel="noopener">
-      <span>Ce site n’est pas affilié à la communauté qui gère la paroisse. <b>Les horaires officiels se trouvent sur leur site</b></span>
-      <span class="fl" aria-hidden="true">→</span>
-    </a>
   </div>
   </section>
 

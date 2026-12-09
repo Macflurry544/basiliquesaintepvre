@@ -2,11 +2,12 @@
 <html lang="fr">
 <head>
   <meta charset="UTF-8">
+  <script>document.documentElement.classList.add('js')</script>
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
 
   <!-- ══ SEO ══════════════════════════════════════════════════ -->
   <title>Basilique Saint-Epvre de Nancy : visite, histoire et messes</title>
-  <meta name="description" content="Découvrez la Basilique Saint-Epvre de Nancy, chef-d'œuvre du néo-gothique lorrain érigé entre 1864 et 1871. Horaires des messes, histoire, grandes orgues et vitraux.">
+  <meta name="description" content="Basilique Saint-Epvre de Nancy, chef-d&#x27;œuvre néo-gothique bâti de 1864 à 1875 dans la Ville-Vieille : visite, histoire, grandes orgues, vitraux et horaires.">
   <meta name="robots" content="index, follow">
   <link rel="canonical" href="https://basiliquesaintepvre.com/">
   <meta name="theme-color" content="#4a1518">
@@ -86,6 +87,8 @@
 
   /* Bienvenue : le mot défile, il passe en bordeaux sur la photo */
   .bienvenue { position: relative; padding: 7rem 0 4rem; overflow: hidden; text-align: center; }
+  /* Images de fond chargées seulement à l’approche (voir le script « tard » en bas de page) */
+  .js .tard, .js .tard i { background-image: none !important; }
   .bienvenue .cadre { position: relative; width: min(620px, 80vw); aspect-ratio: 4 / 3; margin: 0 auto; background: url(/assets/img/accueil/facade.jpg) center / cover; }
   .defile { position: absolute; left: 0; right: 0; overflow: hidden; top: calc(7rem + min(620px, 80vw) * .375); translate: 0 -50%; white-space: nowrap; font-family: var(--titre); font-size: clamp(5rem, 15vw, 13rem); line-height: 1; pointer-events: none; }
   .defile span { display: inline-block; animation: defile 38s linear infinite; padding-right: .4em; }
@@ -268,7 +271,7 @@
 
 <section class="rouge">
   <div class="bienvenue">
-    <div class="cadre" role="img" aria-label="La façade de la basilique"></div>
+    <div class="cadre tard" role="img" aria-label="La façade de la basilique"></div>
     <div class="defile" aria-hidden="true"><span>Bienvenue — Bienvenue — Bienvenue — </span><span>Bienvenue — Bienvenue — Bienvenue — </span></div>
     <div class="defile dessus" aria-hidden="true"><span>Bienvenue — Bienvenue — Bienvenue — </span><span>Bienvenue — Bienvenue — Bienvenue — </span></div>
     <h2>Découvrir Saint-Epvre</h2>
@@ -290,9 +293,9 @@
   </div>
 
   <div class="large colonnes">
-    <a href="/horaires-douverture/" class="apparait"><span class="ph" style="background-image:url(/assets/img/accueil/nef-principale.jpg)"></span><small>Votre visite</small><h3>Une église ouverte à tous</h3><p>Pour la prière, le silence et la contemplation. Entrée libre.</p><span class="fl">→</span></a>
-    <a href="https://www.oratoire-nancy.org/messes-et-offices-a-st-epvre/" class="apparait"><span class="ph" style="background-image:url(/assets/img/orgues/clavier.jpg)"></span><small>Prier</small><h3>Messes et offices</h3><p>Laudes, vêpres et messes, avec la Congrégation de l'Oratoire.</p><span class="fl">→</span></a>
-    <a href="/bibliographie/" class="apparait"><span class="ph" style="background-image:url(/assets/img/biblio/mono.jpg)"></span><small>Lire</small><h3>Les livres de la basilique</h3><p>La monographie de 1890 et toutes nos sources.</p><span class="fl">→</span></a>
+    <a href="/horaires-douverture/" class="apparait"><span class="ph tard" style="background-image:url(/assets/img/accueil/nef-principale.jpg)"></span><small>Votre visite</small><h3>Une église ouverte à tous</h3><p>Pour la prière, le silence et la contemplation. Entrée libre.</p><span class="fl">→</span></a>
+    <a href="https://www.oratoire-nancy.org/messes-et-offices-a-st-epvre/" class="apparait"><span class="ph tard" style="background-image:url(/assets/img/orgues/clavier.jpg)"></span><small>Prier</small><h3>Messes et offices</h3><p>Laudes, vêpres et messes, avec la Congrégation de l'Oratoire.</p><span class="fl">→</span></a>
+    <a href="/bibliographie/" class="apparait"><span class="ph tard" style="background-image:url(/assets/img/biblio/mono.jpg)"></span><small>Lire</small><h3>Les livres de la basilique</h3><p>La monographie de 1890 et toutes nos sources.</p><span class="fl">→</span></a>
   </div>
 
   <div class="livret large apparait">
@@ -308,7 +311,7 @@
   <div class="temps large">
     <h2 class="geant apparait">Les grandes<br>orgues de 1867</h2>
     <ul class="liste">
-      <li><a href="/les-grandes-orgues/" class="apparait"><span class="vign" style="background-image:url(/assets/img/orgues/tribune.jpg)"></span><span><small>Merklin-Schütze</small><h3>Médaille d'or, Bruckner et 44 jeux</h3><p>L'histoire de l'instrument, jeu par jeu.</p></span><span class="fl">→</span></a></li>
+      <li><a href="/les-grandes-orgues/" class="apparait"><span class="vign tard" style="background-image:url(/assets/img/orgues/tribune.jpg)"></span><span><small>Merklin-Schütze</small><h3>Médaille d'or, Bruckner et 44 jeux</h3><p>L'histoire de l'instrument, jeu par jeu.</p></span><span class="fl">→</span></a></li>
     </ul>
   </div>
 </section>
@@ -329,7 +332,7 @@
       <a class="bloc w mince apparait" href="/basilique-3d/"><h3>Survoler la basilique en 3D</h3></a>
     </div>
     <div class="blocs un">
-      <a class="bloc w apparait" href="/musee-virtuel/"><h3>Le musée virtuel</h3><span class="galerie" aria-hidden="true"><span class="colonne c0"><span class="piste"><i style="background-image:url(/assets/img/musee/m68-0.webp?v=2)"></i><i style="background-image:url(/assets/img/musee/m88-0.webp?v=2)"></i><i style="background-image:url(/assets/img/musee/m78-2.webp?v=2)"></i><i style="background-image:url(/assets/img/musee/m90-3.webp?v=2)"></i><i style="background-image:url(/assets/img/musee/m70-1.webp?v=2)"></i><i style="background-image:url(/assets/img/musee/m94-1.webp?v=2)"></i><i style="background-image:url(/assets/img/musee/m68-0.webp?v=2)"></i><i style="background-image:url(/assets/img/musee/m88-0.webp?v=2)"></i><i style="background-image:url(/assets/img/musee/m78-2.webp?v=2)"></i><i style="background-image:url(/assets/img/musee/m90-3.webp?v=2)"></i><i style="background-image:url(/assets/img/musee/m70-1.webp?v=2)"></i><i style="background-image:url(/assets/img/musee/m94-1.webp?v=2)"></i></span></span><span class="colonne c1"><span class="piste"><i style="background-image:url(/assets/img/musee/m76-0.webp?v=2)"></i><i style="background-image:url(/assets/img/musee/m84-1.webp?v=2)"></i><i style="background-image:url(/assets/img/musee/m92-5.webp?v=2)"></i><i style="background-image:url(/assets/img/musee/m74-0.webp?v=2)"></i><i style="background-image:url(/assets/img/musee/m78-0.webp?v=2)"></i><i style="background-image:url(/assets/img/musee/m88-5.webp?v=2)"></i><i style="background-image:url(/assets/img/musee/m76-0.webp?v=2)"></i><i style="background-image:url(/assets/img/musee/m84-1.webp?v=2)"></i><i style="background-image:url(/assets/img/musee/m92-5.webp?v=2)"></i><i style="background-image:url(/assets/img/musee/m74-0.webp?v=2)"></i><i style="background-image:url(/assets/img/musee/m78-0.webp?v=2)"></i><i style="background-image:url(/assets/img/musee/m88-5.webp?v=2)"></i></span></span><span class="colonne c2"><span class="piste"><i style="background-image:url(/assets/img/musee/m90-7.webp?v=2)"></i><i style="background-image:url(/assets/img/musee/m72-0.webp?v=2)"></i><i style="background-image:url(/assets/img/musee/m84-4.webp?v=2)"></i><i style="background-image:url(/assets/img/musee/m92-2.webp?v=2)"></i><i style="background-image:url(/assets/img/musee/m68-2.webp?v=2)"></i><i style="background-image:url(/assets/img/musee/m94-6.webp?v=2)"></i><i style="background-image:url(/assets/img/musee/m90-7.webp?v=2)"></i><i style="background-image:url(/assets/img/musee/m72-0.webp?v=2)"></i><i style="background-image:url(/assets/img/musee/m84-4.webp?v=2)"></i><i style="background-image:url(/assets/img/musee/m92-2.webp?v=2)"></i><i style="background-image:url(/assets/img/musee/m68-2.webp?v=2)"></i><i style="background-image:url(/assets/img/musee/m94-6.webp?v=2)"></i></span></span></span><p>Les peintures murales, une à une, et leur signification</p></a>
+      <a class="bloc w apparait" href="/musee-virtuel/"><h3>Le musée virtuel</h3><span class="galerie tard" aria-hidden="true"><span class="colonne c0"><span class="piste"><i style="background-image:url(/assets/img/musee/m68-0.webp?v=2)"></i><i style="background-image:url(/assets/img/musee/m88-0.webp?v=2)"></i><i style="background-image:url(/assets/img/musee/m78-2.webp?v=2)"></i><i style="background-image:url(/assets/img/musee/m90-3.webp?v=2)"></i><i style="background-image:url(/assets/img/musee/m70-1.webp?v=2)"></i><i style="background-image:url(/assets/img/musee/m94-1.webp?v=2)"></i><i style="background-image:url(/assets/img/musee/m68-0.webp?v=2)"></i><i style="background-image:url(/assets/img/musee/m88-0.webp?v=2)"></i><i style="background-image:url(/assets/img/musee/m78-2.webp?v=2)"></i><i style="background-image:url(/assets/img/musee/m90-3.webp?v=2)"></i><i style="background-image:url(/assets/img/musee/m70-1.webp?v=2)"></i><i style="background-image:url(/assets/img/musee/m94-1.webp?v=2)"></i></span></span><span class="colonne c1"><span class="piste"><i style="background-image:url(/assets/img/musee/m76-0.webp?v=2)"></i><i style="background-image:url(/assets/img/musee/m84-1.webp?v=2)"></i><i style="background-image:url(/assets/img/musee/m92-5.webp?v=2)"></i><i style="background-image:url(/assets/img/musee/m74-0.webp?v=2)"></i><i style="background-image:url(/assets/img/musee/m78-0.webp?v=2)"></i><i style="background-image:url(/assets/img/musee/m88-5.webp?v=2)"></i><i style="background-image:url(/assets/img/musee/m76-0.webp?v=2)"></i><i style="background-image:url(/assets/img/musee/m84-1.webp?v=2)"></i><i style="background-image:url(/assets/img/musee/m92-5.webp?v=2)"></i><i style="background-image:url(/assets/img/musee/m74-0.webp?v=2)"></i><i style="background-image:url(/assets/img/musee/m78-0.webp?v=2)"></i><i style="background-image:url(/assets/img/musee/m88-5.webp?v=2)"></i></span></span><span class="colonne c2"><span class="piste"><i style="background-image:url(/assets/img/musee/m90-7.webp?v=2)"></i><i style="background-image:url(/assets/img/musee/m72-0.webp?v=2)"></i><i style="background-image:url(/assets/img/musee/m84-4.webp?v=2)"></i><i style="background-image:url(/assets/img/musee/m92-2.webp?v=2)"></i><i style="background-image:url(/assets/img/musee/m68-2.webp?v=2)"></i><i style="background-image:url(/assets/img/musee/m94-6.webp?v=2)"></i><i style="background-image:url(/assets/img/musee/m90-7.webp?v=2)"></i><i style="background-image:url(/assets/img/musee/m72-0.webp?v=2)"></i><i style="background-image:url(/assets/img/musee/m84-4.webp?v=2)"></i><i style="background-image:url(/assets/img/musee/m92-2.webp?v=2)"></i><i style="background-image:url(/assets/img/musee/m68-2.webp?v=2)"></i><i style="background-image:url(/assets/img/musee/m94-6.webp?v=2)"></i></span></span></span><p>Les peintures murales, une à une, et leur signification</p></a>
     </div>
     <div class="blocs trois">
       <a class="bloc w apparait" href="/les-cloches/"><h3>Les cloches</h3><span class="ogive gravure" style="--src:url(/assets/ornements/clocher.svg?v=2)" role="img" aria-label="Gravure de la monographie de 1890"></span><p>Leurs noms et leurs inscriptions</p></a>
@@ -341,7 +344,7 @@
   <div class="lire large">
     <div class="titre-orne"><h2 class="geant apparait">À lire</h2><div class="orn chandelier apparait" style="--src:url(/assets/ornements/chandelier.svg?v=1)" aria-hidden="true"></div></div>
     <ul class="liste">
-      <li><a href="/bibliographie/" class="apparait"><span class="vign" style="background-image:url(/assets/img/biblio/mono-titre.jpg)"></span><span><small>Tournai, 1890</small><h3>Monographie de la basilique</h3><p>Et toutes les sources du site, sur l'étagère de la bibliographie.</p></span><span class="fl">→</span></a></li>
+      <li><a href="/bibliographie/" class="apparait"><span class="vign tard" style="background-image:url(/assets/img/biblio/mono-titre.jpg)"></span><span><small>Tournai, 1890</small><h3>Monographie de la basilique</h3><p>Et toutes les sources du site, sur l'étagère de la bibliographie.</p></span><span class="fl">→</span></a></li>
     </ul>
   </div>
 </section>
@@ -352,6 +355,17 @@
   <span>Nancy</span>
 </footer>
 
+<script>
+  // Images de fond : on ne les télécharge qu'à l'approche de l'écran
+  (function () {
+    var t = document.querySelectorAll('.tard');
+    if (!('IntersectionObserver' in window)) { t.forEach(function (e) { e.classList.remove('tard'); }); return; }
+    var io = new IntersectionObserver(function (es) {
+      es.forEach(function (e) { if (e.isIntersecting) { e.target.classList.remove('tard'); io.unobserve(e.target); } });
+    }, { rootMargin: '900px 0px' });
+    t.forEach(function (e) { io.observe(e); });
+  })();
+</script>
 <script src="/assets/js/nav.js?v=38"></script>
 <script>
   (function () {

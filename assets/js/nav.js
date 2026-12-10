@@ -289,7 +289,7 @@
     document.head.appendChild(st);
     function n(s) { return s.normalize('NFD').replace(/[̀-ͯ]/g, '').replace(/[’']/g, ' ').toLowerCase(); }
     function e(s) { return s.replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); }
-    function charge() { if (!D) fetch('/assets/data/recherche.json?v=2').then(function (r) { return r.json(); }).then(function (d) { D = d; cherche(); }); }
+    function charge() { if (!D) fetch('/assets/data/recherche.json?v=4').then(function (r) { return r.json(); }).then(function (d) { D = d; cherche(); }); }
     function cherche() {
       var v = q.value.trim(); if (!D || !v) { ul.innerHTML = ''; return; }
       var m = n(v).split(/\s+/).filter(function (x) { return x.length > 1 || /\d/.test(x); }), r = [];

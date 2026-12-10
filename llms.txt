@@ -1,12 +1,12 @@
 # Basilique Saint-Epvre de Nancy
 
-> Site consacré à la basilique Saint-Epvre, église néo-gothique de la Ville-Vieille de Nancy (place Saint-Epvre, 54000 Nancy, France), bâtie de 1864 à 1875 par l'architecte Prosper Morey à l'initiative de l'abbé puis Mgr Joseph Trouillet, élevée au rang de basilique mineure par Pie IX en 1874 et inscrite aux monuments historiques (Mérimée PA00106109). Les textes s'appuient principalement sur la monographie de la basilique publiée en 1890.
+> Site consacré à la basilique Saint-Epvre, église néo-gothique de la Ville-Vieille de Nancy (place Saint-Epvre, 54000 Nancy, France), bâtie de 1864 à 1875 par l'architecte Prosper Morey à l'initiative de l'abbé puis Mgr Joseph Trouillet, élevée au rang de basilique mineure par Pie IX en 1874 et classée monument historique le 8 septembre 1999 (Mérimée PA00106109). Les textes s'appuient principalement sur la monographie de la basilique publiée en 1890.
 
-Informations pratiques : la basilique est ouverte le samedi de 16 h 30 à 18 h 30 (visites libres et confessions). Messes le dimanche à 9 h 30 et 11 h, et du lundi au vendredi à 8 h 30, à la crypte. Les horaires sont susceptibles de changer : voir le site de l’Oratoire (https://www.oratoire-nancy.org/messes-et-offices-a-st-epvre/). Entrée libre.
+Informations pratiques : tous les horaires de messes et d’ouverture se trouvent sur le site de l’Oratoire (https://www.oratoire-nancy.org/messes-et-offices-a-st-epvre/), régulièrement mis à jour par la communauté, dont ce site ne fait pas partie. Entrée libre.
 
 ## Visiter
 
-- [Horaires d'ouverture](https://basiliquesaintepvre.com/horaires-douverture/): jours d'ouverture, messes, accès
+- [Horaires d'ouverture](https://basiliquesaintepvre.com/horaires-douverture/): lien vers les horaires de messes et d'ouverture publiés par l'Oratoire, accès
 - [Carte](https://basiliquesaintepvre.com/carte/): plan d'accès dans la Ville-Vieille
 - [Questions fréquentes](https://basiliquesaintepvre.com/questions-frequentes/)
 - [Contact](https://basiliquesaintepvre.com/contact/)

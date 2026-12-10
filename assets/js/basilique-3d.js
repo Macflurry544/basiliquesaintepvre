@@ -19,8 +19,8 @@ const REPERES = [
   { xyz: [-3.25, 6.74, 32.84], t: 'Faîte de la nef', s: '33 m', chap: [6, 7] },
   { xyz: [6.09, -12.62, 32.79], t: 'Croisée du transept', s: '40 × 27 m', chap: [8, 9] },
   { xyz: [14.97, -31.01, 21.81], t: 'Chevet', s: 'abside à cinq pans', chap: [11, 12] },
-  { xyz: [-9.31, -20.06, 34.07], t: 'Bras nord', s: '', chap: [9, 10] },
-  { xyz: [21.53, -5.17, 32.03], t: 'Bras sud', s: '', chap: [9, 9] },
+  { xyz: [-9.31, -20.06, 34.07], t: 'Bras ouest', s: '', chap: [9, 10] },
+  { xyz: [21.53, -5.17, 32.03], t: 'Bras est', s: '', chap: [9, 9] },
 ];
 const V = (e, n, h) => new THREE.Vector3(e, h, -n);
 
@@ -32,14 +32,14 @@ const TRAJET = [
   { p: V(-56, 48, 40), c: V(-16, 33, 42) },       // 3 le beffroi
   { p: V(-40, 60, 64), c: V(-16, 33, 62) },       // 4 les clochetons
   { p: V(-34, 48, 96), c: V(-16, 33, 82) },       // 5 au-dessus de la flèche
-  { p: V(24, 32, 18), c: V(4, 10, 20) },          // 6 le flanc sud : arcs-boutants
+  { p: V(24, 32, 18), c: V(4, 10, 20) },          // 6 le flanc est : arcs-boutants
   { p: V(-14, 22, 46), c: V(-2, -4, 33) },        // 7 le toit de la nef vers le chœur
   { p: V(-2, -2, 60), c: V(6, -13, 40) },         // 8 le campanile de la croisée
   { p: V(16, -4, 44), c: V(6, -13, 33) },         // 9 la croisée du transept
-  { p: V(-40, -36, 16), c: V(-10, -21, 24) },     // 10 le bras nord et sa rose
+  { p: V(-40, -36, 16), c: V(-10, -21, 24) },     // 10 le bras ouest et sa rose
   { p: V(44, -46, 28), c: V(15, -31, 22) },       // 11 le chevet, vu du sud-est
   { p: V(30, -58, 12), c: V(14, -32, 18) },       // 12 les pinacles des chapelles
-  { p: V(0, -95, 20), c: V(0, -10, 22) },         // 13 on contourne par l’est
+  { p: V(0, -95, 20), c: V(0, -10, 22) },         // 13 on contourne par le sud
   { p: V(-120, -40, 40), c: V(-6, 0, 24) },       // 14 on reprend du champ
   { p: V(0.5, 0.5, 175), c: V(0, 0, 0) },         // 15 à la verticale : le plan en croix latine
 ];

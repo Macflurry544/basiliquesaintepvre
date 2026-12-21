@@ -93,6 +93,11 @@
   @media (max-width: 700px) { .vis-med { width: calc(var(--t) * .75); height: calc(var(--t) * .75); } }
   @media (prefers-reduced-motion: reduce) { .vis-med { animation: none; } .vis-fond { transition: opacity .3s; } }
   .carte .portrait { float: right; width: 88px; height: 88px; margin: 0 0 .8rem 1rem; border-radius: 50%; object-fit: cover; filter: grayscale(1) contrast(1.05); border: 2px solid rgba(74,21,24,.25); box-shadow: 0 6px 18px rgba(0,0,0,.18); position: relative; z-index: 1; }
+  .carte .portrait { cursor: zoom-in; transition: filter .3s, scale .3s; }
+  .carte .portrait:hover, .carte .portrait:focus-visible { filter: none; scale: 1.06; }
+  .carte .portrait:focus-visible { outline: 2px solid currentColor; outline-offset: 3px; }
+  /* portrait ouvert en grand : les fichiers font 360 px, on les affiche un peu au-delà */
+  .vz img[src*="/portraits/"] { width: min(560px, 86vw, calc(100svh - 7rem)); height: auto; }
   .carte.sombre .portrait { border-color: rgba(251,249,245,.5); }
   .carte .portrait ~ .orn { display: none; }
 </style><script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Basilique Saint-Epvre", "item": "https://basiliquesaintepvre.com/"}, {"@type": "ListItem", "position": 2, "name": "Personnages", "item": "https://basiliquesaintepvre.com/personnages/"}]}</script>
@@ -116,7 +121,7 @@
   <p class="lede">Un curé obstiné, un architecte prix de Rome, un jeune rival évincé, un empereur, un pape, des verriers de Vienne et des sculpteurs de Colmar : Saint-Epvre est une affaire d’hommes autant que de pierres. Cliquez sur un nom pour passer d’une fiche à l’autre.</p>
   <div class="grille-cartes">
     <article class="carte" id="trouillet">
-      <img class="portrait" src="/assets/img/portraits/trouillet.webp" alt="Portrait de Mgr Joseph Trouillet" loading="lazy">
+      <img class="portrait" tabindex="0" role="button" src="/assets/img/portraits/trouillet.webp" alt="Portrait de Mgr Joseph Trouillet" loading="lazy">
       <span class="orn" style="--src:url(/assets/ornements/couronne.svg)" aria-hidden="true"></span>
       <span class="role">Le bâtisseur</span>
       <h2>Mgr Joseph Trouillet</h2>
@@ -135,7 +140,7 @@
       <a class="voir" href="/inscriptions/">Son inscription →</a>
     </article>
     <article class="carte sombre" id="morey">
-      <img class="portrait" src="/assets/img/portraits/morey.webp" alt="Portrait de Prosper Morey" loading="lazy">
+      <img class="portrait" tabindex="0" role="button" src="/assets/img/portraits/morey.webp" alt="Portrait de Prosper Morey" loading="lazy">
       <span class="orn" style="--src:url(/assets/ornements/facade.svg)" aria-hidden="true"></span>
       <span class="role">L’architecte</span>
       <h2>Prosper Morey</h2>
@@ -163,7 +168,7 @@
       <a class="voir" href="/histoire/#concours">L’accusation de plagiat →</a>
     </article>
     <article class="carte" id="buquet">
-      <img class="portrait" src="/assets/img/portraits/buquet.webp" alt="Portrait du baron Henri Buquet" loading="lazy">
+      <img class="portrait" tabindex="0" role="button" src="/assets/img/portraits/buquet.webp" alt="Portrait du baron Henri Buquet" loading="lazy">
       <span class="orn" style="--src:url(/assets/ornements/mobilier/grille.svg)" aria-hidden="true"></span>
       <span class="role">Le maire du concours</span>
       <h2>Baron Henri Buquet</h2>
@@ -182,7 +187,7 @@
       <a class="voir" href="/histoire/#concours">Sa critique de 1862 →</a>
     </article>
     <article class="carte sombre" id="lavigerie">
-      <img class="portrait" src="/assets/img/portraits/lavigerie.webp" alt="Portrait de Charles Lavigerie" loading="lazy">
+      <img class="portrait" tabindex="0" role="button" src="/assets/img/portraits/lavigerie.webp" alt="Portrait de Charles Lavigerie" loading="lazy">
       <span class="orn" style="--src:url(/assets/ornements/inventaire/calice.svg)" aria-hidden="true"></span>
       <span class="role">La première pierre</span>
       <h2>Charles Lavigerie</h2>
@@ -192,7 +197,7 @@
       <a class="voir" href="/histoire/#reconstruction">La première pierre →</a>
     </article>
     <article class="carte" id="foulon">
-      <img class="portrait" src="/assets/img/portraits/foulon.webp" alt="Portrait de Joseph-Alfred Foulon" loading="lazy">
+      <img class="portrait" tabindex="0" role="button" src="/assets/img/portraits/foulon.webp" alt="Portrait de Joseph-Alfred Foulon" loading="lazy">
       <span class="orn" style="--src:url(/assets/ornements/chandelier.svg)" aria-hidden="true"></span>
       <span class="role">Bénédiction et consécration</span>
       <h2>Joseph-Alfred Foulon</h2>
@@ -202,7 +207,7 @@
       <a class="voir" href="/histoire/#reconstruction">La consécration →</a>
     </article>
     <article class="carte" id="pie9">
-      <img class="portrait" src="/assets/img/portraits/pie9.webp" alt="Portrait du pape Pie IX" loading="lazy">
+      <img class="portrait" tabindex="0" role="button" src="/assets/img/portraits/pie9.webp" alt="Portrait du pape Pie IX" loading="lazy">
       <span class="orn" style="--src:url(/assets/ornements/rosace-p.svg)" aria-hidden="true"></span>
       <span class="role">La basilique</span>
       <h2>Pie IX</h2>
@@ -212,7 +217,7 @@
       <a class="voir" href="/histoire/">Le titre de basilique →</a>
     </article>
     <article class="carte" id="fj">
-      <img class="portrait" src="/assets/img/portraits/fj.webp" alt="Portrait de l’empereur François-Joseph" loading="lazy">
+      <img class="portrait" tabindex="0" role="button" src="/assets/img/portraits/fj.webp" alt="Portrait de l’empereur François-Joseph" loading="lazy">
       <span class="orn" style="--src:url(/assets/ornements/couronne.svg)" aria-hidden="true"></span>
       <span class="role">Le bienfaiteur impérial</span>
       <h2>François-Joseph</h2>
@@ -222,7 +227,7 @@
       <a class="voir" href="/inscriptions/">La plaque de sa visite →</a>
     </article>
     <article class="carte" id="geyling">
-      <img class="portrait" src="/assets/img/portraits/geyling.webp" alt="Portrait de Carl Geyling, fondateur de l’atelier" loading="lazy">
+      <img class="portrait" tabindex="0" role="button" src="/assets/img/portraits/geyling.webp" alt="Portrait de Carl Geyling, fondateur de l’atelier" loading="lazy">
       <span class="orn" style="--src:url(/assets/ornements/vitrail.svg)" aria-hidden="true"></span>
       <span class="role">Les vitraux</span>
       <h2>Atelier Geyling</h2>
@@ -241,7 +246,7 @@
       <a class="voir" href="/musee-virtuel/">Le musée virtuel →</a>
     </article>
     <article class="carte" id="klem">
-      <img class="portrait" src="/assets/img/portraits/klem.webp" alt="Portrait de Théophile Klem" loading="lazy">
+      <img class="portrait" tabindex="0" role="button" src="/assets/img/portraits/klem.webp" alt="Portrait de Théophile Klem" loading="lazy">
       <span class="orn" style="--src:url(/assets/ornements/mobilier/chaire.svg)" aria-hidden="true"></span>
       <span class="role">La chaire et l’autel</span>
       <h2>Les frères Klem</h2>
@@ -262,7 +267,7 @@
       <a class="voir" href="/les-grandes-orgues/">Les orgues →</a>
     </article>
     <article class="carte" id="schiff">
-      <img class="portrait" src="/assets/img/portraits/schiff.webp" alt="Portrait de Mathias Schiff" loading="lazy">
+      <img class="portrait" tabindex="0" role="button" src="/assets/img/portraits/schiff.webp" alt="Portrait de Mathias Schiff" loading="lazy">
       <span class="orn" style="--src:url(/assets/ornements/ange-banderole.svg)" aria-hidden="true"></span>
       <span class="role">René II à cheval</span>
       <h2>Mathias Schiff</h2>
@@ -281,7 +286,7 @@
       <a class="voir" href="/les-cloches/">Les cloches →</a>
     </article>
     <article class="carte sombre" id="gruber">
-      <img class="portrait" src="/assets/img/portraits/gruber.webp" alt="Portrait de Jacques Gruber" loading="lazy">
+      <img class="portrait" tabindex="0" role="button" src="/assets/img/portraits/gruber.webp" alt="Portrait de Jacques Gruber" loading="lazy">
       <span class="orn" style="--src:url(/assets/ornements/applique.svg)" aria-hidden="true"></span>
       <span class="role">Après les bombes</span>
       <h2>Jacques Gruber</h2>
@@ -307,6 +312,13 @@
   <div class="rosace" aria-hidden="true"></div>
   <span>Nancy</span>
 </footer>
+<script src="/assets/js/visionneuse.js?v=4"></script>
+<script>
+  // Au clavier, Entrée ou Espace ouvre aussi le portrait en grand
+  document.querySelectorAll('.carte .portrait').forEach(function (p) {
+    p.addEventListener('keydown', function (e) { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); p.click(); } });
+  });
+</script>
 <script src="/assets/js/nav.js?v=39"></script>
 <script>
 (function () {

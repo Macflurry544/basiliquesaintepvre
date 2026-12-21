@@ -135,6 +135,23 @@
     .src-jalon { font-size: .88rem; line-height: 1.5; opacity: .7; }
     .voir-img { white-space: nowrap; font-weight: 600; color: inherit; }
 
+    /* Frise : l'image de chaque date est posée à côté d'elle et défile avec le récit ; sans image, la date prend sa place */
+    .bande-grille.frise { display: block; }
+    .frise-tete { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: clamp(2rem, 5vw, 5rem); align-items: center; }
+    .frise-tete .argument { margin-bottom: 0; }
+    .frise .visuel { position: static; }
+    .frise .jalons { margin-top: clamp(2.6rem, 5vw, 4rem); }
+    .frise .jalon { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); column-gap: clamp(2rem, 5vw, 5rem); align-items: center; padding: clamp(1.8rem, 3.4vw, 2.8rem) 0; }
+    .frise .jalon:not(.image) { align-items: start; }
+    .frise .jalon:not(.image) .jalon-date { font-size: clamp(3rem, 6.4vw, 5.2rem); }
+    .frise .jalon:not(.image) h3 { margin-top: .2rem; }
+    .jalon-img { margin: 0; text-align: center; }
+    .jalon-img img { width: auto; height: auto; max-width: 100%; max-height: 500px; margin: 0 auto; background: var(--blanc); border: 1px solid currentColor; outline: 1px solid currentColor; outline-offset: 4px; }
+    .jalon-img.portrait img { max-width: min(100%, 340px); }
+    .jalon-img figcaption { margin-top: 1rem; font-size: .95rem; line-height: 1.45; opacity: .85; }
+    .jalon-img figcaption b { display: block; font: 500 1.08rem/1.3 var(--titre); }
+    .frise-extraits { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 0 clamp(2rem, 5vw, 5rem); }
+
     /* Encadré de mesures */
     .mesures { display: grid; grid-template-columns: repeat(3, 1fr); margin: 2.6rem 0 0; padding: 1.6rem 0; text-align: center; border-top: 1px solid rgba(255,255,255,.4); border-bottom: 1px solid rgba(255,255,255,.4); }
     .mesures > div + div { border-left: 1px solid rgba(255,255,255,.4); }
@@ -196,14 +213,14 @@
     .q-facades figcaption { padding: 1.1rem 1.3rem 1.4rem; font-size: 1rem; line-height: 1.5; color: var(--gris); }
     .q-facades figcaption b { display: block; margin-bottom: .4rem; font: 500 1.35rem/1.05 var(--titre); letter-spacing: -.03em; text-transform: uppercase; color: var(--navy); }
     .q-recit { max-width: none; }
-    /* Le récit du concours : les quatre parties dépliées, côte à côte sur toute la largeur */
-    .q-parties { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 2.4rem clamp(1.4rem, 2.4vw, 2.6rem); }
-    .q-partie { font-size: 1rem; line-height: 1.6; }
-    .q-partie blockquote { font-size: 1.05rem; }
-    @media (max-width: 1100px) { .q-parties { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
-    .q-partie { padding-top: 1.4rem; border-top: 2px solid currentColor; }
+    /* Le récit du concours : quatre parties l'une sous l'autre, titre à gauche, texte étendu à droite */
+    .q-parties { display: grid; gap: clamp(2.4rem, 4vw, 3.4rem); }
+    .q-partie { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 2.4fr); column-gap: clamp(2rem, 5vw, 5rem); padding-top: 1.6rem; border-top: 2px solid currentColor; }
+    .q-partie > * { grid-column: 2; }
+    .q-partie > h3 { grid-column: 1; grid-row: 1 / span 6; }
+    .q-partie > :last-child { margin-bottom: 0; }
+    .q-partie > blockquote { margin-top: .5rem; }
     .q-partie h3 { margin: 0 0 1rem; font: 500 clamp(1.6rem, 2.6vw, 2.2rem)/1.08 var(--titre); letter-spacing: -.03em; color: var(--bordeaux); }
-    .q-partie p:last-child { margin-bottom: 0; }
     .q-recit p { margin: 0 0 1.1em; }
     .q-recit blockquote { margin: 1.6rem 0; padding-left: 1.2rem; border-left: 3px solid var(--bordeaux); font-style: italic; font-size: 1.15rem; line-height: 1.5; }
     .q-recit blockquote cite { display: block; margin-top: .5rem; font: 400 .78rem/1.4 var(--titre); font-style: normal; letter-spacing: .12em; text-transform: uppercase; opacity: .7; }
@@ -250,9 +267,14 @@
       .bande-grille, .q-intro { grid-template-columns: 1fr; }
       .visuel { position: relative; top: 0; max-width: 420px; }
       .visuel.planche { max-width: 300px; }
+      .frise-tete, .frise .jalon, .frise-extraits { grid-template-columns: minmax(0, 1fr); }
+      .frise .jalon { row-gap: 1.6rem; }
+      .frise .jalon:not(.image) { row-gap: .7rem; }
+      .frise .jalon:not(.image) .jalon-date { font-size: clamp(2.4rem, 4.4vw, 3.4rem); }
       .q-facades { grid-template-columns: 1fr 1fr; }
       .q-facades figure:last-child { grid-column: 1 / -1; }
-      .q-camps, .q-parties { grid-template-columns: 1fr; }
+      .q-camps, .q-partie { grid-template-columns: minmax(0, 1fr); }
+      .q-partie > *, .q-partie > h3 { grid-column: 1; grid-row: auto; }
     }
     @media (max-width: 560px) {
       body { font-size: 18px; }
@@ -297,40 +319,50 @@
 
   <section class="bande b-papier" id="moyen-age">
     <div class="sep apparait" aria-hidden="true"><div class="ouv-filet"><span class="orn" style="--src:url(/assets/ornements/rosace-p.svg?v=2)"></span></div></div>
-    <div class="bande-grille">
+    <div class="bande-grille frise">
+      <div class="frise-tete">
       <figure class="visuel"><div class="visuel-img oculus" style="background-image:url(/assets/img/site/1KsnaVUGmNyYVbxjMUoRgWTl4B44Ikh3n.jpg)" role="img" aria-label="Soldats américains sur le parvis"></div><figcaption class="visuel-leg">Soldats américains sur le parvis</figcaption></figure>
       <div class="bande-texte">
         <span class="b-num">I</span>
         <h2 id="t-origines">La paroisse des origines</h2>
         <p class="argument">XIᵉ – XIXᵉ siècle — Au cœur de la cité naissante, la plus ancienne paroisse de Nancy.</p>
+      </div>
+      </div>
+      <div class="bande-texte">
         <ol class="jalons">
           <li class="jalon">
             <span class="jalon-date">1080</span>
+            <div class="jalon-txt">
             <h3>Le duc Thierry II fonde la paroisse</h3>
-            <p>Le duc de Lorraine établit une église paroissiale <strong>dédiée à saint Epvre</strong>, évêque de Toul au début du VI<sup>e</sup> siècle. Ses reliques reposent aujourd’hui dans le maître-autel. Jusqu’à la fin du XIX<sup>e</sup> siècle, on dit parfois « Saint-Épure ».</p>
+            <p>Le duc de Lorraine établit une église paroissiale <strong>dédiée à saint Epvre</strong>, évêque de Toul au début du VI<sup>e</sup> siècle. Ses reliques reposent aujourd’hui dans le maître-autel. Jusqu’à la fin du XIX<sup>e</sup> siècle, on dit parfois « Saint-Épure ».</p></div>
           </li>
-          <li class="jalon">
+          <li class="jalon image">
+            <figure class="jalon-img"><img src="/assets/img/cartes/place-1850.webp" width="1200" height="926" loading="lazy" decoding="async" alt="La place Saint-Epvre vers 1850, avec l’église gothique du XVᵉ siècle" data-leg="La place vers 1850 · l’église du XVᵉ siècle, d’après J.-J. Thorelle"><figcaption><b>La place vers 1850</b>l’église du XVᵉ siècle, d’après J.-J. Thorelle</figcaption></figure>
+            <div class="jalon-txt">
             <span class="jalon-date">1436</span>
             <h3>Une église gothique flamboyante</h3>
-            <p>Entre 1436 et 1451, l’église est entièrement reconstruite. Son clocher, <strong>point le plus haut de la ville médiévale</strong>, sert aussi de tour de guet au-dessus des remparts. <a class="voir-img" href="/images-anciennes/#ancienne-eglise">L’ancienne église en image →</a> <a class="voir-img" href="/images-anciennes/#ancienne-eglise-photo">Et en photo →</a></p>
+            <p>Entre 1436 et 1451, l’église est entièrement reconstruite. Son clocher, <strong>point le plus haut de la ville médiévale</strong>, sert aussi de tour de guet au-dessus des remparts. <a class="voir-img" href="/images-anciennes/#ancienne-eglise">L’ancienne église en image →</a> <a class="voir-img" href="/images-anciennes/#ancienne-eglise-photo">Et en photo →</a></p></div>
           </li>
-          <li class="jalon">
+          <li class="jalon image">
+            <figure class="jalon-img"><img src="/assets/img/anciennes/fontaine-rene-ii-place-saint-epvre-nancy-photo-ancienne.webp" width="1102" height="780" loading="lazy" decoding="async" alt="La fontaine et la statue équestre de René II, place Saint-Epvre, vers 1900" data-leg="La statue de René II · vers 1900"><figcaption><b>La statue de René II</b>vers 1900</figcaption></figure>
+            <div class="jalon-txt">
             <span class="jalon-date">1477</span>
             <h3>La bataille de Nancy</h3>
-            <p>René II, duc de Lorraine, <strong>défait Charles le Téméraire</strong> sous les murs de la ville. Sa statue équestre, œuvre du jeune Nancéien <a class="lien-perso" href="/personnages/#schiff">Mathias Schiff</a>, coulée en fonte par la maison Daubrée et offerte par <a class="lien-perso" href="/personnages/#trouillet">Mgr Trouillet</a>, domine depuis les années 1880 la fontaine dessinée par l’architecte Cuny, face à la basilique.</p>
+            <p>René II, duc de Lorraine, <strong>défait Charles le Téméraire</strong> sous les murs de la ville. Sa statue équestre, œuvre du jeune Nancéien <a class="lien-perso" href="/personnages/#schiff">Mathias Schiff</a>, coulée en fonte par la maison Daubrée et offerte par <a class="lien-perso" href="/personnages/#trouillet">Mgr Trouillet</a>, domine depuis les années 1880 la fontaine dessinée par l’architecte Cuny, face à la basilique.</p></div>
           </li>
           <li class="jalon">
             <span class="jalon-date">XVIII<sup>e</sup> s.</span>
+            <div class="jalon-txt">
             <h3>Le projet de Stanislas</h3>
-            <p>Le roi Stanislas songe à reconstruire entièrement Saint-Epvre, pour qu’elle ne soit pas inférieure aux monuments dont il vient de doter Nancy. Il doit reculer devant les difficultés.</p>
+            <p>Le roi Stanislas songe à reconstruire entièrement Saint-Epvre, pour qu’elle ne soit pas inférieure aux monuments dont il vient de doter Nancy. Il doit reculer devant les difficultés.</p></div>
           </li>
           <li class="jalon">
             <span class="jalon-date">1857</span>
+            <div class="jalon-txt">
             <h3>L’église abandonnée</h3>
-            <p>Au début de juin 1857, la vieille église, jugée trop fragile, est abandonnée : le culte paroissial passe dans l’église des Cordeliers, l’ancienne chapelle des ducs. Le 12 août, le curé Simon et le conseil de fabrique décident une reconstruction totale et ouvrent une souscription, qui réunit 200 000 francs dès février 1858. Le 14 janvier 1861, le conseil municipal autorise la reconstruction et vote 400 000 francs pour acheter le terrain et dégager les abords.</p>
+            <p>Au début de juin 1857, la vieille église, jugée trop fragile, est abandonnée : le culte paroissial passe dans l’église des Cordeliers, l’ancienne chapelle des ducs. Le 12 août, le curé Simon et le conseil de fabrique décident une reconstruction totale et ouvrent une souscription, qui réunit 200 000 francs dès février 1858. Le 14 janvier 1861, le conseil municipal autorise la reconstruction et vote 400 000 francs pour acheter le terrain et dégager les abords.</p></div>
           </li>
         </ol>
-        <figure class="planche"><img src="/assets/img/cartes/place-1850.webp" loading="lazy" alt="La place Saint-Epvre vers 1850, avec l’église gothique du XVᵉ siècle" data-leg="La place Saint-Epvre vers 1850, d’après J.-J. Thorelle — Bibliothèque de Nancy, domaine public"><figcaption><b>La place vers 1850</b>L’église du XVᵉ siècle, d’après J.-J. Thorelle. Bibliothèque de Nancy, domaine public</figcaption></figure>
       </div>
     </div>
   </section>
@@ -338,62 +370,85 @@
 
   <section class="bande b-bordeaux" id="reconstruction">
     <div class="sep apparait" aria-hidden="true"><div class="ouv-filet"><span class="orn" style="--src:url(/assets/ornements/rosace-p.svg?v=2)"></span></div></div>
-    <div class="bande-grille">
+    <div class="bande-grille frise">
+      <div class="frise-tete">
       <figure class="visuel planche"><img src="/assets/img/biblio/morey.jpg" alt="Le projet de façade de Prosper Morey" data-leg="Le projet de Prosper Morey, 1862-1864 — Wikimedia Commons, domaine public"><figcaption><b>Le projet de <a class="lien-perso" href="/personnages/#morey">Prosper Morey</a></b>1862 – 1864</figcaption></figure>
       <div class="bande-texte">
         <span class="b-num">II</span>
         <h2 id="t-reconstruction">La grande reconstruction</h2>
         <p class="argument">1862 – 1875 — Treize ans pour élever une cathédrale néo-gothique au cœur de la Ville-Vieille.</p>
+      </div>
+      </div>
+      <div class="bande-texte">
         <ol class="jalons">
           <li class="jalon">
             <span class="jalon-date">1862</span>
+            <div class="jalon-txt">
             <h3>Le concours</h3>
-            <p>La ville ouvre un concours pour une nouvelle église. Le projet de <a class="lien-perso" href="/personnages/#gigout">Léopold Gigout</a> remporte la médaille d’or, mais le conseil municipal <strong>confie finalement le chantier à Prosper Morey</strong>, l’architecte qu’appuie le maire <a class="lien-perso" href="/personnages/#buquet">Henri Buquet</a>. <a class="voir-img renvoi" href="#concours">Le récit du concours →</a></p>
+            <p>La ville ouvre un concours pour une nouvelle église. Le projet de <a class="lien-perso" href="/personnages/#gigout">Léopold Gigout</a> remporte la médaille d’or, mais le conseil municipal <strong>confie finalement le chantier à Prosper Morey</strong>, l’architecte qu’appuie le maire <a class="lien-perso" href="/personnages/#buquet">Henri Buquet</a>. <a class="voir-img renvoi" href="#concours">Le récit du concours →</a></p></div>
           </li>
-          <li class="jalon">
+          <li class="jalon image">
+            <figure class="jalon-img"><img src="/assets/img/anciennes/ancienne-eglise-saint-epvre-nancy-avant-demolition.webp" width="1154" height="1876" loading="lazy" decoding="async" alt="L’ancienne église Saint-Epvre et sa tour carrée, photographiée avant sa démolition" data-leg="L’ancienne église · avant 1867"><figcaption><b>L’ancienne église</b>avant 1867</figcaption></figure>
+            <div class="jalon-txt">
             <span class="jalon-date">1863</span>
             <h3>L’ancienne église disparaît</h3>
-            <p>Le projet est approuvé le 19 avril et Morey expose ses plans au Salon. L’église du XV<sup>e</sup> siècle est démolie en juin et juillet, sauf sa vieille tour, qui tiendra jusqu’en 1867. La nouvelle église change d’orientation : l’ancienne allait de l’ouest à l’est, la nouvelle va <strong>du nord au midi</strong>, portail tourné vers le nord. Jusqu’au 20 mars 1871, les offices ont lieu aux Cordeliers.</p>
+            <p>Le projet est approuvé le 19 avril et Morey expose ses plans au Salon. L’église du XV<sup>e</sup> siècle est démolie en juin et juillet, sauf sa vieille tour, qui tiendra jusqu’en 1867. La nouvelle église change d’orientation : l’ancienne allait de l’ouest à l’est, la nouvelle va <strong>du nord au midi</strong>, portail tourné vers le nord. Jusqu’au 20 mars 1871, les offices ont lieu aux Cordeliers.</p></div>
           </li>
-          <li class="jalon">
+          <li class="jalon image">
+            <figure class="jalon-img"><img src="/assets/img/cartes/chantier-1864-1871.webp" width="1400" height="1159" loading="lazy" decoding="async" alt="Le chantier de la nouvelle église, entre 1864 et 1871" data-leg="Le chantier · 1864 – 1871"><figcaption><b>Le chantier</b>1864 – 1871</figcaption></figure>
+            <div class="jalon-txt">
             <span class="jalon-date">1864</span>
             <h3>La première pierre</h3>
-            <p>Le 29 mai 1864, <strong><a class="lien-perso" href="/personnages/#lavigerie">Mgr Lavigerie</a>, évêque de Nancy, pose la première pierre</strong> de la nouvelle église, entouré du vieux <a class="lien-perso" href="/personnages/#simon">curé Simon</a> et du conseil de fabrique. Les fondations avaient été creusées dès 1863 par l’entrepreneur messin Claude Jacquemin. <a class="voir-img" href="/images-anciennes/#chantier">Le chantier en gravure →</a></p>
+            <p>Le 29 mai 1864, <strong><a class="lien-perso" href="/personnages/#lavigerie">Mgr Lavigerie</a>, évêque de Nancy, pose la première pierre</strong> de la nouvelle église, entouré du vieux <a class="lien-perso" href="/personnages/#simon">curé Simon</a> et du conseil de fabrique. Les fondations avaient été creusées dès 1863 par l’entrepreneur messin Claude Jacquemin. <a class="voir-img" href="/images-anciennes/#chantier">Le chantier en gravure →</a></p></div>
           </li>
-          <li class="jalon">
+          <li class="jalon image">
+            <figure class="jalon-img portrait"><img src="/assets/img/portraits/trouillet.webp" width="360" height="360" loading="lazy" decoding="async" alt="Portrait de Mgr Joseph Trouillet" data-leg="Mgr Joseph Trouillet · portrait de la monographie de 1890"><figcaption><b>Mgr Joseph Trouillet</b>portrait de la monographie de 1890</figcaption></figure>
+            <div class="jalon-txt">
             <span class="jalon-date">1865</span>
             <h3>L’abbé Trouillet quête pour son église</h3>
-            <p>Joseph Trouillet, futur Monseigneur, lance une collecte qui touchera les plus grandes cours d’Europe. <strong>Napoléon III et l’impératrice Eugénie offrent des vitraux</strong> ; Pie IX envoie 25 m² de dallage antique de la via Appia.</p>
+            <p>Joseph Trouillet, futur Monseigneur, lance une collecte qui touchera les plus grandes cours d’Europe. <strong>Napoléon III et l’impératrice Eugénie offrent des vitraux</strong> ; Pie IX envoie 25 m² de dallage antique de la via Appia.</p></div>
           </li>
-          <li class="jalon">
+          <li class="jalon image">
+            <figure class="jalon-img portrait"><img src="/assets/img/portraits/fj.webp" width="360" height="360" loading="lazy" decoding="async" alt="Portrait de l’empereur François-Joseph" data-leg="L’empereur François-Joseph · 1865"><figcaption><b>L’empereur François-Joseph</b>1865</figcaption></figure>
+            <div class="jalon-txt">
             <span class="jalon-date">1867</span>
             <h3>L’empereur sur le chantier</h3>
-            <p>Le 22 octobre, <a class="lien-perso" href="/personnages/#fj">François-Joseph</a> I<sup>er</sup> d’Autriche, descendant des ducs de Lorraine, <strong>visite le chantier</strong>, accompagné de ses frères, les archiducs Charles-Louis et Louis-Victor. Il offre le grand escalier du parvis et un vitrail. La même année, l’orgue de <a class="lien-perso" href="/personnages/#merklin">Joseph Merklin</a> reçoit une <strong>médaille d’or à l’Exposition universelle de Paris</strong>. <a class="voir-img renvoi" href="/petites-histoires/#verriere">La verrière de l’empereur →</a></p>
+            <p>Le 22 octobre, <a class="lien-perso" href="/personnages/#fj">François-Joseph</a> I<sup>er</sup> d’Autriche, descendant des ducs de Lorraine, <strong>visite le chantier</strong>, accompagné de ses frères, les archiducs Charles-Louis et Louis-Victor. Il offre le grand escalier du parvis et un vitrail. La même année, l’orgue de <a class="lien-perso" href="/personnages/#merklin">Joseph Merklin</a> reçoit une <strong>médaille d’or à l’Exposition universelle de Paris</strong>. <a class="voir-img renvoi" href="/petites-histoires/#verriere">La verrière de l’empereur →</a></p></div>
           </li>
-          <li class="jalon">
+          <li class="jalon image">
+            <figure class="jalon-img"><img src="/assets/img/photos-2026/1766.webp" width="2000" height="1365" loading="lazy" decoding="async" alt="Une rosace et des verrières de la basilique" data-leg="Rosace et verrières · aujourd’hui"><figcaption><b>Rosace et verrières</b>aujourd’hui</figcaption></figure>
+            <div class="jalon-txt">
             <span class="jalon-date">1867–1877</span>
             <h3>Plus de 2 300 m² de vitraux</h3>
-            <p>Les ateliers viennois de <a class="lien-perso" href="/personnages/#geyling">Carl Geyling</a> posent <strong>72 verrières</strong>, selon l’Inventaire général ; le maître verrier messin Maréchal en ajoute deux, soit 74 verrières sans compter les rosaces. <a class="voir-img renvoi" href="/les-vitraux/">Les vitraux →</a></p>
+            <p>Les ateliers viennois de <a class="lien-perso" href="/personnages/#geyling">Carl Geyling</a> posent <strong>72 verrières</strong>, selon l’Inventaire général ; le maître verrier messin Maréchal en ajoute deux, soit 74 verrières sans compter les rosaces. <a class="voir-img renvoi" href="/les-vitraux/">Les vitraux →</a></p></div>
           </li>
-          <li class="jalon">
+          <li class="jalon image">
+            <figure class="jalon-img"><img src="/assets/img/anciennes/interieur-nef-saint-epvre-nancy-carte-de-visite.webp" width="1054" height="1636" loading="lazy" decoding="async" alt="La nef et le chœur de Saint-Epvre à la fin du XIXᵉ siècle" data-leg="La nef vers le chœur · fin du XIXᵉ siècle"><figcaption><b>La nef vers le chœur</b>fin du XIXᵉ siècle</figcaption></figure>
+            <div class="jalon-txt">
             <span class="jalon-date">1871</span>
             <h3>La bénédiction</h3>
-            <p>Le lundi 20 mars 1871, <a class="lien-perso" href="/personnages/#foulon">Mgr Joseph-Alfred Foulon</a>, évêque de Nancy, <strong>bénit et inaugure la nouvelle église</strong>, alors que la guerre n’est pas encore finie. Le <a href="/architecture/#maitre-autel">maître-autel</a> est l’œuvre du sculpteur alsacien <a class="lien-perso" href="/personnages/#klem">Théophile Klem</a>.</p>
+            <p>Le lundi 20 mars 1871, <a class="lien-perso" href="/personnages/#foulon">Mgr Joseph-Alfred Foulon</a>, évêque de Nancy, <strong>bénit et inaugure la nouvelle église</strong>, alors que la guerre n’est pas encore finie. Le <a href="/architecture/#maitre-autel">maître-autel</a> est l’œuvre du sculpteur alsacien <a class="lien-perso" href="/personnages/#klem">Théophile Klem</a>.</p></div>
           </li>
-          <li class="jalon">
+          <li class="jalon image">
+            <figure class="jalon-img"><img src="/assets/img/cartes/cp-clocher.webp" width="916" height="1400" loading="lazy" decoding="async" alt="Le clocher de Saint-Epvre, carte postale" data-leg="Le clocher · 1903 – 1925"><figcaption><b>Le clocher</b>1903 – 1925</figcaption></figure>
+            <div class="jalon-txt">
             <span class="jalon-date">1874</span>
             <h3>Basilique mineure</h3>
-            <p>Le 26 novembre, le pape Pie IX <strong>élève Saint-Epvre au rang de basilique</strong>. Les travaux s’achèvent l’année suivante. <a class="voir-img renvoi" href="/chronologie/">Chronologie →</a></p>
+            <p>Le 26 novembre, le pape Pie IX <strong>élève Saint-Epvre au rang de basilique</strong>. Les travaux s’achèvent l’année suivante. <a class="voir-img renvoi" href="/chronologie/">Chronologie →</a></p></div>
           </li>
-          <li class="jalon">
+          <li class="jalon image">
+            <figure class="jalon-img"><img src="/assets/img/anciennes/consecration-saint-epvre-nancy-1875-l-illustration.webp" width="1056" height="1387" loading="lazy" decoding="async" alt="La consécration de la basilique en juillet 1875, gravure de L’Illustration" data-leg="La consécration dans L’Illustration · juillet 1875"><figcaption><b>La consécration dans L’Illustration</b>juillet 1875</figcaption></figure>
+            <div class="jalon-txt">
             <span class="jalon-date">1875</span>
             <h3>La consécration</h3>
-            <p>Le 7 juillet 1875, Mgr Foulon <strong>consacre solennellement la basilique</strong> devant de nombreux évêques et abbés ; les fêtes religieuses durent trois jours, du 6 au 8 juillet. Deux inscriptions de marbre, au bas de l’église, rappellent la consécration et le titre de basilique. <a class="voir-img" href="/images-anciennes/#portails">La basilique en cartes postales →</a> <a class="voir-img" href="/images-anciennes/#consecration-1875">La fête dans L’Illustration →</a></p>
+            <p>Le 7 juillet 1875, Mgr Foulon <strong>consacre solennellement la basilique</strong> devant de nombreux évêques et abbés ; les fêtes religieuses durent trois jours, du 6 au 8 juillet. Deux inscriptions de marbre, au bas de l’église, rappellent la consécration et le titre de basilique. <a class="voir-img" href="/images-anciennes/#portails">La basilique en cartes postales →</a> <a class="voir-img" href="/images-anciennes/#consecration-1875">La fête dans L’Illustration →</a></p></div>
           </li>
-          <li class="jalon">
+          <li class="jalon image">
+            <figure class="jalon-img portrait"><img src="/assets/img/portraits/morey.webp" width="360" height="360" loading="lazy" decoding="async" alt="Portrait de Prosper Morey" data-leg="Prosper Morey · architecte de la basilique"><figcaption><b>Prosper Morey</b>architecte de la basilique</figcaption></figure>
+            <div class="jalon-txt">
             <span class="jalon-date">1886</span>
             <h3>Hommage à l’architecte</h3>
-            <p>Prosper Morey meurt à Nancy le 5 juillet. Mgr Trouillet fait poser près de la sacristie une <strong>plaque de reconnaissance</strong> à l’architecte de la basilique, grand prix de Rome. <a class="voir-img renvoi" href="/personnages/#morey">Prosper Morey →</a></p>
+            <p>Prosper Morey meurt à Nancy le 5 juillet. Mgr Trouillet fait poser près de la sacristie une <strong>plaque de reconnaissance</strong> à l’architecte de la basilique, grand prix de Rome. <a class="voir-img renvoi" href="/personnages/#morey">Prosper Morey →</a></p></div>
           </li>
         </ol>
         <div class="mesures">
@@ -401,7 +456,7 @@
           <div><b>84 m</b><span>Longueur de la nef</span></div>
           <div><b>24 m</b><span>Hauteur sous voûte</span></div>
         </div>
-        <aside class="extrait"><div class="extrait-grav orn" style="--src:url(/assets/ornements/architecture/plan.svg?v=2);aspect-ratio:1262 / 2583" role="img" aria-label="Planche de la monographie de 1890"></div><div><span class="extrait-lab">La monographie raconte</span><blockquote>« Il lui fallait suspendre à 24 mètres de hauteur une voûte de plus de 100 mètres carrés. »</blockquote><p>À la croisée du transept, les quatre piliers du centre, distants de dix mètres, n’ont guère plus de masse que ceux de la nef ; c’est pourtant sur eux que Morey a posé la grande voûte. Sous la tour, quatre arcs-doubleaux très puissants portent tout le poids d’un clocher de 84 mètres.</p><cite>Monographie de la basilique, 1890, chapitre V</cite></div></aside><aside class="extrait"><div class="extrait-grav orn" style="--src:url(/assets/ornements/architecture/coupe-longitudinale.svg?v=2);aspect-ratio:1733 / 1585" role="img" aria-label="Planche de la monographie de 1890"></div><div><span class="extrait-lab">La monographie raconte</span><blockquote>« Les vides, ici, prédominent sur les pleins. »</blockquote><p>Soixante-quatorze fenêtres, cinq portes et cinq rosaces : pour l’auteur, les vides et les pleins sont « les dactyles ou les spondées » du poème de l’architecte. Dans la crypte reposent les deux curés constructeurs, et le dallage du chœur est fait de marbres noirs d’Afrique, trouvés dans les déblais de la voie Appienne, à Rome.</p><cite>Monographie de la basilique, 1890, chapitre V</cite></div></aside>
+        <div class="frise-extraits"><aside class="extrait"><div class="extrait-grav orn" style="--src:url(/assets/ornements/architecture/plan.svg?v=2);aspect-ratio:1262 / 2583" role="img" aria-label="Planche de la monographie de 1890"></div><div><span class="extrait-lab">La monographie raconte</span><blockquote>« Il lui fallait suspendre à 24 mètres de hauteur une voûte de plus de 100 mètres carrés. »</blockquote><p>À la croisée du transept, les quatre piliers du centre, distants de dix mètres, n’ont guère plus de masse que ceux de la nef ; c’est pourtant sur eux que Morey a posé la grande voûte. Sous la tour, quatre arcs-doubleaux très puissants portent tout le poids d’un clocher de 84 mètres.</p><cite>Monographie de la basilique, 1890, chapitre V</cite></div></aside><aside class="extrait"><div class="extrait-grav orn" style="--src:url(/assets/ornements/architecture/coupe-longitudinale.svg?v=2);aspect-ratio:1733 / 1585" role="img" aria-label="Planche de la monographie de 1890"></div><div><span class="extrait-lab">La monographie raconte</span><blockquote>« Les vides, ici, prédominent sur les pleins. »</blockquote><p>Soixante-quatorze fenêtres, cinq portes et cinq rosaces : pour l’auteur, les vides et les pleins sont « les dactyles ou les spondées » du poème de l’architecte. Dans la crypte reposent les deux curés constructeurs, et le dallage du chœur est fait de marbres noirs d’Afrique, trouvés dans les déblais de la voie Appienne, à Rome.</p><cite>Monographie de la basilique, 1890, chapitre V</cite></div></aside></div>
         <div class="savez-liste"><h3 class="savez-h">Ce que raconte la monographie</h3><details class="savez"><summary><span class="savez-lab">Le saviez-vous ?</span><span class="savez-t">Les aubes des noces d’or</span><span class="savez-plus" aria-hidden="true"></span></summary><div class="savez-c"><p>Pour les cinquante ans de prêtrise de Mgr Trouillet, le 11 décembre 1883, des prêtres et des couvents de toute la région lui offrent une aube, un amict et un cingulum. Leurs noms sont calligraphiés dans un livre de vingt-huit pages sur parchemin, gardé au trésor.</p><p>L’aube est en lin et non en mousseline : seuls le bas et le bout des manches sont brodés, de rinceaux dessinés au trait. Sur le devant, un petit carré d’étoffe imite celui de l’aube de saint Thomas Becket, comme on ornait les aubes au Moyen Âge.</p><p class="savez-ref">Source : <a href="https://archive.org/details/gri_33125013356007/page/n131/mode/1up" target="_blank" rel="noopener">Monographie de l’église Saint-Epvre (1890), p. 112 ↗</a></p></div></details><details class="savez"><summary><span class="savez-lab">Le saviez-vous ?</span><span class="savez-t">Une chasuble brodée par une impératrice</span><span class="savez-plus" aria-hidden="true"></span></summary><div class="savez-c"><p>L’une des chasubles du trésor a été brodée de la main de l’impératrice d’Autriche, puis offerte à Mgr Trouillet. Elle est blanche, semée de feuilles de vigne et d’oiseaux ; sur la croix, un médaillon montre Dieu le Père, brodé à petits points.</p><p>En bas, deux écussons couronnés réunissent les armes de l’Empire : Hongrie, Bohême, Habsbourg, Autriche et Lorraine.</p><p class="savez-ref">Source : <a href="https://archive.org/details/gri_33125013356007/page/n129/mode/1up" target="_blank" rel="noopener">Monographie de l’église Saint-Epvre (1890), p. 110 ↗</a></p></div></details><details class="savez"><summary><span class="savez-lab">Le saviez-vous ?</span><span class="savez-t">Des brodeuses chassées d’Aix-la-Chapelle</span><span class="savez-plus" aria-hidden="true"></span></summary><div class="savez-c"><p>Les grandes chapes et chasubles de la basilique ont été brodées par les religieuses du Pauvre Enfant Jésus, expulsées d’Aix-la-Chapelle en 1871. Mgr Trouillet les accueille à Nancy et leur donne de quoi vivre de leur aiguille.</p><p>La chape blanche raconte la Cène, la Transfiguration, l’entrée à Jérusalem, la Résurrection et l’Ascension ; la chape rouge, en velours, la pêche miraculeuse et la conversion de saint Paul. Au bas de la chasuble blanche, saint Epvre et sa sœur sainte Aprône.</p><p class="savez-ref">Source : <a href="https://archive.org/details/gri_33125013356007/page/n130/mode/1up" target="_blank" rel="noopener">Monographie de l’église Saint-Epvre (1890), p. 111 ↗</a></p></div></details><details class="savez"><summary><span class="savez-lab">Le saviez-vous ?</span><span class="savez-t">Le missel des servantes</span><span class="savez-plus" aria-hidden="true"></span></summary><div class="savez-c"><p>Toujours pour les noces d’or, les plus humbles paroissiennes, les servantes de la paroisse, se cotisent pour offrir à leur curé un missel de Ratisbonne à la reliure très riche. Les nappes des autels, elles, ont presque toutes été brodées par les ouvrières du quartier.</p><p class="savez-ref">Source : <a href="https://archive.org/details/gri_33125013356007/page/n131/mode/1up" target="_blank" rel="noopener">Monographie de l’église Saint-Epvre (1890), p. 112 ↗</a></p></div></details><details class="savez"><summary><span class="savez-lab">Le saviez-vous ?</span><span class="savez-t">Le chef de saint Epvre, sauvé de la Révolution</span><span class="savez-plus" aria-hidden="true"></span></summary><div class="savez-c"><p>En 1790, le curé Parisot obtient des bénédictins de Toul la tête de saint Epvre ; elle traverse la Ville-Vieille en procession le 5 novembre. Pendant la Révolution, des paroissiens la cachent, puis la rendent au premier curé du Concordat. Elle repose aujourd’hui dans une châsse italienne, sous le maître-autel.</p><p>Le trésor garde aussi une parcelle de la vraie Croix, authentifiée en 1765, et des reliques de sainte Aprône, de saint Gérard et de saint Pierre Fourier.</p><p class="savez-ref">Source : <a href="https://archive.org/details/gri_33125013356007/page/n132/mode/1up" target="_blank" rel="noopener">Monographie de l’église Saint-Epvre (1890), p. 113 ↗</a></p></div></details><details class="savez"><summary><span class="savez-lab">Le saviez-vous ?</span><span class="savez-t">La signature de l’empereur</span><span class="savez-plus" aria-hidden="true"></span></summary><div class="savez-c"><p>Le 22 octobre 1867, à quatre heures de l’après-midi, François-Joseph visite le chantier et signe une feuille conservée dans les archives de la paroisse. Une plaque de marbre aux armes de l’empereur le rappelle près de la sacristie.</p><p>Une autre plaque, au bas de l’église, énumère les pays des bienfaiteurs : France, Autriche, Italie, Allemagne, Belgique, Luxembourg, Alsace, Hollande, Lorraine, Suisse, Irlande, Hongrie et Savoie.</p><p class="savez-ref">Source : <a href="https://archive.org/details/gri_33125013356007/page/n133/mode/1up" target="_blank" rel="noopener">Monographie de l’église Saint-Epvre (1890), p. 114 ↗</a></p></div></details><details class="savez"><summary><span class="savez-lab">Le saviez-vous ?</span><span class="savez-t">Quarante enfants de chœur</span><span class="savez-plus" aria-hidden="true"></span></summary><div class="savez-c"><p>La basilique compte quarante enfants de chœur. Aux grandes fêtes, ils portent soie de toutes les couleurs, hermine et broderies : « si l’on fait aussi bien ailleurs, nulle part on ne fait mieux », assure la monographie. Les curés et vicaires de Saint-Epvre ont, eux, le privilège de la cappa magna.</p><p class="savez-ref">Source : <a href="https://archive.org/details/gri_33125013356007/page/n131/mode/1up" target="_blank" rel="noopener">Monographie de l’église Saint-Epvre (1890), p. 112 ↗</a></p></div></details><details class="savez"><summary><span class="savez-lab">Le saviez-vous ?</span><span class="savez-t">Les mêmes indulgences qu’à Rome</span><span class="savez-plus" aria-hidden="true"></span></summary><div class="savez-c"><p>Basilique mineure, Saint-Epvre est rattachée à Saint-Jean-de-Latran : ses visiteurs gagnent les mêmes indulgences que s’ils allaient en personne dans la cathédrale du pape, à l’Ascension, à la Saint-Jean, à la Saint-Pierre et à la dédicace du Latran.</p><p class="savez-ref">Source : <a href="https://archive.org/details/gri_33125013356007/page/n133/mode/1up" target="_blank" rel="noopener">Monographie de l’église Saint-Epvre (1890), p. 114 ↗</a></p></div></details><p class="savez-src">D’après la monographie de la basilique, 1890, chapitre du Trésor.</p></div>
       </div>
     </div>
@@ -425,34 +480,34 @@
       <div class="q-recit">
         <div class="q-parties">
         <article class="q-partie"><h3>Un concours ouvert à tous… ou presque</h3>
-        <p>Le 31 janvier 1862, le maire, le baron Buquet, ouvre un concours public : l’opinion l’exige. Le programme fixe une dépense de 500 000 à 600 000 francs et demande, « autant que possible », de conserver la vieille tour. Mais son article VI réserve à la Ville le droit de faire exécuter le projet de son choix « par l’architecte de son choix ».</p>
-        <p>Prosper Morey, architecte de la ville et prix de Rome, travaille au sujet depuis des années : Gigout signale dans les archives de la mairie un plan de sa main daté de 1855. Il expose son projet, le n° 5. Le 30 avril, vers quatre heures, la veille de la clôture, arrive le n° 6, déposé par un jeune garçon qui refuse de dire d’où il vient. Selon Gigout, Morey, « atterré », demande dès le lendemain à se retirer du concours.</p>
-        <blockquote>« Le plan qui porte le n° 1 ne mérite que l’oubli. » <cite>L’Impartial, 9 mai 1862, ouvrant sa revue des neuf projets</cite></blockquote>
-        <p>La presse nancéienne ne retient que deux projets sérieux, les n° 5 et 6. Elle admire chez le n° 6 l’emploi du terrain : « pas un pouce de terrain n’a été perdu ».</p>
+        <p>Le 31 janvier 1862, le maire, le baron Buquet, ouvre un concours public : l’opinion l’exige. Le programme fixe une dépense de 500 000 à 600 000 francs et demande, « autant que possible », de conserver la vieille tour. Mais son article VI réserve à la Ville le droit de faire exécuter le projet de son choix « par l’architecte de son choix ».</p>
+        <p>Prosper Morey, architecte de la ville et prix de Rome, travaille au sujet depuis des années : Gigout signale dans les archives de la mairie un plan de sa main daté de 1855. Il expose son projet, le n° 5. Le 30 avril, vers quatre heures, la veille de la clôture, arrive le n° 6, déposé par un jeune garçon qui refuse de dire d’où il vient. Selon Gigout, Morey, « atterré », demande dès le lendemain à se retirer du concours.</p>
+        <blockquote>« Le plan qui porte le n° 1 ne mérite que l’oubli. » <cite>L’Impartial, 9 mai 1862, ouvrant sa revue des neuf projets</cite></blockquote>
+        <p>La presse nancéienne ne retient que deux projets sérieux, les n° 5 et 6. Elle admire chez le n° 6 l’emploi du terrain : « pas un pouce de terrain n’a été perdu ».</p>
         </article>
 
         <article class="q-partie"><h3>Le jury parisien</h3>
-        <p>Le Conseil des bâtiments civils, à Paris, où siègent notamment les architectes Gisors et Lefuel, classe premier le n° 6, celui de Léopold Gigout, vingt-cinq ans, devant le n° 8 et le n° 3 de Toussaint. Mais il juge les trois projets « assez faibles ». La Ville lui a aussi soumis le projet de Morey, que celui-ci avait retiré, et le conseil le trouve « bien conçu, dans d’excellentes proportions, d’un très heureux effet ».</p>
-        <p>Gigout, lui, accuse : un « grand personnage » serait venu à Paris convaincre le jury, et le projet envoyé n’était plus celui exposé à Nancy, mais une version « revue, corrigée », débarrassée de la vieille tour.</p>
+        <p>Le Conseil des bâtiments civils, à Paris, où siègent notamment les architectes Gisors et Lefuel, classe premier le n° 6, celui de Léopold Gigout, vingt-cinq ans, devant le n° 8 et le n° 3 de Toussaint. Mais il juge les trois projets « assez faibles ». La Ville lui a aussi soumis le projet de Morey, que celui-ci avait retiré, et le conseil le trouve « bien conçu, dans d’excellentes proportions, d’un très heureux effet ».</p>
+        <p>Gigout, lui, accuse : un « grand personnage » serait venu à Paris convaincre le jury, et le projet envoyé n’était plus celui exposé à Nancy, mais une version « revue, corrigée », débarrassée de la vieille tour.</p>
         </article>
 
         <article class="q-partie"><h3>Le conseil municipal tranche</h3>
         <p>Le 19 août 1862, en pleines vacances, le conseil municipal confie les travaux à Morey, à l’unanimité. Gigout l’apprend en octobre. Le 13 octobre, une lettre du maire lui annonce sa médaille d’or et sa prime de 2 000 francs, sans un mot de regret. On lui remet la médaille à la mairie, et les 2 000 francs à la Recette générale.</p>
-        <blockquote>« Si M. Morey veut bâtir une église il fera bien d’aller en voir. » <cite>Viollet-le-Duc sur le projet exposé au Salon de 1863, Moniteur universel, 10 juin 1863, cité par Gigout</cite></blockquote>
+        <blockquote>« Si M. Morey veut bâtir une église il fera bien d’aller en voir. » <cite>Viollet-le-Duc sur le projet exposé au Salon de 1863, Moniteur universel, 10 juin 1863, cité par Gigout</cite></blockquote>
         </article>
 
         <article class="q-partie"><h3>La découverte de Bonsecours</h3>
-        <p>Vingt-cinq ans plus tard, en voyage en Normandie, Gigout monte à Notre-Dame de Bonsecours, au-dessus de Rouen. C’est son fils qui l’appelle le premier. Devant la façade, il croit rêver : « le Portail, un peu réduit, mais tout entier et très au complet de l’Église Saint-Epvre ». Mêmes gâbles sur les trois portes, même rosace, même flèche octogonale ajourée.</p>
-        <p>Bonsecours, œuvre de l’architecte rouennais <a class="lien-perso" href="/personnages/#barthelemy">Jacques-Eugène Barthélémy</a>, avait été commencée en 1840, bien avant Saint-Epvre. En juin 1891, cinq ans après la mort de Morey, Gigout publie <em>La Vérité sur la reconstruction de la basilique de St-Epvre</em> : 205 pages où il accuse son rival de plagiat et dresse une liste de cinquante défauts de l’édifice.</p>
-        <blockquote>« Mieux vaut rester petit et ignoré, mais constamment digne, que d’être grand en entachant son honneur ! » <cite>Léopold Gigout, conclusion de La Vérité…, 1891</cite></blockquote>
+        <p>Vingt-cinq ans plus tard, en voyage en Normandie, Gigout monte à Notre-Dame de Bonsecours, au-dessus de Rouen. C’est son fils qui l’appelle le premier. Devant la façade, il croit rêver : « le Portail, un peu réduit, mais tout entier et très au complet de l’Église Saint-Epvre ». Mêmes gâbles sur les trois portes, même rosace, même flèche octogonale ajourée.</p>
+        <p>Bonsecours, œuvre de l’architecte rouennais <a class="lien-perso" href="/personnages/#barthelemy">Jacques-Eugène Barthélémy</a>, avait été commencée en 1840, bien avant Saint-Epvre. En juin 1891, cinq ans après la mort de Morey, Gigout publie <em>La Vérité sur la reconstruction de la basilique de St-Epvre</em> : 205 pages où il accuse son rival de plagiat et dresse une liste de cinquante défauts de l’édifice.</p>
+        <blockquote>« Mieux vaut rester petit et ignoré, mais constamment digne, que d’être grand en entachant son honneur ! » <cite>Léopold Gigout, conclusion de La Vérité…, 1891</cite></blockquote>
         </article>
         </div>
 
         <div class="q-camps">
-          <div><h4>Ce que dit la monographie (1890)</h4><p>Morey se retire du concours ; le jury juge les projets primés faibles mais admire le n° 5, que le conseil adopte à l’unanimité. Pas un mot sur Bonsecours.</p></div>
-          <div><h4>Ce que dit Gigout (1891)</h4><p>Un concours « leurre pour le public et duperie pour les concurrents », un projet de Morey réécrit en secret, et une façade copiée sur Bonsecours. Il a perdu le chantier : son récit n’est pas neutre.</p></div>
+          <div><h4>Ce que dit la monographie (1890)</h4><p>Morey se retire du concours ; le jury juge les projets primés faibles mais admire le n° 5, que le conseil adopte à l’unanimité. Pas un mot sur Bonsecours.</p></div>
+          <div><h4>Ce que dit Gigout (1891)</h4><p>Un concours « leurre pour le public et duperie pour les concurrents », un projet de Morey réécrit en secret, et une façade copiée sur Bonsecours. Il a perdu le chantier : son récit n’est pas neutre.</p></div>
         </div>
-        <p class="q-note">Le directeur de <em>L’Immeuble et la Construction dans l’Est</em>, Émile Jacquemin, fils de l’entrepreneur du chantier, salue le livre tout en jugeant que « les deux auteurs vont un peu loin, chacun dans son sens ». Gigout, lui, reconnaît à Saint-Epvre des « qualités sérieuses » et des transepts dont les roses sont « les deux seules belles pièces de la Basilique ». Selon lui, Morey les lui aurait empruntées.</p>
+        <p class="q-note">Le directeur de <em>L’Immeuble et la Construction dans l’Est</em>, Émile Jacquemin, fils de l’entrepreneur du chantier, salue le livre tout en jugeant que « les deux auteurs vont un peu loin, chacun dans son sens ». Gigout, lui, reconnaît à Saint-Epvre des « qualités sérieuses » et des transepts dont les roses sont « les deux seules belles pièces de la Basilique ». Selon lui, Morey les lui aurait empruntées.</p>
       </div>
       <p class="q-sources">Sources : Léopold Gigout, <em>La Vérité sur la reconstruction de la basilique de St-Epvre à Nancy</em>, Nancy, R. Vagner, 1891, chap. II et III, <a href="https://gallica.bnf.fr/ark:/12148/bpt6k9625291w" target="_blank" rel="noopener">Gallica ↗</a> ; <em>Monographie de l’église Saint-Epvre</em>, 1890, p. 32-33, <a href="https://archive.org/details/gri_33125013356007/page/n51/mode/1up" target="_blank" rel="noopener">Internet Archive ↗</a>. Les dessins des projets n° 5 et 6 sont vectorisés d’après les vignettes de la monographie.</p>
     </div>
@@ -461,42 +516,55 @@
 
   <section class="bande b-navy" id="xxe-siecle">
     <div class="sep apparait" aria-hidden="true"><div class="ouv-filet"><span class="orn" style="--src:url(/assets/ornements/rosace-p.svg?v=2)"></span></div></div>
-    <div class="bande-grille">
+    <div class="bande-grille frise">
+      <div class="frise-tete">
       <figure class="visuel"><div class="visuel-img oculus" style="background-image:url(/assets/img/site/1K_8ACR6KASBJhgbiR8ztsq6hNrWrAjya.jpg)" role="img" aria-label="La flèche et les toits aujourd’hui"></div><figcaption class="visuel-leg">La flèche et les toits aujourd’hui</figcaption></figure>
       <div class="bande-texte">
         <span class="b-num">IV</span>
         <h2 id="t-xxe">Blessures et renaissances</h2>
         <p class="argument">1914 – aujourd’hui — Bombardements, tempête, restaurations : la basilique traverse le siècle.</p>
+      </div>
+      </div>
+      <div class="bande-texte">
         <ol class="jalons">
           <li class="jalon">
             <span class="jalon-date">1914</span>
+            <div class="jalon-txt">
             <h3>Les bombes du dirigeable</h3>
             <p>Les bombes d’un dirigeable allemand tombent sur la Ville-Vieille et touchent la basilique : la toiture et <strong>une partie des vitraux</strong> sont endommagées. La date du <strong>26 décembre 1914</strong> est confirmée par une carte postale du temps, « dégâts causés à l’église Saint-Epvre par les bombes du Zeppelin, le 26 décembre 1914 » (<a href="/images-anciennes/#zeppelin">voir la carte</a>). Tous les vitraux ne sont pas perdus : seule une partie de la vitrerie est touchée. Après la guerre, la restauration est confiée à l’atelier de <strong><a class="lien-perso" href="/personnages/#gruber">Jacques Gruber</a></strong>, de 1919 à 1925 ; un vitrail détruit est remplacé en 1921 par une création nouvelle, saint Nicolas et sainte Odile. Le maître verrier nancéien <strong>Georges Janin</strong>, ancien élève de Gruber aux Beaux-Arts, a aussi travaillé à ces restaurations, avec Joseph Benoît, puis en 1922.</p>
             <p><a class="voir-img" href="/1914-1918/">Saint-Epvre pendant la Grande Guerre →</a></p>
-            <p class="src-jalon"><em>Sources : R. Hogard, <cite>La Basilique Saint-Epvre de Nancy</cite>, 1931 ; É. Badel, 1919 ; Archives municipales de Nancy, 2 M 26 ; carte postale P-FG-CP-00075, Bibliothèques de Nancy.</em></p>
+            <p class="src-jalon"><em>Sources : R. Hogard, <cite>La Basilique Saint-Epvre de Nancy</cite>, 1931 ; É. Badel, 1919 ; Archives municipales de Nancy, 2 M 26 ; carte postale P-FG-CP-00075, Bibliothèques de Nancy.</em></p></div>
           </li>
-          <li class="jalon">
+          <li class="jalon image">
+            <figure class="jalon-img"><img src="/assets/img/anciennes/soldats-allemands-basilique-saint-epvre-nancy-occupation.webp" width="1016" height="1510" loading="lazy" decoding="async" alt="Soldats allemands sur les marches de la basilique sous l’Occupation" data-leg="Soldats allemands devant la basilique · 1940 – 1944"><figcaption><b>Soldats allemands devant la basilique</b>1940 – 1944</figcaption></figure>
+            <div class="jalon-txt">
             <span class="jalon-date">1940</span>
             <h3>Nancy occupée</h3>
-            <p>Le 10 mai, la Luftwaffe bombarde Nancy pour la première fois ; le 18 juin, la Wehrmacht entre dans la ville sans combat. Pendant quatre ans, la Ville-Vieille vit à l’heure allemande. Le 2 mars 1943, une trentaine de jeunes gens venus passer une visite médicale sont raflés dans le quartier, autour de la rue Saint-Dizier. <a class="voir-img" href="/images-anciennes/#soldats-allemands">Soldats allemands sur le parvis →</a></p>
+            <p>Le 10 mai, la Luftwaffe bombarde Nancy pour la première fois ; le 18 juin, la Wehrmacht entre dans la ville sans combat. Pendant quatre ans, la Ville-Vieille vit à l’heure allemande. Le 2 mars 1943, une trentaine de jeunes gens venus passer une visite médicale sont raflés dans le quartier, autour de la rue Saint-Dizier. <a class="voir-img" href="/images-anciennes/#soldats-allemands">Soldats allemands sur le parvis →</a></p></div>
           </li>
           <li class="jalon">
             <span class="jalon-date">1944</span>
+            <div class="jalon-txt">
             <h3>Libérée le jour de la Saint-Epvre</h3>
-            <p>Le 15 septembre, le 134ᵉ régiment d’infanterie américain de la IIIᵉ armée de Patton entre dans Nancy. Ce jour-là, on fête <strong>saint Epvre</strong>, le patron de la basilique.</p>
+            <p>Le 15 septembre, le 134ᵉ régiment d’infanterie américain de la IIIᵉ armée de Patton entre dans Nancy. Ce jour-là, on fête <strong>saint Epvre</strong>, le patron de la basilique.</p></div>
           </li>
-          <li class="jalon">
+          <li class="jalon image">
+            <figure class="jalon-img"><img src="/assets/img/cartes/nef-2015.webp" width="1100" height="1300" loading="lazy" decoding="async" alt="La nef de la basilique en 2015" data-leg="La nef · 2015"><figcaption><b>La nef</b>2015</figcaption></figure>
+            <div class="jalon-txt">
             <span class="jalon-date">1996</span>
             <h3>L’Oratoire</h3>
-            <p>La paroisse est confiée à la congrégation de l’Oratoire de saint Philippe Néri.</p>
+            <p>La paroisse est confiée à la congrégation de l’Oratoire de saint Philippe Néri.</p></div>
           </li>
-          <li class="jalon">
+          <li class="jalon image">
+            <figure class="jalon-img"><img src="/assets/img/sauvegarde/etat.jpg" width="993" height="1000" loading="lazy" decoding="async" alt="Un vitrail abîmé par la tempête de 1999" data-leg="Un vitrail abîmé par la tempête de 1999 · état actuel"><figcaption><b>Un vitrail abîmé par la tempête de 1999</b>état actuel</figcaption></figure>
+            <div class="jalon-txt">
             <span class="jalon-date">1999</span>
             <h3>Monument historique</h3>
-            <p>La basilique est <strong>classée monument historique</strong> par arrêté du 8 septembre 1999 ; une inscription de 1975 avait été annulée. En décembre, la tempête l’endommage ; avec la pollution, elle rend nécessaire une vaste campagne de restauration. L’orgue avait été restauré en 1992, l’orgue de chœur le sera en 2009. D’autres protections existaient déjà : la Vierge de Pitié est classée depuis 1908, le grand orgue depuis 1980 et l’orgue de chœur depuis 1990 ; le quartier Saint-Epvre est un site inscrit depuis 1972, dans le secteur sauvegardé créé en 1976. <a class="voir-img renvoi" href="/sauvegarde-et-restauration/">Sauvegarde et restauration →</a></p>
+            <p>La basilique est <strong>classée monument historique</strong> par arrêté du 8 septembre 1999 ; une inscription de 1975 avait été annulée. En décembre, la tempête l’endommage ; avec la pollution, elle rend nécessaire une vaste campagne de restauration. L’orgue avait été restauré en 1992, l’orgue de chœur le sera en 2009. D’autres protections existaient déjà : la Vierge de Pitié est classée depuis 1908, le grand orgue depuis 1980 et l’orgue de chœur depuis 1990 ; le quartier Saint-Epvre est un site inscrit depuis 1972, dans le secteur sauvegardé créé en 1976. <a class="voir-img renvoi" href="/sauvegarde-et-restauration/">Sauvegarde et restauration →</a></p></div>
           </li>
           <li class="jalon" id="vitesse">
             <span class="jalon-date">2001 – 2015</span>
+            <div class="jalon-txt">
             <h3>Le prix de la vitesse</h3>
             <p>Une église de 84 mètres bâtie en onze ans : la prouesse a un revers. Un siècle plus tard, il faut dix ans de chantier pour la réparer.</p>
             <details class="q-acte"><summary><span>1871</span>Une flèche en une seule saison</summary><div class="q-acte-c">
@@ -517,17 +585,20 @@
               </ul>
               <p>On entend souvent dire que les pierres, posées trop vite, « n’avaient pas eu le temps de sécher ». Aucune des sources consultées ne le dit en ces termes : elles parlent de vieillissement prématuré et de défauts de maçonnerie.</p>
             </div></details>
-            <p class="src-jalon"><em>Sources : Monographie de l’église de Saint-Epvre, 1890, IIᵉ partie ; P.-Y. Caillault dans ici-c-nancy.fr, 16 juin 2011 ; Agence Pierre-Yves Caillault, notice « Église Saint-Epvre, Nancy ».</em></p>
+            <p class="src-jalon"><em>Sources : Monographie de l’église de Saint-Epvre, 1890, IIᵉ partie ; P.-Y. Caillault dans ici-c-nancy.fr, 16 juin 2011 ; Agence Pierre-Yves Caillault, notice « Église Saint-Epvre, Nancy ».</em></p></div>
           </li>
           <li class="jalon">
             <span class="jalon-date">2013</span>
+            <div class="jalon-txt">
             <h3>Le dernier empereur</h3>
-            <p>Le 15 décembre, <strong>une relique du bienheureux Charles I<sup>er</sup> de Habsbourg-Lorraine</strong> est transférée dans la basilique, un siècle et demi après la visite de François-Joseph. Un an plus tôt, en décembre 2012, la basilique avait accueilli le mariage de l’archiduc Christophe de Habsbourg-Lorraine, arrière-petit-fils de Charles I<sup>er</sup>, avec Adélaïde Drapé-Frisch.</p>
+            <p>Le 15 décembre, <strong>une relique du bienheureux Charles I<sup>er</sup> de Habsbourg-Lorraine</strong> est transférée dans la basilique, un siècle et demi après la visite de François-Joseph. Un an plus tôt, en décembre 2012, la basilique avait accueilli le mariage de l’archiduc Christophe de Habsbourg-Lorraine, arrière-petit-fils de Charles I<sup>er</sup>, avec Adélaïde Drapé-Frisch.</p></div>
           </li>
-          <li class="jalon">
+          <li class="jalon image">
+            <figure class="jalon-img"><img src="/assets/img/sauvegarde/detail.jpg" width="1000" height="738" loading="lazy" decoding="async" alt="Détail du vitrail de Jacques Gruber" data-leg="Le vitrail de Jacques Gruber · 1921, détail"><figcaption><b>Le vitrail de Jacques Gruber</b>1921, détail</figcaption></figure>
+            <div class="jalon-txt">
             <span class="jalon-date">2025</span>
             <h3>Cent cinquante ans</h3>
-            <p>La basilique fête les 150 ans de sa consécration ; une exposition sur l’édifice et ses travaux est installée dans la nef pour les Journées du patrimoine. À l’automne, le chantier du vitrail de Gruber commence (135 000 €), et la Ville annonce pour 2026 la remise en état de la sacristie incendiée en 2018 (1,2 million d’euros). <a class="voir-img renvoi" href="/sauvegarde-et-restauration/">Sauvegarde et restauration →</a></p>
+            <p>La basilique fête les 150 ans de sa consécration ; une exposition sur l’édifice et ses travaux est installée dans la nef pour les Journées du patrimoine. À l’automne, le chantier du vitrail de Gruber commence (135 000 €), et la Ville annonce pour 2026 la remise en état de la sacristie incendiée en 2018 (1,2 million d’euros). <a class="voir-img renvoi" href="/sauvegarde-et-restauration/">Sauvegarde et restauration →</a></p></div>
           </li>
         </ol>
       </div>

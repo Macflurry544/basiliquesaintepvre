@@ -206,10 +206,22 @@
     /* III — Le concours */
     .q-intro { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: clamp(2rem, 5vw, 5rem); align-items: end; margin-bottom: clamp(2.6rem, 5vw, 4rem); }
     .q-intro .argument { margin: 0; }
-    .q-facades { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1.4rem; margin: 0 0 clamp(3rem, 6vw, 4.5rem); }
-    .q-facades figure { margin: 0; display: flex; flex-direction: column; background: var(--blanc); border: 1px solid var(--filet); border-radius: 18px; overflow: hidden; box-shadow: 0 16px 34px -26px rgba(33,52,72,.5); }
-    .q-facades .orn { display: block; width: 100%; height: 360px; margin: 0; padding: 0; background: var(--navy); -webkit-mask: var(--src) center bottom / contain no-repeat; mask: var(--src) center bottom / contain no-repeat; -webkit-mask-origin: content-box; mask-origin: content-box; box-sizing: border-box; }
-    .q-facades .f-dessin { padding: 22px 22px 0; background: var(--papier); border-bottom: 1px solid var(--filet); }
+    .q-facades { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 1.4rem; margin: 0 0 1.4rem; }
+    .q-facades figure { grid-column: span 2; margin: 0; display: flex; flex-direction: column; background: var(--blanc); border: 1px solid var(--filet); border-radius: 18px; overflow: hidden; box-shadow: 0 16px 34px -26px rgba(33,52,72,.5); }
+    .q-facades figure.grande { grid-column: span 3; }
+    .q-facades .f-dessin { padding: 22px; background: #ece9e1; border-bottom: 1px solid var(--filet); }
+    .q-facades .f-dessin img { width: 100%; height: 460px; object-fit: contain; }
+    .q-facades .grande .f-dessin img { height: 720px; }
+    .q-facades figcaption small { display: block; margin-top: .6rem; font-size: .82rem; line-height: 1.45; opacity: .85; }
+    .q-neuf-titre { margin: clamp(2.6rem, 5vw, 4rem) 0 1.4rem; font: 500 clamp(1.6rem, 2.6vw, 2.2rem)/1.08 var(--titre); letter-spacing: -.03em; color: var(--bordeaux); }
+    .q-neuf { list-style: none; margin: 0 0 1.6rem; padding: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0 clamp(1.4rem, 3vw, 2.6rem); }
+    .q-neuf li { display: grid; grid-template-columns: 2.4rem minmax(0, 1fr); padding: 1.3rem 0 1.6rem; border-top: 1px solid var(--filet); }
+    .q-neuf .q-num { font: 500 1.9rem/1 var(--titre); color: var(--bordeaux); }
+    .q-neuf b { display: block; font-weight: 600; line-height: 1.35; }
+    .q-neuf b em { font-style: normal; font-weight: 500; font-size: .8rem; white-space: nowrap; margin-left: .3rem; padding: .12rem .5rem; border: 1px solid currentColor; border-radius: 99px; color: var(--bordeaux); }
+    .q-neuf i { display: block; margin: .2rem 0 .5rem; font-size: .92rem; line-height: 1.4; opacity: .8; }
+    .q-neuf p { margin: 0; font-size: .98rem; line-height: 1.55; }
+    .q-manque { max-width: 760px; margin: 0 0 clamp(3rem, 6vw, 4.5rem); font-size: .98rem; line-height: 1.6; opacity: .85; }
     .q-facades figcaption { padding: 1.1rem 1.3rem 1.4rem; font-size: 1rem; line-height: 1.5; color: var(--gris); }
     .q-facades figcaption b { display: block; margin-bottom: .4rem; font: 500 1.35rem/1.05 var(--titre); letter-spacing: -.03em; text-transform: uppercase; color: var(--navy); }
     .q-recit { max-width: none; }
@@ -271,15 +283,20 @@
       .frise .jalon { row-gap: 1.6rem; }
       .frise .jalon:not(.image) { row-gap: .7rem; }
       .frise .jalon:not(.image) .jalon-date { font-size: clamp(2.4rem, 4.4vw, 3.4rem); }
-      .q-facades { grid-template-columns: 1fr 1fr; }
+      .q-facades { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); }
+      .q-neuf { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); }
+      .q-facades figure, .q-facades figure.grande { grid-column: auto; }
       .q-facades figure:last-child { grid-column: 1 / -1; }
+      .q-facades .f-dessin img, .q-facades .grande .f-dessin img { height: 420px; }
       .q-camps, .q-partie { grid-template-columns: minmax(0, 1fr); }
       .q-partie > *, .q-partie > h3 { grid-column: 1; grid-row: auto; }
     }
     @media (max-width: 560px) {
       body { font-size: 18px; }
-      .q-facades { grid-template-columns: 1fr; }
-      .q-facades .orn { height: 300px; }
+      .q-facades { grid-template-columns: minmax(0, 1fr); }
+      .q-neuf { grid-template-columns: minmax(0, 1fr); }
+      .q-facades .f-dessin { padding: 14px; }
+      .q-facades .f-dessin img, .q-facades .grande .f-dessin img { height: auto; }
       .mesures b { font-size: 1.9rem; }
     }
   </style>
@@ -473,10 +490,25 @@
         <p class="argument">1862 – 1891 — La basilique a failli ne jamais ressembler à ce que vous voyez. Voici l’histoire du concours, racontée par ses deux camps.</p>
       </div>
       <div class="q-facades">
-        <figure><div class="f-dessin"><span class="orn" style="--src:url(/assets/ornements/architecture/premier-projet-morey.svg?v=1);aspect-ratio:853 / 1317" role="img" aria-label="Le premier projet de Prosper Morey, avec la vieille tour conservée"></span></div><figcaption><b>N° 5 – Morey</b>« Fais ce que dois, advienne que pourra ». La vieille tour est conservée, coiffée de machicoulis.</figcaption></figure>
-        <figure><div class="f-dessin"><span class="orn" style="--src:url(/assets/ornements/architecture/projet-gigout.svg?v=1);aspect-ratio:1085 / 1837" role="img" aria-label="Le projet lauréat de Léopold Gigout, à deux flèches"></span></div><figcaption><b>N° 6 – Gigout, 1ᵉʳ prix</b>« Seigneur, j’ai aimé la beauté de votre maison ». Deux flèches, cinq nefs, un plan en croix de Lorraine.</figcaption></figure>
-        <figure><div class="f-dessin"><span class="orn" style="--src:url(/assets/ornements/facade.svg?v=1);aspect-ratio:1253 / 1976" role="img" aria-label="La façade réellement construite, par Morey"></span></div><figcaption><b>Construite – Morey</b>Une seule tour, la vieille tour abattue : le projet revu après le concours.</figcaption></figure>
+        <figure class="grande"><div class="f-dessin"><img src="/assets/img/concours/projet-5-morey.webp" width="710" height="1176" loading="lazy" decoding="async" alt="Projet n° 5 de Prosper Morey pour le concours de 1862, dessin original en couleurs, avec la vieille tour conservée" data-leg="N° 5 – Morey, 1862"></div><figcaption><b>N° 5 – Morey, 1862</b>« Fais ce que dois, advienne que pourra ». La vieille tour est conservée, coiffée de machicoulis.<small>Dessin original. Archives municipales de Nancy, 1 Fi 890 · morey.nancy.fr, <a href="https://commons.wikimedia.org/wiki/File:Prosper-Morey_Projet-fa%C3%A7ade_Saint-Epvre_Nancy.jpg" target="_blank" rel="noopener">Wikimedia Commons</a>, <a href="https://creativecommons.org/licenses/by/3.0/deed.fr" target="_blank" rel="noopener">CC BY 3.0</a>, recadré</small></figcaption></figure>
+        <figure class="grande"><div class="f-dessin"><img src="/assets/img/concours/projet-6-gigout-facade.webp" width="1000" height="1753" loading="lazy" decoding="async" alt="Projet n° 6 de Léopold Gigout pour le concours de 1862, élévation du portail à deux flèches" data-leg="N° 6 – Gigout, 1ᵉʳ prix"></div><figcaption><b>N° 6 – Gigout, 1ᵉʳ prix</b>« Seigneur, j’ai aimé la beauté de votre maison ». Deux flèches, cinq nefs, un plan en croix de Lorraine.<small>Gigout, La Vérité…, 1891, pl. I, photo J. Royer. Bibliothèques de Nancy, <a href="https://galeries.limedia.fr/ark:/31124/d66lx9l7czf50x5d/p12" target="_blank" rel="noopener">Limédia</a>, domaine public</small></figcaption></figure>
+        <figure><div class="f-dessin"><img src="/assets/img/concours/projet-6-gigout-plan.webp" width="430" height="766" loading="lazy" decoding="async" alt="Plan de l’église dans le projet n° 6 de Léopold Gigout" data-leg="N° 6 – Gigout, le plan"></div><figcaption><b>N° 6 – Gigout, le plan</b>Cinq nefs et deux transepts : la croix de Lorraine se lit au sol.<small>Monographie de 1890, p. 92, fig. 102 · domaine public</small></figcaption></figure>
+        <figure><div class="f-dessin"><img src="/assets/img/concours/deuxieme-projet-morey.webp" width="486" height="990" loading="lazy" decoding="async" alt="Deuxième projet de Prosper Morey pour la basilique Saint-Epvre, sans la vieille tour" data-leg="Deuxième projet – Morey"></div><figcaption><b>Deuxième projet – Morey</b>La vieille tour a disparu, la façade est presque celle d’aujourd’hui.<small>Monographie de 1890, p. 100 · domaine public</small></figcaption></figure>
+        <figure><div class="f-dessin"><img src="/assets/img/monographie/facade.webp" width="813" height="1300" loading="lazy" decoding="async" alt="Façade principale de la basilique Saint-Epvre telle que construite, planche gravée" data-leg="Construite – Morey"></div><figcaption><b>Construite – Morey</b>Une seule tour, la vieille tour abattue : le projet revu après le concours.<small>Planche de la monographie de 1890 · domaine public</small></figcaption></figure>
       </div>
+      <h3 class="q-neuf-titre">Les neuf projets</h3>
+      <ol class="q-neuf">
+        <li><span class="q-num">1</span><div><b>Auteur inconnu</b><i>Sans devise connue</i><p>L’Impartial l’expédie en une phrase : il « ne mérite que l’oubli ».</p></div></li>
+        <li><span class="q-num">2</span><div><b>Henri Villacrosse, Nancy</b><i>Pour devise : 1776, son année de naissance</i><p>Un mélange de roman et de renaissance, sous un immense dôme. L’auteur, plus qu’octogénaire, a oublié les escaliers.</p></div></li>
+        <li><span class="q-num">3</span><div><b>Émile Toussaint, Nancy <em>3ᵉ prix</em></b><i>Exurge Domine et judica causam tuam</i><p>Une église renaissance qui rappelle Saint-Vincent-de-Paul, à Paris. Jugée trop grande pour le terrain.</p></div></li>
+        <li><span class="q-num">4</span><div><b>Auteur inconnu</b><i>Ædificium nomine sancti Apri placeat dedicari</i><p>Du gothique flamboyant. La vieille tour y est transformée au point d’être surnommée « l’éteignoir de l’art ogival ».</p></div></li>
+        <li><span class="q-num">5</span><div><b>Prosper Morey, Nancy <em>Retiré</em></b><i>Fais ce que dois, advienne que pourra</i><p>Retiré du concours, puis choisi par la ville. Voir la planche ci-dessus.</p></div></li>
+        <li><span class="q-num">6</span><div><b>Léopold Gigout, Nancy <em>1ᵉʳ prix</em></b><i>Domine dilexi decorem domus tuæ</i><p>Deux flèches et une croix de Lorraine. Voir les planches ci-dessus.</p></div></li>
+        <li><span class="q-num">7</span><div><b>Louis Sainte-Marie Perrin, Lyon</b><i>O crux ave</i><p>Une église romano-byzantine à dôme et tuiles rouges, au sol de mosaïque. Son auteur travaillera plus tard à la basilique de Fourvière.</p></div></li>
+        <li><span class="q-num">8</span><div><b>Louis-James Prevel, Nantes <em>2ᵉ prix</em></b><i>Felix qui potuit</i><p>Du « roman mauresque », une coupole byzantine et des peintures partout, jusque sur les colonnes.</p></div></li>
+        <li><span class="q-num">9</span><div><b>Auteur inconnu</b><i>S’il vient à point, m’en souviendra</i><p>Arrivé en retard. La vieille tour y porte un « gigantesque chapeau » de charpente, haut de 42 mètres.</p></div></li>
+      </ol>
+      <p class="q-manque">Seuls les dessins des n° 5 et 6 ont été publiés dans les livres de 1890 et 1891. Les autres restent à retrouver ; les Archives municipales de Nancy conservent un plan au nom d’Émile Toussaint. Descriptions d’après L’Impartial du 9 mai 1862, recopié par Gigout ; palmarès d’après la <a href="https://archive.org/details/gri_33125008607885/page/n24/mode/1up" target="_blank" rel="noopener">Revue générale de l’architecture, 1863 ↗</a>.</p>
       <div class="q-recit">
         <div class="q-parties">
         <article class="q-partie"><h3>Un concours ouvert à tous… ou presque</h3>
@@ -494,6 +526,7 @@
         <article class="q-partie"><h3>Le conseil municipal tranche</h3>
         <p>Le 19 août 1862, en pleines vacances, le conseil municipal confie les travaux à Morey, à l’unanimité. Gigout l’apprend en octobre. Le 13 octobre, une lettre du maire lui annonce sa médaille d’or et sa prime de 2 000 francs, sans un mot de regret. On lui remet la médaille à la mairie, et les 2 000 francs à la Recette générale.</p>
         <blockquote>« Si M. Morey veut bâtir une église il fera bien d’aller en voir. » <cite>Viollet-le-Duc sur le projet exposé au Salon de 1863, Moniteur universel, 10 juin 1863, cité par Gigout</cite></blockquote>
+        <p>Le jugement change une fois l’église bâtie, si l’on en croit la monographie de 1890 : Viollet-le-Duc aurait reconnu en Saint-Epvre « l’église gothique du XIXᵉ siècle la mieux comprise ». L’auteur ne dit pas où il l’a écrit. <a href="https://archive.org/details/gri_33125013356007/page/n55/mode/1up" target="_blank" rel="noopener">Monographie, p. 36 ↗</a></p>
         </article>
 
         <article class="q-partie"><h3>La découverte de Bonsecours</h3>
@@ -509,7 +542,7 @@
         </div>
         <p class="q-note">Le directeur de <em>L’Immeuble et la Construction dans l’Est</em>, Émile Jacquemin, fils de l’entrepreneur du chantier, salue le livre tout en jugeant que « les deux auteurs vont un peu loin, chacun dans son sens ». Gigout, lui, reconnaît à Saint-Epvre des « qualités sérieuses » et des transepts dont les roses sont « les deux seules belles pièces de la Basilique ». Selon lui, Morey les lui aurait empruntées.</p>
       </div>
-      <p class="q-sources">Sources : Léopold Gigout, <em>La Vérité sur la reconstruction de la basilique de St-Epvre à Nancy</em>, Nancy, R. Vagner, 1891, chap. II et III, <a href="https://gallica.bnf.fr/ark:/12148/bpt6k9625291w" target="_blank" rel="noopener">Gallica ↗</a> ; <em>Monographie de l’église Saint-Epvre</em>, 1890, p. 32-33, <a href="https://archive.org/details/gri_33125013356007/page/n51/mode/1up" target="_blank" rel="noopener">Internet Archive ↗</a>. Les dessins des projets n° 5 et 6 sont vectorisés d’après les vignettes de la monographie.</p>
+      <p class="q-sources">Sources : Léopold Gigout, <em>La Vérité sur la reconstruction de la basilique de St-Epvre à Nancy</em>, Nancy, R. Vagner, 1891, chap. II et III, <a href="https://gallica.bnf.fr/ark:/12148/bpt6k9625291w" target="_blank" rel="noopener">Gallica ↗</a> ; <em>Monographie de l’église Saint-Epvre</em>, 1890, p. 32-33, <a href="https://archive.org/details/gri_33125013356007/page/n51/mode/1up" target="_blank" rel="noopener">Internet Archive ↗</a>. Origine des planches indiquée sous chacune.</p>
     </div>
   </section>
   <figure class="photo-large"><img src="/assets/img/cartes/cp-00075.webp" alt="Dégâts causés à l’église Saint-Epvre par les bombes du zeppelin, décembre 1914" loading="lazy" data-leg="Dégâts après les bombes du zeppelin, décembre 1914 — Bibliothèques de Nancy, P-FG-CP-00075, domaine public"><figcaption>Les dégâts après les bombes du zeppelin, décembre 1914. Bibliothèques de Nancy, P-FG-CP-00075, domaine public</figcaption></figure>

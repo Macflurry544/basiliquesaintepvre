@@ -80,7 +80,7 @@
   </url>
   <url>
     <loc>https://basiliquesaintepvre.com/histoire/</loc>
-    <lastmod>2026-12-03</lastmod>
+    <lastmod>2026-12-21</lastmod>
     <priority>0.8</priority>
     <image:image><image:loc>https://basiliquesaintepvre.com/assets/img/cartes/place-1850.webp</image:loc></image:image>
     <image:image><image:loc>https://basiliquesaintepvre.com/assets/img/cartes/chantier-1864-1871.webp</image:loc></image:image>
@@ -96,8 +96,8 @@
   </url>
   <url>
     <loc>https://basiliquesaintepvre.com/images-anciennes/</loc>
-    <lastmod>2026-12-03</lastmod>
-    <priority>0.6</priority>
+    <lastmod>2026-12-21</lastmod>
+    <priority>0.8</priority>
     <image:image><image:loc>https://basiliquesaintepvre.com/assets/img/cartes/place-1850.webp</image:loc></image:image>
     <image:image><image:loc>https://basiliquesaintepvre.com/assets/img/cartes/vue-xixe.webp</image:loc></image:image>
     <image:image><image:loc>https://basiliquesaintepvre.com/assets/img/cartes/chantier-1864-1871.webp</image:loc></image:image>
@@ -151,6 +151,35 @@
     <image:image><image:loc>https://basiliquesaintepvre.com/assets/img/cartes/cp-01112.webp</image:loc></image:image>
     <image:image><image:loc>https://basiliquesaintepvre.com/assets/img/cartes/cp-01120.webp</image:loc></image:image>
     <image:image><image:loc>https://basiliquesaintepvre.com/assets/img/cartes/cp-01111.webp</image:loc></image:image>
+    <image:image><image:loc>https://basiliquesaintepvre.com/assets/img/anciennes/ancienne-eglise-saint-epvre-nancy-avant-demolition.webp</image:loc></image:image>
+    <image:image><image:loc>https://basiliquesaintepvre.com/assets/img/anciennes/consecration-saint-epvre-nancy-1875-l-illustration.webp</image:loc></image:image>
+    <image:image><image:loc>https://basiliquesaintepvre.com/assets/img/anciennes/grand-orgue-merklin-saint-epvre-nancy-carte-de-visite.webp</image:loc></image:image>
+    <image:image><image:loc>https://basiliquesaintepvre.com/assets/img/anciennes/interieur-nef-saint-epvre-nancy-carte-de-visite.webp</image:loc></image:image>
+    <image:image><image:loc>https://basiliquesaintepvre.com/assets/img/anciennes/nef-basilique-saint-epvre-nancy-photographie-ancienne.webp</image:loc></image:image>
+    <image:image><image:loc>https://basiliquesaintepvre.com/assets/img/anciennes/enfant-place-saint-epvre-nancy-photo-ancienne.webp</image:loc></image:image>
+    <image:image><image:loc>https://basiliquesaintepvre.com/assets/img/anciennes/procession-place-saint-epvre-nancy-photo-ancienne.webp</image:loc></image:image>
+    <image:image><image:loc>https://basiliquesaintepvre.com/assets/img/anciennes/fontaine-rene-ii-place-saint-epvre-nancy-photo-ancienne.webp</image:loc></image:image>
+    <image:image><image:loc>https://basiliquesaintepvre.com/assets/img/anciennes/escalier-entree-nord-saint-epvre-nancy-photo-ancienne.webp</image:loc></image:image>
+    <image:image><image:loc>https://basiliquesaintepvre.com/assets/img/anciennes/prelat-lit-de-mort-nancy-photographie-j-caron.webp</image:loc></image:image>
+    <image:image><image:loc>https://basiliquesaintepvre.com/assets/img/anciennes/portail-basilique-saint-epvre-nancy-la-lorraine-illustree-35.webp</image:loc></image:image>
+    <image:image><image:loc>https://basiliquesaintepvre.com/assets/img/anciennes/interieur-saint-epvre-nancy-la-lorraine-illustree-72.webp</image:loc></image:image>
+    <image:image><image:loc>https://basiliquesaintepvre.com/assets/img/anciennes/portail-basilique-saint-epvre-nancy-carte-postale-1912.webp</image:loc></image:image>
+    <image:image><image:loc>https://basiliquesaintepvre.com/assets/img/anciennes/place-saint-epvre-nancy-carte-postale-ll-35.webp</image:loc></image:image>
+    <image:image><image:loc>https://basiliquesaintepvre.com/assets/img/anciennes/place-saint-epvre-nancy-statue-rene-ii-carte-postale-15.webp</image:loc></image:image>
+    <image:image><image:loc>https://basiliquesaintepvre.com/assets/img/anciennes/basilique-saint-epvre-nancy-oeuvre-de-morey-carte-postale-86.webp</image:loc></image:image>
+    <image:image><image:loc>https://basiliquesaintepvre.com/assets/img/anciennes/eglise-saint-epvre-nancy-tramway-carte-postale-135.webp</image:loc></image:image>
+    <image:image><image:loc>https://basiliquesaintepvre.com/assets/img/anciennes/interieur-eglise-saint-epvre-nancy-carte-postale-137.webp</image:loc></image:image>
+    <image:image><image:loc>https://basiliquesaintepvre.com/assets/img/anciennes/chaire-klem-basilique-saint-epvre-nancy-carte-postale.webp</image:loc></image:image>
+    <image:image><image:loc>https://basiliquesaintepvre.com/assets/img/anciennes/maitre-autel-klem-basilique-saint-epvre-nancy-carte-postale.webp</image:loc></image:image>
+    <image:image><image:loc>https://basiliquesaintepvre.com/assets/img/anciennes/facade-saint-epvre-nancy-photo-amateur.webp</image:loc></image:image>
+    <image:image><image:loc>https://basiliquesaintepvre.com/assets/img/anciennes/communiants-paroisse-saint-epvre-nancy-5-mai-1932.webp</image:loc></image:image>
+    <image:image><image:loc>https://basiliquesaintepvre.com/assets/img/anciennes/eglise-saint-epvre-nancy-carte-photo-zoeder.webp</image:loc></image:image>
+    <image:image><image:loc>https://basiliquesaintepvre.com/assets/img/anciennes/saint-epvre-nancy-depuis-palais-du-gouvernement-zoeder.webp</image:loc></image:image>
+    <image:image><image:loc>https://basiliquesaintepvre.com/assets/img/anciennes/soldats-allemands-basilique-saint-epvre-nancy-occupation.webp</image:loc></image:image>
+    <image:image><image:loc>https://basiliquesaintepvre.com/assets/img/anciennes/basilique-saint-epvre-nancy-carte-postale-henry.webp</image:loc></image:image>
+    <image:image><image:loc>https://basiliquesaintepvre.com/assets/img/anciennes/basilique-saint-epvre-nancy-carte-postale-estel.webp</image:loc></image:image>
+    <image:image><image:loc>https://basiliquesaintepvre.com/assets/img/anciennes/vue-aerienne-nancy-fleche-saint-epvre-carte-postale-estel.webp</image:loc></image:image>
+    <image:image><image:loc>https://basiliquesaintepvre.com/assets/img/anciennes/place-saint-evre-toul-mai-1904.webp</image:loc></image:image>
   </url>
   <url>
     <loc>https://basiliquesaintepvre.com/inscriptions/</loc>
@@ -199,7 +228,7 @@
   </url>
   <url>
     <loc>https://basiliquesaintepvre.com/les-grandes-orgues/</loc>
-    <lastmod>2026-12-03</lastmod>
+    <lastmod>2026-12-21</lastmod>
     <priority>0.8</priority>
     <image:image><image:loc>https://basiliquesaintepvre.com/assets/img/photos-2026/1731.webp</image:loc></image:image>
     <image:image><image:loc>https://basiliquesaintepvre.com/assets/img/orgues/planche-1867-notice.webp</image:loc></image:image>
@@ -243,7 +272,7 @@
   </url>
   <url>
     <loc>https://basiliquesaintepvre.com/petites-histoires/</loc>
-    <lastmod>2026-12-03</lastmod>
+    <lastmod>2026-12-21</lastmod>
     <priority>0.6</priority>
     <image:image><image:loc>https://basiliquesaintepvre.com/assets/img/cartes/vue-xixe.webp</image:loc></image:image>
     <image:image><image:loc>https://basiliquesaintepvre.com/assets/img/cartes/vinci.webp</image:loc></image:image>

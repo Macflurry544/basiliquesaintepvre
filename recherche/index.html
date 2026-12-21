@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
   <title>Recherche — Basilique Saint-Epvre de Nancy</title>
   <meta name="description" content="Rechercher un nom, une date ou un sujet dans tout le site de la Basilique Saint-Epvre de Nancy.">
-  <meta name="robots" content="index, follow">
+  <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1">
   <meta name="theme-color" content="#4a1518">
   <link rel="canonical" href="https://basiliquesaintepvre.com/recherche/">
   <link rel="icon" type="image/svg+xml" href="/assets/favicon_io/favicon.svg?v=2">
@@ -113,7 +113,7 @@
   <span>Nancy</span>
 </footer>
 
-<script src="/assets/js/nav.js?v=38"></script>
+<script src="/assets/js/nav.js?v=39"></script>
 <script>
 (function () {
   var D = null, q = document.getElementById('q'), res = document.getElementById('res'), compte = document.getElementById('compte');
@@ -156,7 +156,7 @@
   }
   var t0; q.addEventListener('input', function () { clearTimeout(t0); t0 = setTimeout(go, 120); });
   var p = new URLSearchParams(location.search).get('q'); if (p) q.value = p;
-  fetch('/assets/data/recherche.json?v=6').then(function (r) { return r.json(); }).then(function (d) { D = d; go(); });
+  fetch('/assets/data/recherche.json?v=7').then(function (r) { return r.json(); }).then(function (d) { D = d; go(); });
 })();
 </script>
 <script src="/assets/js/visionneuse.js?v=4"></script>

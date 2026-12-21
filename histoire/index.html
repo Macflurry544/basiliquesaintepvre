@@ -292,7 +292,7 @@
       .q-facades { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); }
       .q-neuf { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); }
       .q-facades .s2, .q-facades .s3 { grid-column: auto; }
-      .q-facades .s4, .q-facades .s2:first-child { grid-column: 1 / -1; }
+      .q-facades .s4, .q-facades .s2:first-child, .q-facades .s4 ~ .s3:last-child { grid-column: 1 / -1; }
       .q-facades .f-dessin img, .q-facades .h .f-dessin img { height: 380px; }
       .q-facades .b .f-dessin img { height: 280px; }
       .q-facades .s4 .f-dessin img { height: auto; }
@@ -512,10 +512,9 @@
         <p>« Heureux qui a pu… ». Un architecte de Nantes imagine une église romane, peinte du sol à la coupole.</p>
         <div class="q-facades">
           <figure class="s4"><div class="f-dessin"><img src="/assets/img/concours/projet-8-prevel-coupe-longitudinale.webp" width="1000" height="673" loading="lazy" decoding="async" alt="N° 8 – Louis-James Prevel, concours de 1862 pour l’église Saint-Epvre : la coupe en longueur, avec les peintures et la crypte" data-leg="N° 8 – Louis-James Prevel · La coupe en longueur, avec les peintures et la crypte"></div><figcaption>La coupe en longueur, avec les peintures et la crypte</figcaption></figure>
-          <figure class="s2"><div class="f-dessin"><img src="/assets/img/concours/projet-8-prevel-facade.webp" width="400" height="400" loading="lazy" decoding="async" alt="N° 8 – Louis-James Prevel, concours de 1862 pour l’église Saint-Epvre : la façade" data-leg="N° 8 – Louis-James Prevel · La façade"></div><figcaption>La façade</figcaption></figure>
-          <figure class="s2 b"><div class="f-dessin"><img src="/assets/img/concours/projet-8-prevel-facade-laterale.webp" width="400" height="400" loading="lazy" decoding="async" alt="N° 8 – Louis-James Prevel, concours de 1862 pour l’église Saint-Epvre : le côté" data-leg="N° 8 – Louis-James Prevel · Le côté"></div><figcaption>Le côté</figcaption></figure>
-          <figure class="s2 b"><div class="f-dessin"><img src="/assets/img/concours/projet-8-prevel-coupe-transversale.webp" width="400" height="400" loading="lazy" decoding="async" alt="N° 8 – Louis-James Prevel, concours de 1862 pour l’église Saint-Epvre : la coupe en largeur, avec l’orgue" data-leg="N° 8 – Louis-James Prevel · La coupe en largeur, avec l’orgue"></div><figcaption>La coupe en largeur, avec l’orgue</figcaption></figure>
-          <figure class="s2 b"><div class="f-dessin"><img src="/assets/img/concours/projet-8-prevel-plan.webp" width="400" height="400" loading="lazy" decoding="async" alt="N° 8 – Louis-James Prevel, concours de 1862 pour l’église Saint-Epvre : le plan" data-leg="N° 8 – Louis-James Prevel · Le plan"></div><figcaption>Le plan</figcaption></figure>
+          <figure class="s2"><div class="f-dessin"><img src="/assets/img/concours/projet-8-prevel-facade.webp" width="400" height="400" loading="lazy" decoding="async" alt="N° 8 – Louis-James Prevel, concours de 1862 pour l’église Saint-Epvre : la façade" data-leg="N° 8 – Louis-James Prevel · La façade"></div><figcaption>La façade (le bas manque)</figcaption></figure>
+          <figure class="s3 b"><div class="f-dessin"><img src="/assets/img/concours/projet-8-prevel-coupe-transversale.webp" width="400" height="400" loading="lazy" decoding="async" alt="N° 8 – Louis-James Prevel, concours de 1862 pour l’église Saint-Epvre : la coupe en largeur, avec l’orgue" data-leg="N° 8 – Louis-James Prevel · La coupe en largeur, avec l’orgue"></div><figcaption>La coupe en largeur, avec l’orgue</figcaption></figure>
+          <figure class="s3 b"><div class="f-dessin"><img src="/assets/img/concours/projet-8-prevel-plan.webp" width="400" height="400" loading="lazy" decoding="async" alt="N° 8 – Louis-James Prevel, concours de 1862 pour l’église Saint-Epvre : le plan" data-leg="N° 8 – Louis-James Prevel · Le plan"></div><figcaption>Le plan (le bas manque)</figcaption></figure>
         </div>
         <p class="q-source">Dessins aquarellés, Archives municipales de Nancy, 1 Fi 916 à 920. Domaine public, d’après l’<a href="https://web.archive.org/web/20160418164934/http://morey.nancy.fr/exhibits/show/concours-saint-epvre" target="_blank" rel="noopener">exposition en ligne de la bibliothèque de Nancy ↗</a>.</p>
       </section>
@@ -525,8 +524,6 @@
         <div class="q-facades">
           <figure class="s3"><div class="f-dessin"><img src="/assets/img/concours/projet-3-toussaint-facade.webp" width="898" height="1200" loading="lazy" decoding="async" alt="N° 3 – Émile Toussaint, concours de 1862 pour l’église Saint-Epvre : la façade" data-leg="N° 3 – Émile Toussaint · La façade"></div><figcaption>La façade</figcaption></figure>
           <figure class="s3"><div class="f-dessin"><img src="/assets/img/concours/projet-3-toussaint-coupe-transversale.webp" width="400" height="400" loading="lazy" decoding="async" alt="N° 3 – Émile Toussaint, concours de 1862 pour l’église Saint-Epvre : la coupe en largeur" data-leg="N° 3 – Émile Toussaint · La coupe en largeur"></div><figcaption>La coupe en largeur</figcaption></figure>
-          <figure class="s3 b"><div class="f-dessin"><img src="/assets/img/concours/projet-3-toussaint-facade-laterale.webp" width="400" height="400" loading="lazy" decoding="async" alt="N° 3 – Émile Toussaint, concours de 1862 pour l’église Saint-Epvre : le côté" data-leg="N° 3 – Émile Toussaint · Le côté"></div><figcaption>Le côté</figcaption></figure>
-          <figure class="s3 b"><div class="f-dessin"><img src="/assets/img/concours/projet-3-toussaint-coupe-longitudinale.webp" width="400" height="400" loading="lazy" decoding="async" alt="N° 3 – Émile Toussaint, concours de 1862 pour l’église Saint-Epvre : la coupe en longueur" data-leg="N° 3 – Émile Toussaint · La coupe en longueur"></div><figcaption>La coupe en longueur</figcaption></figure>
         </div>
         <p class="q-source">Dessins aquarellés, Archives municipales de Nancy. Domaine public, d’après l’<a href="https://web.archive.org/web/20160418164934/http://morey.nancy.fr/exhibits/show/concours-saint-epvre" target="_blank" rel="noopener">exposition en ligne de la bibliothèque de Nancy ↗</a>.</p>
       </section>
@@ -560,7 +557,7 @@
         <li><span class="q-num">8</span><div><b>Louis-James Prevel, Nantes <em>2ᵉ prix</em></b><i>Felix qui potuit</i><p>Du « roman mauresque », une coupole byzantine et des peintures partout, jusque sur les colonnes. Voir ses planches plus haut.</p></div></li>
         <li><span class="q-num">9</span><div><b>Auteur inconnu</b><i>S’il vient à point, m’en souviendra</i><p>Arrivé en retard. La vieille tour y porte un « gigantesque chapeau » de charpente, haut de 42 mètres.</p></div></li>
       </ol>
-      <p class="q-manque">Les dessins des n° 1, 2, 4, 7 et 9 restent à retrouver. Plusieurs planches de Prevel et de Toussaint ne sont connues en ligne que par de petites images carrées, coupées sur les bords. Descriptions d’après L’Impartial du 9 mai 1862, recopié par Gigout ; palmarès d’après la <a href="https://archive.org/details/gri_33125008607885/page/n24/mode/1up" target="_blank" rel="noopener">Revue générale de l’architecture, 1863 ↗</a>.</p>
+      <p class="q-manque">Les dessins des n° 1, 2, 4, 7 et 9 restent à retrouver. De la façade et du plan de Prevel, seules de petites images incomplètes sont connues en ligne. Descriptions d’après L’Impartial du 9 mai 1862, recopié par Gigout ; palmarès d’après la <a href="https://archive.org/details/gri_33125008607885/page/n24/mode/1up" target="_blank" rel="noopener">Revue générale de l’architecture, 1863 ↗</a>.</p>
       <div class="q-recit">
         <div class="q-parties">
         <article class="q-partie"><h3>Un concours ouvert à tous… ou presque</h3>

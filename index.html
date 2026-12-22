@@ -2,7 +2,7 @@
 <html lang="fr">
 <head>
   <meta charset="UTF-8">
-  <script src="/assets/js/cases/leger.js?v=7"></script>
+  <script src="/assets/js/leger.js?v=1"></script>
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
 
   <!-- ══ SEO ══════════════════════════════════════════════════ -->
@@ -251,7 +251,6 @@
   .livret-btn:hover { background: #fff; color: #4a1518; }
   @media (max-width: 640px) { .livret { grid-template-columns: auto minmax(0, 1fr); } .livret-l { grid-column: 1 / -1; flex-direction: row; flex-wrap: wrap; } .livret-orn { height: 110px; } }
 </style>
-<link rel="stylesheet" href="/assets/css/cases.css?v=8">
 </head>
 <body>
 
@@ -299,9 +298,9 @@
   </div>
 
   <div class="large colonnes">
-    <a href="/horaires-douverture/" class="apparait"><canvas data-piece="nef" role="img" aria-label="La grande nef de la basilique en coupe : arcades, tribune, vitraux allumés, chaire, rangs de chaises et maître-autel"></canvas><span class="ph repli" style="background-image:url(/assets/img/cartes/nef-2015-w800.webp)"></span><small>Votre visite</small><h3>Une église ouverte à tous</h3><p>Pour la prière, le silence et la contemplation. Entrée libre.</p><span class="fl">→</span></a>
-    <a href="https://www.oratoire-nancy.org/messes-et-offices-a-st-epvre/" class="apparait"><canvas data-piece="choeur" role="img" aria-label="Le chœur de la basilique en coupe pendant un office : maître-autel, cierges, stalles et célébrant"></canvas><span class="ph repli" style="background-image:url(/assets/img/orgues/clavier.jpg)"></span><small>Prier</small><h3>Messes et offices</h3><p>Laudes, vêpres et messes, avec la Congrégation de l'Oratoire.</p><span class="fl">→</span></a>
-    <a href="/bibliographie/" class="apparait"><canvas data-piece="lecture" role="img" aria-label="Une table de lecture en coupe : la monographie ouverte, une lampe, des lecteurs et des rayons de livres"></canvas><span class="ph repli" style="background-image:url(/assets/img/biblio/mono.jpg)"></span><small>Lire</small><h3>Les livres de la basilique</h3><p>La monographie de 1890 et toutes nos sources.</p><span class="fl">→</span></a>
+    <a href="/horaires-douverture/" class="apparait"><span class="ph tard" style="background-image:url(/assets/img/accueil/nef-principale.jpg)"></span><small>Votre visite</small><h3>Une église ouverte à tous</h3><p>Pour la prière, le silence et la contemplation. Entrée libre.</p><span class="fl">→</span></a>
+    <a href="https://www.oratoire-nancy.org/messes-et-offices-a-st-epvre/" class="apparait"><span class="ph tard" style="background-image:url(/assets/img/orgues/clavier.jpg)"></span><small>Prier</small><h3>Messes et offices</h3><p>Laudes, vêpres et messes, avec la Congrégation de l'Oratoire.</p><span class="fl">→</span></a>
+    <a href="/bibliographie/" class="apparait"><span class="ph tard" style="background-image:url(/assets/img/biblio/mono.jpg)"></span><small>Lire</small><h3>Les livres de la basilique</h3><p>La monographie de 1890 et toutes nos sources.</p><span class="fl">→</span></a>
   </div>
 
   <div class="livret large apparait">
@@ -440,7 +439,6 @@
     document.querySelectorAll('.bloc, .liste a, .colonnes a').forEach(function (a) { io.observe(a); });
   })();
 </script>
-<script>if (!document.documentElement.classList.contains('leger')) ['volumes', 'mondes', 'cubes', 'cases'].forEach(function (n) { document.write('<script src="/assets/js/cases/' + n + '.js?v=7"><\/script>'); });</script>
 <script>if ('serviceWorker' in navigator) navigator.serviceWorker.register('/sw.js').catch(function(){});</script>
 </body>
 </html>

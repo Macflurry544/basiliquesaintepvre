@@ -131,7 +131,7 @@
     + '<div class="nav-voile" id="navVoile" aria-hidden="true"></div>'
     + '<div class="nav-fullscreen" id="navFullscreen" role="dialog" aria-modal="true" aria-label="Menu" aria-hidden="true">'
     +   '<div class="nm-haut">'
-    +     '<a class="nm-heure" href="/horaires-douverture/">Ouverte le samedi 16h30–18h30 <span>→</span></a>'
+    +     '<a class="nm-heure" href="/horaires-douverture/">Horaires <span>→</span></a>'
     +     '<a class="nm-logo" href="/"><span class="nm-rosace" aria-hidden="true"></span>Basilique<br>Saint-Epvre</a>'
     +     '<button class="nm-loupe" id="navLoupe" aria-label="Rechercher dans le site" aria-expanded="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5L20.5 20.5"/></svg></button>'
     +     '<button class="nav-fullscreen-close" id="navClose" aria-label="Fermer le menu">' + closeSVG + '</button>'
@@ -289,7 +289,7 @@
     document.head.appendChild(st);
     function n(s) { return s.normalize('NFD').replace(/[̀-ͯ]/g, '').replace(/[’']/g, ' ').toLowerCase(); }
     function e(s) { return s.replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); }
-    function charge() { if (!D) fetch('/assets/data/recherche.json?v=7').then(function (r) { return r.json(); }).then(function (d) { D = d; cherche(); }); }
+    function charge() { if (!D) fetch('/assets/data/recherche.json?v=8').then(function (r) { return r.json(); }).then(function (d) { D = d; cherche(); }); }
     function cherche() {
       var v = q.value.trim(); if (!D || !v) { ul.innerHTML = ''; return; }
       var m = n(v).split(/\s+/).filter(function (x) { return x.length > 1 || /\d/.test(x); }), r = [];

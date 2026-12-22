@@ -2,6 +2,7 @@
 <html lang="fr">
 <head>
   <meta charset="UTF-8">
+  <script src="/assets/js/leger.js?v=2"></script>
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
   <title>Contact — Basilique Saint-Epvre de Nancy</title>
   <meta name="description" content="Contacter l'auteur du site de la Basilique Saint-Epvre : rectifications, crédits, réutilisation du contenu.">
@@ -65,6 +66,16 @@
     li { margin-bottom: 1.2rem; line-height: 1.7; }
     .mail { margin-top: 0; gap: 1.4rem 2rem; }
       .ferronnerie { display: block; height: 51px; margin: 2.5rem 0; color: #4a1518; opacity: .55; background: currentColor; -webkit-mask: url(/assets/ornements/grille-lorraine.svg?v=4) center / auto 100% repeat-x; mask: url(/assets/ornements/grille-lorraine.svg?v=4) center / auto 100% repeat-x; }
+
+    /* La nef en 3D, en grand entre deux sections ; photo si l'appareil ne suit pas */
+    .nef { position: relative; left: 50%; width: 100vw; margin: 5.5rem 0 0 -50vw; overflow: hidden; overflow: clip; display: flex; justify-content: center; }
+    .nef .alveole { position: relative; width: min(60vw, 600px, 74vh); aspect-ratio: 1 / 1.08; margin: 2.5rem 0 clamp(60px, 11vw, 130px); }
+    .nef canvas { position: absolute; left: -35%; top: -35%; width: 170%; height: 170%; pointer-events: none; }
+    .nef img { display: none; width: min(480px, 100vw - 44px); height: auto; }
+    html:not(.js) .nef .alveole, .leger .nef .alveole, .sans-3d .nef .alveole { display: none; }
+    html:not(.js) .nef img, .leger .nef img, .sans-3d .nef img { display: block; }
+    .nef + section { margin-top: 5.5rem; padding-top: 5.5rem; border-top: 1px solid rgba(33,52,72,.14); }
+    @media (max-width: 760px) { .nef .alveole { width: 76vw; margin-bottom: 84px; } }
 </style>
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Basilique Saint-Epvre", "item": "https://basiliquesaintepvre.com/"}, {"@type": "ListItem", "position": 2, "name": "Contact", "item": "https://basiliquesaintepvre.com/contact/"}]}</script>
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebPage", "@id": "https://basiliquesaintepvre.com/contact/#page", "url": "https://basiliquesaintepvre.com/contact/", "name": "Contact — Basilique Saint-Epvre de Nancy", "description": "Contacter l'auteur du site de la Basilique Saint-Epvre : rectifications, crédits, réutilisation du contenu.", "inLanguage": "fr-FR", "isPartOf": {"@type": "WebSite", "@id": "https://basiliquesaintepvre.com/#site", "url": "https://basiliquesaintepvre.com/", "name": "Basilique Saint-Epvre de Nancy"}, "about": {"@type": "Church", "@id": "https://basiliquesaintepvre.com/#basilique", "name": "Basilique Saint-Epvre", "url": "https://basiliquesaintepvre.com/"}, "primaryImageOfPage": {"@type": "ImageObject", "url": "https://basiliquesaintepvre.com/assets/img/site/1KsnaVUGmNyYVbxjMUoRgWTl4B44Ikh3n.jpg"}}</script>
@@ -88,6 +99,11 @@
       <button type="button" id="copier">Copier l'adresse</button>
     </div>
   </section>
+
+  <div class="nef">
+    <div class="alveole"><canvas data-piece="nef" role="img" aria-label="La grande nef de la basilique en coupe : arcades, tribune, vitraux allumés, chaire, rangs de chaises et maître-autel"></canvas></div>
+    <img src="/assets/img/cartes/nef-2015-w800.webp" alt="La grande nef de la basilique Saint-Epvre" loading="lazy">
+  </div>
 
   <section>
     <h2>À propos de ce site</h2>
@@ -115,6 +131,7 @@
   <span>Nancy</span>
 </footer>
 
+<script>if (!document.documentElement.classList.contains('leger')) ['volumes', 'mondes', 'cubes', 'cases'].forEach(function (n) { document.write('<script src="/assets/js/cases/' + n + '.js?v=10"><\/script>'); });</script>
 <script src="/assets/js/nav.js?v=44"></script>
 <script>
   document.getElementById('copier').addEventListener('click', function () {

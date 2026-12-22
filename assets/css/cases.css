@@ -1,0 +1,57 @@
+/* Les cases en 3D (moteur : /assets/js/cases/). Accueil : canvas dans un lien ; page ouverte : canvas dans .alveole. */
+canvas[data-piece] { display: block; width: 100%; aspect-ratio: 1 / 1.08; }
+.sans-3d canvas[data-piece], html:not(.js) canvas[data-piece] { display: none; }
+
+/* Accueil : dans la rangée de trois, les textes restent alignés par le bas des images */
+.js:not(.sans-3d) .colonnes:has(canvas[data-piece]) { align-items: end; }
+.colonnes canvas[data-piece] { margin-bottom: 1.6rem; transition: translate .7s cubic-bezier(.2,.7,.2,1); }
+.colonnes .ph.repli { display: none; }
+.sans-3d .colonnes .ph.repli, html:not(.js) .colonnes .ph.repli { display: block; }
+@media (hover: hover) and (prefers-reduced-motion: no-preference) { .colonnes a:hover canvas[data-piece] { translate: 0 -8px; } }
+@media (max-width: 760px) { .colonnes canvas[data-piece] { width: min(100%, 360px); margin-inline: auto; } }
+
+/* Page ouverte : l'image déborde de la case (LARGE = 1.7 dans cubes.js), le reste du lieu y paraît */
+.alveole { position: relative; aspect-ratio: 1 / 1.08; width: max(260px, min(30vw, 430px, (100vh - 300px) / 1.08)); justify-self: center; }
+.alveole canvas[data-piece] { position: absolute; left: -35%; top: -35%; width: 170%; height: 170%; aspect-ratio: auto; pointer-events: none; }
+.js:not(.sans-3d) .tete.avec-case { display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr); align-items: center; gap: clamp(72px, 10.5vw, 176px); min-height: min(100vh, 900px); padding: 7rem max(22px, 5vw) 4rem; }
+.js:not(.sans-3d) .tete.avec-case .applique { display: none; }
+.js:not(.sans-3d) .tete.avec-case .col { position: relative; z-index: 1; margin: 0; padding: 0; text-align: left; }
+/* Le même haut de page partout : fond bordeaux uni, case à gauche, grand titre à droite */
+.js:not(.sans-3d) .avec-case h1 { font-weight: 500; font-size: clamp(2.6rem, 5.4vw, 5.6rem); line-height: .9; letter-spacing: -.045em; color: #fff; text-shadow: none; }
+.js:not(.sans-3d) .mur.avec-case { background: #4a1518; }
+.js:not(.sans-3d) .mur.avec-case::before { display: none; }
+.js:not(.sans-3d) .tete.avec-case p { margin-inline: 0; }
+.js:not(.sans-3d) .tete.avec-case .trait { margin-inline: 0; }
+.sans-3d .alveole, html:not(.js) .alveole { display: none; }
+@media (max-width: 760px), (max-aspect-ratio: 1/1) {
+  .js:not(.sans-3d) .tete.avec-case { grid-template-columns: minmax(0, 1fr); justify-items: center; min-height: 0; padding: 6.5rem 22px 4rem; gap: 0; }
+  .alveole { width: min(76vw, 46vh); }
+  .js:not(.sans-3d) .tete.avec-case .col { margin-top: clamp(72px, 20vw, 130px); text-align: center; }
+  .js:not(.sans-3d) .tete.avec-case p, .js:not(.sans-3d) .tete.avec-case .trait { margin-inline: auto; }
+}
+
+/* Bibliographie : la case seule à gauche ; en version allégée, le texte seul */
+.mur.avec-case { min-height: 0; padding-top: 8.5rem; }
+.mur.avec-case .mur-grille { grid-template-columns: minmax(0, 1fr); max-width: 900px; }
+.js:not(.sans-3d) .mur.avec-case { min-height: min(100vh, 900px); padding: 7rem max(22px, 5vw) 4rem; }
+.js:not(.sans-3d) .mur.avec-case .mur-oeuvre { display: grid; }
+.mur.avec-case .mur-texte { position: relative; z-index: 1; }
+.js:not(.sans-3d) .mur.avec-case .mur-grille { max-width: none; width: 100%; grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr); gap: clamp(72px, 10.5vw, 176px); }
+.mur.avec-case .mur-cols { grid-template-columns: 1fr; gap: .9rem; }
+@media (max-width: 860px) {
+  .js:not(.sans-3d) .mur.avec-case { min-height: 0; padding: 6.5rem 22px 4rem; }
+  .js:not(.sans-3d) .mur.avec-case .mur-oeuvre { order: 0; }
+  .js:not(.sans-3d) .mur.avec-case .mur-grille { grid-template-columns: minmax(0, 1fr); gap: 0; }
+  .js:not(.sans-3d) .mur.avec-case .mur-texte { margin-top: clamp(72px, 20vw, 130px); text-align: center; }
+}
+
+/* D'une page à l'autre : la case grossit sur place, le texte vient à la suite */
+@media (prefers-reduced-motion: no-preference) {
+  @view-transition { navigation: auto; }
+  ::view-transition-group(case) { animation-duration: 1s; animation-timing-function: cubic-bezier(.62,.02,.16,1); z-index: 1; }
+  ::view-transition-old(case), ::view-transition-new(case) { width: 100%; height: 100%; mix-blend-mode: normal; }
+  ::view-transition-old(case) { animation: case-part .18s linear .1s both; z-index: 1; }
+  ::view-transition-new(case) { animation: none; }
+  ::view-transition-old(root), ::view-transition-new(root) { animation-duration: .5s; }
+  @keyframes case-part { to { opacity: 0; } }
+}

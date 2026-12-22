@@ -353,3 +353,10 @@ html body .ferronnerie {
 img.img-charge {
   background: #efe9e0 url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 240 44'%3E%3Ctext x='120' y='17' text-anchor='middle' font-family='Helvetica Neue,Helvetica,Arial,sans-serif' font-size='12' fill='%234a1518' fill-opacity='.8'%3EChargement du contenu en cours%3C/text%3E%3Crect x='50' y='28' width='140' height='3' rx='1.5' fill='%234a1518' fill-opacity='.15'/%3E%3Crect x='50' y='28' width='42' height='3' rx='1.5' fill='%234a1518' fill-opacity='.75'%3E%3Canimate attributeName='x' values='50;148;50' dur='1.6s' repeatCount='indefinite'/%3E%3C/rect%3E%3C/svg%3E") center / min(300px, 86%) auto no-repeat;
 }
+
+/* Gravures et photos de fond : téléchargées seulement à l'approche de l'écran (voir la fin de nav.js, classe « proche »).
+   Sans JavaScript et à l'impression, tout se charge normalement. */
+@media screen and (scripting: enabled) {
+  [style*="--src:url"]:not(.proche) { --src: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg'/%3E") !important; }
+  [style*="background-image:url"]:not(.proche, .tard, i) { background-image: none !important; }
+}

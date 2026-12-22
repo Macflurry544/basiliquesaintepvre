@@ -20,7 +20,7 @@
   document.body.appendChild(vz);
   var img = vz.querySelector('img'), leg = vz.querySelector('p');
   function source(el) {
-    if (el.tagName === 'IMG') return el.currentSrc || el.src;
+    if (el.tagName === 'IMG') return el.src; // toujours la grande version, pas la vignette du srcset
     var m = getComputedStyle(el).backgroundImage.match(/url\(["']?(.*?)["']?\)/); return m ? m[1] : '';
   }
   function ouvre(el) {

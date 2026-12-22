@@ -589,3 +589,25 @@
   }
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', demarre); else demarre();
 })();
+
+/* ── Gravures et photos de fond chargées à l'approche de l'écran (règle « proche » dans nav.css) ── */
+(function () {
+  var SEL = '[style*="--src:url"]:not(.proche), [style*="background-image:url"]:not(.proche, .tard, i)';
+  function charge(el) {
+    // les voisins directs du même type (cartes d'un éventail) arrivent ensemble
+    [].forEach.call(el.parentNode ? el.parentNode.children : [el], function (v) {
+      if (v === el || (v.className === el.className && v.matches(SEL))) { v.classList.add('proche'); if (io) io.unobserve(v); }
+    });
+  }
+  var io = 'IntersectionObserver' in window && new IntersectionObserver(function (es) {
+    es.forEach(function (e) { if (e.isIntersecting && !e.target.classList.contains('proche')) charge(e.target); });
+  }, { rootMargin: '900px 0px' });
+  function suis(el) { if (io) io.observe(el); else el.classList.add('proche'); }
+  function tout(r) { if (r.matches && r.matches(SEL)) suis(r); r.querySelectorAll(SEL).forEach(suis); }
+  function demarre() {
+    tout(document);
+    new MutationObserver(function (ms) { ms.forEach(function (m) { m.addedNodes.forEach(function (n) { if (n.nodeType === 1) tout(n); }); }); }).observe(document.body, { childList: true, subtree: true });
+    addEventListener('beforeprint', function () { document.querySelectorAll(SEL).forEach(function (e) { e.classList.add('proche'); }); });
+  }
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', demarre); else demarre();
+})();

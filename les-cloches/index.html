@@ -244,7 +244,7 @@
     .pied .sources { margin: 1.6rem auto 0; max-width: 60ch; font-size: .82rem; line-height: 1.6; opacity: .7; }
 
     /* Apparition douce, sans plus */
-    .apparait { opacity: 0; translate: 0 16px; transition: opacity .9s ease, translate .9s ease; }
+    .apparait { opacity: 0; translate: 0 14px; transition: opacity .45s ease-out, translate .55s cubic-bezier(.22,1,.36,1); }
     .apparait.vu { opacity: 1; translate: 0 0; }
     @media (prefers-reduced-motion: reduce) { .apparait { opacity: 1; translate: none; transition: none; } html { scroll-behavior: auto; } }
 
@@ -520,7 +520,7 @@
   </section>
   <section class="bande b-bordeaux" id="section-1">
     <div class="bande-grille">
-      <div class="visuel"><div class="visuel-img oculus" style="background-image:url(/assets/img/site/1oHDx7WGFwbSldaG8HEjzs5Y10mZ_4lxN.jpg)" role="img" aria-label="La façade et le beffroi"></div><p class="visuel-leg">La façade et le beffroi</p></div>
+      <div class="visuel"><div class="visuel-img oculus" style="background-image:url(/assets/img/site/1oHDx7WGFwbSldaG8HEjzs5Y10mZ_4lxN.jpg)" role="img" aria-label="Un évêque sculpté dans le bois"></div><p class="visuel-leg">Un évêque sculpté dans le bois</p></div>
       <div class="bande-texte">
         <span class="b-num">II</span>
         <h2>Historique des cloches</h2>
@@ -561,7 +561,7 @@
   </section>
   <section class="bande b-navy" id="section-4">
     <div class="bande-grille">
-      <div class="visuel"><div class="visuel-img oculus" style="background-image:url(/assets/img/site/18wVLuZQYIEpeDitgNRFDj7EavkOMXp6E.jpg)" role="img" aria-label="Les pinacles du beffroi"></div><p class="visuel-leg">Les pinacles du beffroi</p></div>
+      <div class="visuel"><div class="visuel-img oculus" style="background-image:url(/assets/img/site/18wVLuZQYIEpeDitgNRFDj7EavkOMXp6E.jpg)" role="img" aria-label="Une flèche au-dessus des toits"></div><p class="visuel-leg">Une flèche au-dessus des toits</p></div>
       <div class="bande-texte">
         <span class="b-num">V</span>
         <h2>Iconographie &amp; inscriptions</h2>
@@ -647,7 +647,7 @@
     if (!('IntersectionObserver' in window)) { els.forEach(function (e) { e.classList.add('vu'); }); return; }
     var io = new IntersectionObserver(function (es) {
       es.forEach(function (e) { if (e.isIntersecting) { e.target.classList.add('vu'); io.unobserve(e.target); } });
-    }, { rootMargin: '0px 0px -8% 0px' });
+    }, { rootMargin: '0px' });
     els.forEach(function (e) { io.observe(e); });
   })();
 </script>
@@ -690,7 +690,7 @@
     document.querySelectorAll('.sommaire a').forEach(function (a) { io.observe(a); });
   })();
 </script>
-<script defer src="../assets/js/nav.js?v=42"></script>
+<script defer src="../assets/js/nav.js?v=43"></script>
 <script src="/assets/js/visionneuse.js?v=5"></script>
 </body>
 </html>

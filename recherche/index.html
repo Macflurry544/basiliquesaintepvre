@@ -113,7 +113,7 @@
   <span>Nancy</span>
 </footer>
 
-<script src="/assets/js/nav.js?v=42"></script>
+<script src="/assets/js/nav.js?v=43"></script>
 <script>
 (function () {
   var D = null, q = document.getElementById('q'), res = document.getElementById('res'), compte = document.getElementById('compte');
@@ -156,7 +156,7 @@
   }
   var t0; q.addEventListener('input', function () { clearTimeout(t0); t0 = setTimeout(go, 120); });
   var p = new URLSearchParams(location.search).get('q'); if (p) q.value = p;
-  fetch('/assets/data/recherche.json?v=8').then(function (r) { return r.json(); }).then(function (d) { D = d; go(); });
+  fetch('/assets/data/recherche.json?v=9').then(function (r) { return r.json(); }).then(function (d) { D = d; go(); });
 })();
 </script>
 <script src="/assets/js/visionneuse.js?v=5"></script>

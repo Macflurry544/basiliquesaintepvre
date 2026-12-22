@@ -204,13 +204,13 @@
   <span>Nancy</span>
 </footer>
 
-<script src="/assets/js/nav.js?v=42"></script>
+<script src="/assets/js/nav.js?v=43"></script>
 <script>
   (function () {
     // apparition des fiches
     var fiches = [].slice.call(document.querySelectorAll('.fiche'));
     if ('IntersectionObserver' in window) {
-      var io = new IntersectionObserver(function (es) { es.forEach(function (e) { if (e.isIntersecting) { e.target.classList.add('vu'); io.unobserve(e.target); } }); }, { rootMargin: '0px 0px -6% 0px' });
+      var io = new IntersectionObserver(function (es) { es.forEach(function (e) { if (e.isIntersecting) { e.target.classList.add('vu'); io.unobserve(e.target); } }); }, { rootMargin: '0px' });
       fiches.forEach(function (f) { io.observe(f); });
     } else fiches.forEach(function (f) { f.classList.add('vu'); });
     // filtres

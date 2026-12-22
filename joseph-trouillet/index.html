@@ -235,7 +235,7 @@
     .pied .sources { margin: 1.6rem auto 0; max-width: 60ch; font-size: .82rem; line-height: 1.6; opacity: .7; }
 
     /* Apparition douce, sans plus */
-    .apparait { opacity: 0; translate: 0 16px; transition: opacity .9s ease, translate .9s ease; }
+    .apparait { opacity: 0; translate: 0 14px; transition: opacity .45s ease-out, translate .55s cubic-bezier(.22,1,.36,1); }
     .apparait.vu { opacity: 1; translate: 0 0; }
     @media (prefers-reduced-motion: reduce) { .apparait { opacity: 1; translate: none; transition: none; } html { scroll-behavior: auto; } }
 
@@ -552,14 +552,8 @@
         <div class="bande-texte">
           <span class="b-num">V</span>
           <h2>Honneurs &amp; distinctions</h2>
-          <p>Habile négociateur, il est reçu dans les cours d'Europe. Curé de Saint-Epvre, il est aussi le gardien des tombeaux des ducs de Lorraine. Il reçoit de nombreux honneurs :</p>
-          <ul>
-            <li>chevalier de l'<strong>ordre de <a class="lien-perso" href="/personnages/#fj">François-Joseph</a></strong>, décerné par l'empereur d'Autriche lui-même ;</li>
-            <li>la <strong>Légion d'honneur</strong>, remise par l'impératrice Eugénie en 1866 ;</li>
-            <li><strong>prélat d'honneur</strong> du pape Léon XIII en 1879 : c'est ce titre qui fait de lui « Monseigneur »* ;</li>
-            <li><strong>protonotaire apostolique</strong>, le plus haut rang parmi ces prélats d'honneur ;</li>
-            <li>chanoine honoraire de Nancy et de trois autres cathédrales.</li>
-          </ul>
+          <p>Habile négociateur, il est reçu dans les cours d'Europe. Curé de Saint-Epvre, il est aussi le gardien des tombeaux des ducs de Lorraine. Il reçoit de nombreux honneurs.</p>
+          <p>L'empereur d'Autriche lui-même le fait chevalier de l'<strong>ordre de <a class="lien-perso" href="/personnages/#fj">François-Joseph</a></strong>, et l'impératrice Eugénie lui remet la <strong>Légion d'honneur</strong> en 1866. En 1879, le pape Léon XIII le nomme <strong>prélat d'honneur</strong> : c'est ce titre qui fait de lui « Monseigneur »*. Il est aussi <strong>protonotaire apostolique</strong>, le plus haut rang parmi ces prélats d'honneur, et chanoine honoraire de Nancy et de trois autres cathédrales.</p>
           <p class="note-bas">* Le titre de prélat d'honneur permet d'être appelé « Monseigneur », mais il ne fait pas de lui un évêque.</p>
         </div>
       </div>
@@ -613,7 +607,7 @@
     if (!('IntersectionObserver' in window)) { els.forEach(function (e) { e.classList.add('vu'); }); return; }
     var io = new IntersectionObserver(function (es) {
       es.forEach(function (e) { if (e.isIntersecting) { e.target.classList.add('vu'); io.unobserve(e.target); } });
-    }, { rootMargin: '0px 0px -8% 0px' });
+    }, { rootMargin: '0px' });
     els.forEach(function (e) { io.observe(e); });
   })();
 </script>
@@ -659,7 +653,7 @@
     document.querySelectorAll('.sommaire a').forEach(function (a) { io.observe(a); });
   })();
 </script>
-<script defer src="../assets/js/nav.js?v=42"></script>
+<script defer src="../assets/js/nav.js?v=43"></script>
 <script src="/assets/js/visionneuse.js?v=5"></script>
 </body>
 </html>

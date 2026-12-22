@@ -90,7 +90,7 @@ body.lecture {
 .rv {
   opacity: 0;
   transform: translateY(42px);
-  transition: opacity 1s var(--l-ease), transform 1.1s var(--l-ease);
+  transition: opacity .45s ease-out, transform .55s var(--l-ease);
   transition-delay: var(--d, 0s);
 }
 .rv.in { opacity: 1; transform: none; }
@@ -98,7 +98,7 @@ body.lecture {
 /* Images : dévoilées comme un rideau qui se lève */
 .rv-img {
   clip-path: inset(100% 0 0 0);
-  transition: clip-path 1.4s var(--l-ease);
+  transition: clip-path .7s var(--l-ease);
 }
 .rv-img.in { clip-path: inset(0 0 0 0); }
 .rv-img > img, img.rv-img { transition: transform 1.8s var(--l-ease); }

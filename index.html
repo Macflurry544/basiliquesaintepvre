@@ -172,7 +172,7 @@
   .pied b { display: block; font-family: var(--titre); font-weight: 400; font-size: clamp(3rem, 12vw, 9rem); line-height: .9; color: var(--bordeaux); }
   .pied span { display: block; margin-top: 1rem; font-size: .82rem; letter-spacing: .26em; text-transform: uppercase; color: var(--gris); }
 
-  .apparait { opacity: 0; translate: 0 24px; transition: opacity 1s ease, translate 1s cubic-bezier(.22,1,.36,1); }
+  .apparait { opacity: 0; translate: 0 14px; transition: opacity .45s ease-out, translate .55s cubic-bezier(.22,1,.36,1); }
   .apparait.vu { opacity: 1; translate: 0 0; }
   @media (max-width: 760px) {
     .ouvert .deux, .boutons, .blocs.deux, .blocs.trois { grid-template-columns: 1fr; }
@@ -370,7 +370,7 @@
     t.forEach(function (e) { io.observe(e); });
   })();
 </script>
-<script src="/assets/js/nav.js?v=42"></script>
+<script src="/assets/js/nav.js?v=43"></script>
 <script>
   (function () {
     var sec = document.getElementById('ouverture'), v = sec.querySelector('video'), sc = sec.querySelector('.scene');
@@ -416,7 +416,7 @@
       var att = false; addEventListener('scroll', function () { if (!att) { att = true; requestAnimationFrame(function () { att = false; maj(); }); } }, { passive: true });  maj();
     }
 
-    var io = new IntersectionObserver(function (es) { es.forEach(function (e) { if (e.isIntersecting) { e.target.classList.add('vu'); io.unobserve(e.target); } }); }, { rootMargin: '0px 0px -8% 0px' });
+    var io = new IntersectionObserver(function (es) { es.forEach(function (e) { if (e.isIntersecting) { e.target.classList.add('vu'); io.unobserve(e.target); } }); }, { rootMargin: '0px' });
     document.querySelectorAll('.apparait').forEach(function (e) { io.observe(e); });
   })();
 </script>

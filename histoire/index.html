@@ -294,7 +294,7 @@
     .b-bordeaux .lien-perso, .b-navy .lien-perso, .chiffres .lien-perso { text-decoration-color: rgba(255,255,255,.6); }
 
     /* Apparition douce */
-    .apparait { opacity: 0; translate: 0 16px; transition: opacity .9s ease, translate .9s ease; }
+    .apparait { opacity: 0; translate: 0 14px; transition: opacity .45s ease-out, translate .55s cubic-bezier(.22,1,.36,1); }
     .apparait.vu { opacity: 1; translate: 0 0; }
     @media (prefers-reduced-motion: reduce) {
       .apparait, .chiffres > div { opacity: 1; translate: none; transition: none; }
@@ -878,7 +878,7 @@
     if (!('IntersectionObserver' in window)) { els.forEach(function (e) { e.classList.add('vu'); }); return; }
     var io = new IntersectionObserver(function (es) {
       es.forEach(function (e) { if (e.isIntersecting) { e.target.classList.add('vu'); io.unobserve(e.target); } });
-    }, { rootMargin: '0px 0px -8% 0px' });
+    }, { rootMargin: '0px' });
     els.forEach(function (e) { io.observe(e); });
   })();
 
@@ -994,7 +994,7 @@
     addEventListener('resize', maj); maj();
   })();
 </script>
-<script defer src="/assets/js/nav.js?v=42"></script>
+<script defer src="/assets/js/nav.js?v=43"></script>
 <script src="/assets/js/visionneuse.js?v=5"></script>
 <script>
 (function () {

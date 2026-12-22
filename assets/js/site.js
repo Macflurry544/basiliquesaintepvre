@@ -61,7 +61,7 @@
     entrees.forEach(function (e) {
       if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); }
     });
-  }, { rootMargin: '0px 0px -8% 0px', threshold: 0.12 }) : null;
+  }, { rootMargin: '0px' }) : null;
 
   function sousLaLigne(e) { return e.getBoundingClientRect().top > vh * 0.92; }
 
@@ -91,7 +91,7 @@
     vus.add(e);
     var freres = e.parentElement ? $$(':scope > *', e.parentElement) : [];
     var rang = Math.max(0, freres.indexOf(e));
-    animer(e, 'rv', Math.min(rang, 5) * 0.08);
+    animer(e, 'rv', Math.min(rang, 5) * 0.04);
   });
 
   // Images de contenu : rideau qui se lève

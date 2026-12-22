@@ -124,7 +124,8 @@
     + '</nav>'
     + '<div class="nav-langues" id="navLangues" hidden><span>Traduire la page</span>'
     +   [['en','English'],['de','Deutsch'],['es','Español'],['it','Italiano'],['pl','Polski'],['nl','Nederlands']].map(function (l) {
-          return '<a href="https://translate.google.com/translate?sl=fr&tl=' + l[0] + '&u=' + encodeURIComponent(location.href) + '" rel="noopener">' + l[1] + '</a>';
+          var pageLangue = location.pathname === '/' && (l[0] === 'en' || l[0] === 'de'); // l'accueil a ses propres pages /en/ et /de/
+          return '<a href="' + (pageLangue ? '/' + l[0] + '/' : 'https://translate.google.com/translate?sl=fr&tl=' + l[0] + '&u=' + encodeURIComponent(location.href)) + '" rel="noopener">' + l[1] + '</a>';
         }).join('')
     + '</div>'
     + '<div class="nav-cherche" id="navCherche" hidden><form role="search" action="/recherche/"><input name="q" id="navQ" type="search" placeholder="Chercher dans le site…" autocomplete="off" aria-label="Chercher dans le site"></form><ul id="navRes"></ul></div>'
@@ -341,7 +342,7 @@
     var tl = code === 'zh' ? (/tw|hk|hant/i.test(nl) ? 'zh-TW' : 'zh-CN') : code;
     var b = document.createElement('div');
     b.className = 'se-trad'; b.setAttribute('role', 'region'); b.setAttribute('aria-label', 'Translation');
-    b.innerHTML = '<span>' + t[0] + '</span><a href="https://translate.google.com/translate?sl=fr&tl=' + tl + '&u=' + encodeURIComponent(location.href) + '" rel="noopener">' + t[1] + ' →</a><button type="button" aria-label="Close">×</button>';
+    b.innerHTML = '<span>' + t[0] + '</span><a href="' + (location.pathname === '/' && (code === 'en' || code === 'de') ? '/' + code + '/' : 'https://translate.google.com/translate?sl=fr&tl=' + tl + '&u=' + encodeURIComponent(location.href)) + '" rel="noopener">' + t[1] + ' →</a><button type="button" aria-label="Close">×</button>';
     var st = document.createElement('style');
     st.textContent = '.se-trad{position:fixed;z-index:150;left:50%;bottom:calc(16px + env(safe-area-inset-bottom,0px));transform:translateX(-50%);width:max-content;max-width:calc(100vw - 32px);box-sizing:border-box;display:flex;flex-wrap:wrap;align-items:center;gap:.5rem 1rem;padding:.75rem .8rem .75rem 1.1rem;background:#213448;color:#fbf9f5;border-radius:999px;box-shadow:0 10px 30px rgba(0,0,0,.25);font:500 .95rem/1.3 "Cabinet Grotesk","Helvetica Neue",Arial,sans-serif}'
       + '.se-trad a{color:#fbf9f5;font-weight:600;text-underline-offset:3px}'

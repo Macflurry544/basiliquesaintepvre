@@ -11,6 +11,18 @@
     <image:image><image:loc>https://basiliquesaintepvre.com/assets/img/biblio/mono-titre.jpg</image:loc></image:image>
   </url>
   <url>
+    <loc>https://basiliquesaintepvre.com/en/</loc>
+    <lastmod>2026-12-22</lastmod>
+    <priority>0.9</priority>
+    <image:image><image:loc>https://basiliquesaintepvre.com/assets/img/site/n2026-1777.jpg</image:loc></image:image>
+  </url>
+  <url>
+    <loc>https://basiliquesaintepvre.com/de/</loc>
+    <lastmod>2026-12-22</lastmod>
+    <priority>0.9</priority>
+    <image:image><image:loc>https://basiliquesaintepvre.com/assets/img/site/n2026-1777.jpg</image:loc></image:image>
+  </url>
+  <url>
     <loc>https://basiliquesaintepvre.com/1914-1918/</loc>
     <lastmod>2026-12-03</lastmod>
     <priority>0.6</priority>
@@ -309,7 +321,7 @@
   </url>
   <url>
     <loc>https://basiliquesaintepvre.com/photos/</loc>
-    <lastmod>2026-12-03</lastmod>
+    <lastmod>2026-12-22</lastmod>
     <priority>0.7</priority>
     <image:image><image:loc>https://basiliquesaintepvre.com/assets/img/site/1K_8ACR6KASBJhgbiR8ztsq6hNrWrAjya.jpg</image:loc></image:image>
     <image:image><image:loc>https://basiliquesaintepvre.com/assets/img/site/18wVLuZQYIEpeDitgNRFDj7EavkOMXp6E.jpg</image:loc></image:image>

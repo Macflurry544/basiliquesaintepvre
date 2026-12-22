@@ -138,100 +138,35 @@ function gravure(v, x, y, w, h) { v.couleur(BOIS, () => v.cadre(x-7,y-7,w+14,h+1
   v.couleur(NOIRC, () => { for (const k of [-1, 1]) v.boite(c+k*w*.26-w*.09,y+h*.12,1.6,w*.18,h*.26,.4); ogive(c-w*.13, y+h*.12, w*.26, h*.16, 2).forEach(q => v.face(q, false)); v.boite(c-w*.1,y+h*.42,1.6,w*.2,h*.14,.4); v.face([[c-w*.1,y+h*.58,2],[c+w*.1,y+h*.58,2],[c,y+h*.93,2]]); }); }
 function lampeBureau(v, x, y, z, r) { v.couleur(NOIRC, () => { v.tour(x,y,z,[[10,0],[10,3],[2,6],[2,34]],12); }); v.lumiere(FEU, () => v.tour(x,y+32,z,[[17,0],[8,16],[0,16]],14)); v.lampes.push([x,y+34,z,r]); }
 
-const PIECES3D = {
-  // ---------- le chœur : le maître-autel, les stalles, un office ----------
-  choeur: () => piece(580, { sol: BL, a: BL, b: BL, soleil: [.52, .60, .60] }, v => {
-    v.force = .42; dalles(v, RO2, 50); v.couleur(NOIRC, () => { for (let i = 0; i < 5; i++) for (let j = 0; j < 2; j++) v.boite(126+i*50,.6,186+j*50,49,.6,49); });   // le marbre noir devant le maître-autel
-    // l'abside : trois arcades, la galerie et les hautes verrières
-    murA(v, () => { for (let i = 0; i < 3; i++) { const x = 20+i*153, a = x+24; v.couleur(RO2, () => ogive(a, 0, 105, 176, .8).forEach(f => v.face(f, false))); v.couleur(BL, () => { contour(v, a, 0, 105, 176, 5.5, 6); v.boite(x,286,0,153,7,14); v.boite(x,322,0,153,5,16); for (let k = 0; k < 12; k++) v.boite(x+16+k*11,293,8,3,29,4); }); v.couleur(RO2, () => v.boite(x+14,293,0,125,29,2)); vitrail(v, a+8, 342, 89, 92, i*11+4); pilier(v, x, 460); v.couleur(BL, () => contour(v, x+4, 464, 145, -26, 5, 16)); } pilier(v, 479, 460); });
-    murB(v, () => { v.couleur(BL, () => { v.boite(0,0,0,500,18,6); v.boite(0,286,0,500,7,14); }); for (const x of [43, 196, 349]) vitrail(v, x, 316, 107, 106, x); v.couleur(RO2, () => ogive(44, 0, 105, 130, .8).forEach(f => v.face(f, false))); v.couleur(BL, () => contour(v, 44, 0, 105, 130, 5.5, 6)); for (const x of [20, 173, 326, 479]) pilier(v, x, 460); for (const x of [20, 173, 326]) v.couleur(BL, () => contour(v, x+4, 464, 145, -26, 5, 16)); v.repere([0,0,34],[1,0,0],[0,1,0],[0,0,1], () => stalles(v, 196, 5)); });
-    v.pose(250, 0, 96, () => maitreAutel(v, 0, 0), 0, 0, 1.42); [-104, -78, -52, 52, 78, 104].forEach((k, i) => cierge(v, 250+k*.62, 87, 128, 40, i)); v.lampes.push([250,150,190,200]);
-    // devant, l'autel où l'on célèbre
-    v.couleur(BL, () => { v.boite(168,0,286,176,10,104); v.boite(190,10,322,132,52,40); v.boite(184,62,318,144,6,48); }); [0, 1, 2, 3, 4, 5].forEach(i => cierge(v, 196+i*24, 68, 354, 26, 6+i, i === 1 || i === 4 ? 70 : .5)); v.couleur(BL, () => { v.boite(240,68,332,30,2,20); });
-    personnage(v, 256, 10, 302, 0, { habit: BL, geste: 'parle', robe: true, n: 18 });
-    // les religieux dans les stalles, un lecteur debout
-    for (const [i, n] of [[0, 4], [1, 9], [3, 15], [4, 22]]) personnage(v, 70, 12, 225+i*58, Math.PI/2, { habit: NOIRC, geste: 'assis', siege: 39, n }); personnage(v, 114, 12, 341, Math.PI/2, { habit: NOIRC, geste: 'partition', n: 31 });
-    personnage(v, 398, 0, 330, -Math.PI/2, { habit: BL, robe: true, n: 27 });
-    for (const [z, p] of [[260, 0], [420, 3]]) v.lampes.push([120, 60, z, 150, t => .86 + .14*Math.sin(t*.35 + p)]);
-    poussieres(v, 260, 280, 260, 12, 120); }),
-  // ---------- les livres : la monographie ouverte sur une table de lecture ----------
-  lecture: () => piece(580, { sol: BOIS2, a: BL, b: BL }, v => {
-    v.force = .5; lames(v, BL); murA(v, () => { armoire(v, 26, 448, 486, 3); v.couleur(BL, () => v.boite(0,552,0,500,14,12)); });
-    murB(v, () => { v.couleur(BL, () => { v.boite(0,0,0,500,16,4); v.boite(0,552,0,500,14,12); }); fenetre(v, 112, 96, 116, 310); gravure(v, 296, 190, 140, 214); });
-    v.couleur(BORD, () => v.boite(92,.8,176,336,1.4,250)); v.couleur(RO2, () => v.boite(106,2.2,190,308,.5,222));
-    table(v, 142, 246, 236, 118, 76); livreOuvert(v, 262, 76, 308); lampeBureau(v, 172, 76, 278, 210);
-    v.couleur(BORD, () => v.boite(330,76,290,38,11,54)); v.couleur(BL, () => v.boite(331,78,291,36,7,54.6)); v.couleur(ARD, () => v.boite(334,87,296,32,8,44)); feuilles(v, 176, 76, 336, 3);
-    chaise(v, 258, 214, 0); personnage(v, 258, 0, 216, 0, { habit: ARD, geste: 'dessin', siege: 48, n: 12 }); chaise(v, 210, 398, Math.PI); chaise(v, 316, 404, Math.PI*.94);
-    // quelqu'un choisit un livre ; un volume sort du rayon et y rentre
-    personnage(v, 400, 0, 104, Math.PI, { habit: NOIRC, n: 33 }); v.mobile({ pivot: [408,150,36], d: t => [0,0,26*cycle(t, 11, .2)] }, () => v.couleur(BORD, () => v.boite(404,140,10,8,38,24)));
-    v.couleur(BOIS, () => { for (const k of [0, 34]) v.tige([70+k,0,128],[70+k,420,42],2.6,6); for (let i = 1; i < 12; i++) v.tige([70,i*35,128-i*7.17],[104,i*35,128-i*7.17],1.8,5); });
-    fauteuil(v, 52, 196, 1.05); poussieres(v, 240, 210, 260, 9, 110); }),
-
-  // ---------- la grande nef, vue vers le chœur ----------
-  nef: () => piece(580, { sol: BL, a: BL, b: BL, soleil: [.52, .60, .60] }, v => {
-    v.force = .42; dalles(v, RO2, 50);
-    // à gauche, trois travées
-    murB(v, () => { v.couleur(BL, () => v.boite(0,0,0,500,18,6)); for (let i = 0; i < 3; i++) travee(v, 20+i*153, i); pilier(v, 479, 424); for (const x of [326, 479]) applique(v, x, 104, 62); });
-    // au fond, l'arc du chœur, ses trois verrières et le maître-autel
-    murA(v, () => { v.couleur(RO2, () => ogive(120, 0, 260, 276, .8).forEach(f => v.face(f, false))); v.couleur(BL, () => { contour(v, 120, 0, 260, 276, 8, 9); contour(v, 134, 0, 232, 274, 3.4, 5); v.boite(134,238,0,232,6,9); });
-      for (const [x, h] of [[146, 92], [217, 124], [288, 92]]) vitrail(v, x, 262, 66, h, x); for (const x of [98, 402]) pilier(v, x, 424); v.couleur(BL, () => v.boite(420,246,0,80,7,12)); vitrail(v, 430, 306, 54, 84, 8); });
-    maitreAutel(v, 250, 44); for (const k of [-40, -26, 26, 40]) bougie(v, 250+k, 61, 60, 15, .5); v.lampes.push([250,110,100,190]);
-    chaire(v, 60, 172);
-    for (let r = 0; r < 5; r++) for (const x of RANGS) { if (x < 110 && r < 1) continue; const z = 222+r*60, n = r*6+x; chaise(v, x, z, Math.PI); if ([6, 17, 22].some(q => (n*7+r) % 23 === q)) personnage(v, x, 0, z, Math.PI, { habit: [NOIRC, ARD, RO2][n%3], geste: 'assis', siege: 48, n }); }
-    personnage(v, 160, 0, 222, Math.PI, { habit: ARD, geste: 'assis', siege: 48, n: 3 }); personnage(v, 360, 0, 282, Math.PI, { habit: NOIRC, geste: 'assis', siege: 48, n: 8 });
-    // deux visiteurs avancent dans l'allée
-    passant(v, [246, 486], [246, 176], 26, 5, NOIRC); passant(v, [268, 492], [268, 188], 26, 5.02, RO2);
-    // la lueur des vitraux glisse sur les dalles
-    for (const [z, p] of [[96, 0], [250, 2], [403, 4]]) v.lampes.push([96, 60, z, 150, t => .86 + .14*Math.sin(t*.35 + p)]);
-    poussieres(v, 210, 250, 230, 12, 130); })
-};
-
-// ---------- afficher les cubes : ils sortent de terre, la lumière tourne avec le défilement ----------
-const LARGE = 1.7;                                             // l'image d'une page déborde du cube, pour laisser paraître son univers (voir .alveole)
-const Cubes = (() => {
-  const calme = matchMedia('(prefers-reduced-motion: reduce)'), scenes = {}, vus = new Set(), etats = new Map(); let attente = false, souris = null;
-  // le rendu s'adapte à l'appareil : quelques cubes par image, et une définition un peu plus basse si l'image tarde
-  let avantImage = 0, charge = 16, lentes = 0, qualite = 1, parImage = 3, tour = 0, perdu = false, fige = false;
-  function mesurer(dt) { if (dt > 100) return; charge += (dt - charge) * .08; if (charge > 21) { if (++lentes > 24) { lentes = 0; charge = 16; if (parImage > 1) parImage--; else qualite = Math.max(.55, qualite * .85); } } else lentes = 0; }
-  if (!GL) { document.documentElement.classList.add('sans-3d'); return { figer() {}, monter() {}, demande() {}, copier() {}, poser() {}, quitter() {} }; }
-  const doux = t => .5 - Math.cos(Math.PI * t) / 2;
-  function peindre(k, now) {                                   // dt : temps écoulé pour ce cube ; renvoie vrai tant que le cube bouge
-    const e = etats.get(k), r = Math.min(devicePixelRatio || 1, 2) * qualite, dt = Math.min(100, now - (e.vu ?? now)), w = Math.round(k.clientWidth * r), h = Math.round(k.clientHeight * r); if (!w) return false; e.vu = now; const large = e.large; if (large) { if (calme.matches) e.h = 1; else e.h = Math.max(0, Math.min(1, e.h + (e.quitte ? -dt/380 : e.u === 1 ? dt/3400 : 0))); }
-    const s = scenes[k.dataset.piece] ||= PIECES3D[k.dataset.piece](), b = k.getBoundingClientRect();
-    if (calme.matches) { e.u = 1; e.lacet = 0; } else if (e.u < 1) { e.debut ??= now; e.u = Math.min(1, Math.max(0, (now - e.debut - e.delai) / 2600)); }
-    const vise = calme.matches ? 0 : e.vise; e.lacet += (vise - e.lacet) * (1 - Math.exp(-dt * .0038)); if (Math.abs(vise - e.lacet) < .001) e.lacet = vise;
-    const temps = calme.matches ? 0 : now / 1000;
-    // la lumière vient du côté de la souris
-    const borne = q => Math.max(-1, Math.min(1, q)), geste = souris && !calme.matches ? [.82*borne((souris[0] - b.left - b.width/2) / (innerWidth*.45)), -.36*borne((souris[1] - b.top - b.height/2) / (innerHeight*.5))] : [0, 0];
-    for (const i of [0, 1]) { const ecart = geste[i] - e.lampe[i]; e.lampe[i] = calme.matches || Math.abs(ecart) < .004 ? geste[i] : e.lampe[i] + ecart * (1 - Math.exp(-dt * .0056)); }
-    const t = calme.matches ? 0 : Math.max(-1, Math.min(1, (b.top + b.height/2 - innerHeight/2) / innerHeight)), cle = [w, h, Math.round(t*90), e.u, e.h, e.lacet, ...e.lampe, temps].join();
-    if (e.cle !== cle) {
-      e.cle = cle; if (e.h > 0) s.autour ??= MONDES[k.dataset.piece]?.() || null; const L = s.soleil, a = t*.2 + e.lampe[0] + .09*Math.sin(temps*.16), c = Math.cos(a), d = Math.sin(a);
-      GL.rendre(s, w, h, { lacet: e.lacet + .03*Math.sin(temps*.24), pousse: e.u, t: temps, zoom: large ? LARGE : 1, horizon: e.h, bords: innerWidth <= 760 || innerWidth < innerHeight ? [1.42 - (s.autour?.ciel || 0)*.6, 1.38] : [1.34 - (s.autour?.ciel || 0), 1.22], soleil: unit([L[0]*c + L[2]*d, L[1] + e.lampe[1], L[2]*c - L[0]*d]) });
-      if (k.width !== w || k.height !== h) { k.width = w; k.height = h; } const x = k.getContext('2d'); x.clearRect(0, 0, w, h); x.globalAlpha = doux(Math.min(1, e.u * 3)); if (e.u > 0) x.drawImage(GL.toile, 0, GL.toile.height - h, w, h, 0, 0, w, h);
-    }
-    return !calme.matches;
-  }
-  const tout = now => {
-    attente = false; if (perdu || (fige && [...vus].every(k => { const e = etats.get(k); return e.u === 1 && (!e.large || e.h === 1); }))) return; const dt = Math.min(100, now - avantImage || 16); mesurer(now - avantImage); avantImage = now;
-    JEU.k += (JEU.cible - JEU.k) * (1 - Math.exp(-dt * .0025)); JEU.bat(dt);
-    const l = [...vus]; let encore = false, reste = parImage;
-    for (const k of l) if (etats.get(k).vise) { encore = peindre(k, now) || encore; reste--; }          // le cube survolé d'abord
-    for (let i = 0; i < l.length && reste > 0; i++) { const k = l[tour++ % l.length]; if (etats.get(k).vise) continue; encore = peindre(k, now) || encore; reste--; }
-    if (encore || (l.length > parImage && !calme.matches)) demande(); else if (l.length > parImage && calme.matches && l.some(k => etats.get(k).vu === undefined)) demande();
-  };
-  function demande() { if (!attente) { attente = true; requestAnimationFrame(tout); } }
-  const o = new IntersectionObserver(l => { let rang = 0; for (const { target, isIntersecting } of l) { const e = etats.get(target); if (!isIntersecting) { vus.delete(target); e.vu = undefined; continue; } vus.add(target); if (!e.u && e.debut == null && !e.delai) e.delai = 110 * rang++; } demande(); }, { threshold: .12 });
-  for (const k of document.querySelectorAll('canvas[data-piece]')) {
-    const e = { u: 0, h: 0, quitte: false, large: !!k.closest('.alveole'), delai: 0, lacet: 0, vise: 0, lampe: [0, 0] }; etats.set(k, e); o.observe(k);
-    const zone = k.closest('a') || k; zone.addEventListener('pointermove', p => { if (p.pointerType !== 'mouse') return; const b = k.getBoundingClientRect(); e.vise = Math.max(-1, Math.min(1, (p.clientX - b.left) / b.width * 2 - 1)) * .2; demande(); }); zone.addEventListener('pointerleave', () => { e.vise = 0; demande(); });
-  }
-  addEventListener('pointermove', p => { souris = [p.clientX, p.clientY]; demande(); }, { passive: true });
-  // les pièces se préparent quand le navigateur est au repos : rien à construire au moment d'ouvrir une page
-  { const noms = Object.keys(PIECES3D), repos = window.requestIdleCallback ? f => requestIdleCallback(f, { timeout: 4000 }) : f => setTimeout(f, 250), suite = () => { const n = noms.shift(); if (!n) return; scenes[n] ||= PIECES3D[n](); repos(() => { scenes[n].autour ??= MONDES[n]?.() || null; repos(suite); }); }; addEventListener('load', () => setTimeout(() => repos(suite), 1200)); }
-  GL.toile.addEventListener('webglcontextlost', () => { perdu = true; });                                // les dernières images restent affichées
-  addEventListener('scroll', demande, { passive: true }); addEventListener('resize', demande); calme.addEventListener('change', demande);
-  const toile2D = z => z.matches('canvas') ? z : z.querySelector('canvas');
-  const copier = (de, vers) => { const a = etats.get(toile2D(de)), b = etats.get(toile2D(vers)); a.quitte = true; Object.assign(b, { u: 1, h: 0, quitte: false, lacet: a.lacet, vise: 0, lampe: [...a.lampe] }); demande(); };
-  return { demande, copier, figer() { fige = true; }, poser(page) { for (const k of page.querySelectorAll('canvas[data-piece]')) Object.assign(etats.get(k), { u: 1, h: 0, quitte: false }); demande(); }, quitter(page) { for (const k of page.querySelectorAll('.alveole canvas')) etats.get(k).quitte = true; }, monter(page, delai) { for (const k of page.querySelectorAll('canvas[data-piece]')) Object.assign(etats.get(k), { u: 0, debut: null, delai }); demande(); } };
-})();
+// ---------- dehors ----------
+const HERBE = [.72,.77,.62], FEUILLE = [.58,.66,.52];
+function sol(w, m, m2 = m, { dedans = false, trait = true, pas = 100 } = {}) {
+  const n = 500/pas; w.dans('coque', () => { const d = dedans ? 0 : -Math.round(1.8*n); for (let i = d; i < 2.2*n; i++) for (let j = d; j < 2.2*n; j++) { if (i >= 0 && i < n && j >= 0 && j < n) continue; if (i*pas < 0 && j*pas < 500 && i*pas >= -24) continue;
+    const x = i*pas, z = j*pas; w.couleur((i+j) & 1 ? m : m2, () => w.face([[x,.3,z],[x+pas,.3,z],[x+pas,.3,z+pas],[x,.3,z+pas]], trait)); } });
+}
+// les deux murs du fond continuent, avec leur décor
+function murs(w, H, a, b, coul = BL) {
+  w.couleur(COUPE, () => { w.boite(500,0,-24,560,H,23); w.boite(-24,0,500,23,H,560); });
+  w.repere([500,0,0],[1,0,0],[0,1,0],[0,0,1], () => { plan2(w, coul, 0, 0, 560, H, -.6); a(w); }); w.repere([0,0,500],[0,0,1],[0,1,0],[1,0,0], () => { plan2(w, coul, 0, 0, 560, H, -.6); b(w); });
+}
+const plinthe = (w, H) => w.couleur(BL, () => { w.boite(0,0,0,560,16,4); w.boite(0,H-30,0,560,12,7); w.boite(0,H-18,0,560,18,14); });
+function arbre(w, x, z, h = 280, m = FEUILLE) { w.couleur(BOIS, () => { w.tour(x,0,z,[[9,0],[6,12],[5,h*.5]],9,false); w.tige([x,h*.34,z],[x+h*.12,h*.56,z-h*.05],2.6,5); });
+  w.mobile({ ...vent(x, z, .9) }, () => w.couleur(m, () => { for (const [a, b, c, r] of [[0,.72,0,.23],[.15,.6,-.05,.16],[-.15,.62,.08,.17],[.03,.58,.16,.15],[0,.9,-.03,.14]]) w.boule(x+a*h, b*h, z+c*h, r*h, 13); })); }
+function if2(w, x, z, k = 1) { w.mobile(vent(x, z), () => w.couleur(FEUILLE, () => w.tour(x,2,z,[[0,0],[17*k,10],[22*k,46*k],[15*k,120*k],[6*k,178*k],[0,200*k]],13,false))); }
+function reverbere(w, x, z, h = 230) { w.couleur(NOIRC, () => { w.tour(x,0,z,[[11,0],[11,8],[5,16],[3,40],[2.4,h-28],[8,h-20],[8,h-17]],10); w.tour(x,h+13,z,[[13,0],[5,9],[0,17]],8); }); w.lumiere(FEU, () => w.boule(x,h-1,z,13,12)); }
+function clocher(w, x, z, c, H, fl = 2.5) { w.couleur(BL, () => { w.boite(x-c/2,0,z-c/2,c,H,c); for (const y of [H*.4, H*.7, H-8]) w.boite(x-c/2-5,y,z-c/2-5,c+10,7,c+10); for (const a of [-1, 1]) for (const b of [-1, 1]) w.tour(x+a*c/2,H,z+b*c/2,[[6,0],[6,22],[0,52]],8); });
+  for (const f of [[[x-c/2,0,z+c/2],[1,0,0],[0,0,1]], [[x+c/2,0,z-c/2],[0,0,1],[1,0,0]]]) w.repere(f[0], f[1], [0,1,0], f[2], () => { for (const k of [.24, .62]) { w.lumiere(FEU, () => ogive(c*k-c*.02, H*.74, c*.18, H*.12, 1).forEach(q => w.face(q, false))); w.couleur(NOIRC, () => ogive(c*k-c*.02, H*.46, c*.18, H*.12, 1).forEach(q => w.face(q, false))); } });
+  w.couleur(ARD, () => w.tour(x,H,z,[[c*.56,0],[c*.3,c*fl*.36],[0,c*fl]],8)); w.couleur(NOIRC, () => { w.tige([x,H+c*(fl-.05),z],[x,H+c*(fl-.05)+30,z],1.4,5); w.tige([x-9,H+c*(fl-.05)+20,z],[x+9,H+c*(fl-.05)+20,z],1.4,5); }); }
+// l'église du village, portail ouvert et éclairé, tournée vers la noce (façade en x, dans l'axe z)
+function eglise(w, x, z) {
+  const c = 118, L = 176, l = 92, h = 138, f = 236, a = x-c+8, b = a-L;                                    // nef derrière le clocher-porche
+  w.couleur(BL, () => { w.boite(b,0,z-l,L,h,2*l); w.boite(b-3,h-8,z-l-4,L+6,8,2*l+8); w.tour(b,0,z,[[l*.82,0],[l*.82,h-14],[l*.88,h-8],[l*.88,h-2]],10); for (let i = 0; i < 4; i++) { const X = b+8+i*(L-22)/3; w.boite(X,0,z+l,12,h-26,13); w.face([[X,h-26,z+l+13],[X+12,h-26,z+l+13],[X+12,h-12,z+l],[X,h-12,z+l]]); } w.face([[a,h,z-l],[a,h,z+l],[a,f,z]]); });
+  w.couleur(ARD, () => { w.face([[b-6,h-2,z+l+8],[a+2,h-2,z+l+8],[a+2,f+3,z],[b-6,f+3,z]]); w.face([[b-6,h-2,z-l-8],[a+2,h-2,z-l-8],[a+2,f+3,z],[b-6,f+3,z]]); w.tour(b,h-2,z,[[l*.94,0],[0,84]],10); });
+  w.repere([b,0,z+l],[1,0,0],[0,1,0],[0,0,1], () => { for (let i = 0; i < 3; i++) { const X = 34+i*(L-22)/3; w.lumiere(FEU, () => ogive(X-5, 38, 32, 40, 1).forEach(q => w.face(q, false))); w.couleur(BL, () => { contour(w, X-5, 38, 32, 40, 2.2, 2); w.boite(X+9.8,38,1,2.4,56,2); }); } });
+  clocher(w, x-c/2, z, c, 212, 1.6);
+  w.repere([x,0,z-c/2],[0,0,1],[0,1,0],[1,0,0], () => { w.lumiere(FEU, () => ogive(c/2-21, 6, 42, 38, 1.4).forEach(q => w.face(q, false))); w.couleur(BL, () => { contour(w, c/2-21, 6, 42, 38, 3, 2); contour(w, c/2-28, 6, 56, 38, 3, 3); w.boite(8,0,0,c-16,6,16); w.boite(2,0,0,c-4,3,28); }); w.couleur(BOIS, () => { for (const k of [-1, 1]) w.face([[c/2+k*21,6,2],[c/2+k*21,46,2],[c/2+k*33,46,16],[c/2+k*33,6,16]]); }); });
+}
+function colonne(w, x, z, H, r = 16) { w.couleur(BL, () => { w.boite(x-r*1.4,0,z-r*1.4,r*2.8,10,r*2.8); w.tour(x,10,z,[[r*1.25,0],[r*1.25,6],[r,14],[r*.84,H-52],[r*1.1,H-44],[r*1.5,H-22]],16); w.boite(x-r*1.6,H-14,z-r*1.6,r*3.2,14,r*3.2); }); }
+function oiseaux(w, n, x, y, z, R) { for (let i = 0; i < n; i++) { const p = i*1.3, s = .22 + alea(i)*.08, ou = t => [Math.cos(t*s+p)*R, 26*Math.sin(t*.5+p*2) + i*14, Math.sin(t*s+p)*R]; for (const k of [-1, 1]) w.mobile({ pivot: [x,y,z], axe: [0,1,0], a: t => -(t*s+p), d: ou }, () => w.mobile({ pivot: [x,y,z], axe: [0,0,1], a: t => k*(.35 + .45*Math.sin(t*6 + p*3)) }, () => w.couleur(NOIRC, () => w.face([[x,y,z-4],[x+k*16,y+1,z-1],[x,y,z+5]], false)))); } }
+function passant(w, a, b, T, n, habit) { const l = Math.hypot(b[0]-a[0], b[1]-a[1]), q = t => ((t/T + alea(n)) % 1 + 1) % 1; w.mobile({ pivot: [a[0],0,a[1]], d: t => [(b[0]-a[0])*q(t), 1.6*Math.abs(Math.sin(t*3.6)), (b[1]-a[1])*q(t)], e: t => Math.min(1, q(t)*14, (1-q(t))*14) }, () => personnage(w, a[0], 0, a[1], Math.atan2(b[0]-a[0], b[1]-a[1]), { habit, n })); }
+const assis = (w, x, z, ry, n) => { chaise(w, x, z, ry); if (alea(n*3.7) > .3) personnage(w, x, 0, z, ry, { habit: [NOIRC, ARD, BORD, RO2][n%4], geste: 'assis', siege: 48, n }); };

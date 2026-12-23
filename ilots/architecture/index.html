@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <script src="/assets/js/leger.js?v=3"></script>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <meta name="robots" content="noindex">
+  <title>Architecture — Basilique Saint-Epvre de Nancy</title>
+  <link rel="icon" href="/favicon.ico">
+  <link rel="stylesheet" href="/assets/css/polices.css?v=1">
+  <style>
+    /* Easter egg : page cachée, ouverte par assets/js/oeufs.js */
+    :root { --bordeaux: #4a1518; --blanc: #fff; --titre: 'Cabinet Grotesk', 'Helvetica Neue', Arial, sans-serif; }
+    * { box-sizing: border-box; }
+    html { background: var(--bordeaux); }
+    body { margin: 0; background: var(--bordeaux); color: var(--blanc); font: 400 19px/1.65 var(--titre); }
+    a { color: inherit; }
+    ul { list-style: none; margin: 0; padding: 0; }
+    h2 { margin: 0 0 1.2rem; font: 500 clamp(1.8rem, 3.1vw, 3.2rem)/1.02 var(--titre); letter-spacing: -.03em; }
+    h2 a { text-decoration: none; } h2 a:hover { text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: .12em; }
+    li p { margin: 0; }
+    .quitter { position: fixed; z-index: 5; top: calc(1.2rem + env(safe-area-inset-top, 0px)); right: max(22px, 6vw); display: flex; align-items: center; gap: .7rem; min-height: 44px; font: 500 1rem/1 var(--titre); text-decoration: none; }
+    .quitter span { display: grid; place-items: center; width: 44px; height: 44px; border: 1px solid rgba(255,255,255,.55); border-radius: 50%; font-size: 1.1rem; transition: background .3s, color .3s; }
+    .quitter:hover span, .quitter:focus-visible span { background: var(--blanc); color: var(--bordeaux); }
+    .univers .toile, .univers .etapes { display: none; }
+    .univers:not(.vivant) { max-width: 740px; margin: 0 auto; padding: 7rem 22px 5rem; } .univers:not(.vivant) li { margin-bottom: 2.4rem; }
+    .univers.vivant { position: relative; height: 560vh; }
+    .vivant .scene { position: sticky; top: 0; height: 100vh; height: 100svh; overflow: hidden; }
+    .vivant .toile { display: block; position: absolute; right: 0; top: 0; width: 63%; height: 100%; -webkit-mask: linear-gradient(to right, transparent 3%, #000 26%); mask: linear-gradient(to right, transparent 3%, #000 26%); }
+    .vivant h2 { position: absolute; left: max(22px, 6vw); top: 6.4rem; margin: 0; }
+    .vivant ul { position: absolute; left: max(22px, 6vw); top: 50%; width: min(31vw, 520px); }
+    .vivant li { position: absolute; left: 0; top: 0; width: 100%; margin: 0; padding: 0; transform: translateY(-50%); opacity: 0; pointer-events: none; font: 400 clamp(1.25rem, 1.9vw, 1.85rem)/1.35 var(--titre); letter-spacing: -.01em; }
+    .vivant li.la { pointer-events: auto; }
+    .vivant li::before { display: none; }
+    .vivant .etapes { display: flex; gap: 14px; position: absolute; left: max(22px, 6vw); bottom: 3.4rem; }
+    .vivant .etapes i { width: 8px; height: 8px; background: currentColor; opacity: .3; transition: opacity .4s, scale .4s; }
+    .vivant .etapes i.la { opacity: 1; scale: 1.5; }
+    @media (max-width: 860px), (max-aspect-ratio: 1/1) {
+      .vivant .toile { width: 100%; height: 56%; top: 7rem; -webkit-mask: linear-gradient(transparent, #000 12%, #000 86%, transparent); mask: linear-gradient(transparent, #000 12%, #000 86%, transparent); }
+      .vivant h2 { top: 5.6rem; font-size: 1.5rem; }
+      .vivant ul { top: calc(56% + 7.6rem); width: auto; right: 22px; }
+      .vivant li { transform: none; font-size: clamp(1.02rem, 4.7vw, 1.6rem); line-height: 1.32; }
+      .vivant .etapes { bottom: 1.6rem; }
+    }
+    .univers.vivant { height: 800vh; }
+    .vivant h2 { position: static; margin: 0 0 1.2rem; }
+    .vivant li p { font-size: clamp(1.05rem, 1.35vw, 1.35rem); line-height: 1.5; letter-spacing: 0; }
+    @media (max-width: 860px), (max-aspect-ratio: 1/1) { .vivant .toile { top: 4.6rem; } .vivant ul { top: calc(56% + 4.8rem); } .vivant h2 { font-size: clamp(1.5rem, 6.4vw, 2.4rem); margin-bottom: .7rem; } .vivant li p { font-size: clamp(1rem, 4.1vw, 1.3rem); line-height: 1.4; } }
+  </style>
+</head>
+<body>
+<a class="quitter" href="/architecture/">Quitter <span aria-hidden="true">✕</span></a>
+<main>
+  <section class="univers" aria-label="Architecture">
+    <div class="scene">
+    <canvas class="toile" aria-hidden="true"></canvas>
+    <ul>
+      <li><h2><a href="/architecture/#plan">Le plan de l’église, par Prosper Morey</a></h2><p>À la croisée, quatre piliers à dix mètres l’un de l’autre portent une voûte de plus de 100&nbsp;m². La monographie avoue «&nbsp;une certaine terreur en présence d’un pareil vide&nbsp;».</p></li>
+      <li><h2><a href="/architecture/#elevation">La basilique de profil</a></h2><p><strong>Arcs-boutants et contreforts</strong>. Sans ornement, ils se retraitent trois fois et finissent en pinacles à crochets&nbsp;: «&nbsp;une grande solidité sous des apparences contraires&nbsp;».</p></li>
+      <li><h2><a href="/architecture/#tour">La tour et la flèche de 84&nbsp;mètres</a></h2><p>La tour entière, portail compris, mesure 84&nbsp;mètres&nbsp;: autant que la longueur de l’église, un rapport «&nbsp;conforme aux bons principes&nbsp;».</p></li>
+      <li><h2><a href="/architecture/#pierre">Pierre d’Euville et pierre de Savonnières</a></h2><p>Toute l’église est en pierre de taille, et le choix de la pierre suit l’effort que chaque partie doit supporter.</p></li>
+      <li><h2><a href="/architecture/#mobilier">Maître-autel, chaire et stalles&nbsp;: le mobilier</a></h2><p>Ici, l’autel, la chaire, les stalles, le banc d’œuvre et le buffet d’orgue sont en chêne et sortent tous du même atelier, celui des frères Klem, à Colmar.</p></li>
+      <li><h2><a href="/architecture/#formes">Une cohérence à toute échelle, le maître mot de la basilique</a></h2><p>Les mêmes formes reviennent dans la pierre de l’église, dans le bois du mobilier et jusque dans le trésor.</p></li>
+      <li><h2><a href="/architecture/#ostensoir">L’ostensoir, une tour d’argent</a></h2><p>Dans le trésor, l’ostensoir reproduit la tour de la basilique. Pour le payer, Mgr Trouillet demanda en chaire aux paroissiennes leurs bracelets, leurs colliers et leurs bijoux de parure.</p></li>
+    </ul>
+    <div class="etapes" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+    </div>
+  </section>
+</main>
+<script>if (!document.documentElement.classList.contains('sans-3d')) ['volumes', 'decor', 'merveilles', 'morey', 'visite'].forEach(function (n) { document.write('<script src="/assets/js/cases/' + n + '.js?v=22"><\/script>'); });</script>
+<script>
+  // Quitter (ou Échap) ramène exactement où l'on était
+  (function () {
+    var q = document.querySelector('.quitter');
+    function partir(e) { if (e) e.preventDefault(); if (document.referrer.indexOf(location.origin + '/') === 0 && history.length > 1) history.back(); else location.href = q.href; }
+    q.addEventListener('click', partir);
+    addEventListener('keydown', function (e) { if (e.key === 'Escape') partir(); });
+  })();
+</script>
+</body>
+</html>

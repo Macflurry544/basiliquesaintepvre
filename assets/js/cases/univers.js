@@ -1,4 +1,4 @@
-// Page Contact : cinq îles gothiques en suspension, une par information. On les traverse en faisant défiler, derrière un petit marcheur à la lanterne.
+// Easter egg de la page Contact : cinq îles gothiques en suspension, une par information. On les traverse en faisant défiler, derrière un petit marcheur à la lanterne.
 (() => {
   const section = document.querySelector('.univers'), html = document.documentElement;
   if (!section || !GL || html.classList.contains('sans-3d') || matchMedia('(prefers-reduced-motion: reduce)').matches) return;   // sinon : la liste, telle quelle

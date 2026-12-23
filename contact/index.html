@@ -2,7 +2,6 @@
 <html lang="fr">
 <head>
   <meta charset="UTF-8">
-  <script src="/assets/js/leger.js?v=3"></script>
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
   <title>Contact — Basilique Saint-Epvre de Nancy</title>
   <meta name="description" content="Contacter l'auteur du site de la Basilique Saint-Epvre : rectifications, crédits, réutilisation du contenu.">
@@ -22,7 +21,7 @@
   <meta name="twitter:card" content="summary_large_image">
   <link rel="preload" href="/assets/fonts/cabinet-grotesk/CabinetGrotesk-Variable.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="/assets/css/polices.css?v=1">
-  <link rel="stylesheet" href="/assets/css/nav.css?v=17">
+  <link rel="stylesheet" href="/assets/css/nav.css?v=15">
   <style>
     :root { --bordeaux: #4a1518; --navy: #213448; --papier: #fbf9f5; --blanc: #fff;
       --grot: 'Cabinet Grotesk', 'Helvetica Neue', Arial, sans-serif; --sans: 'Cabinet Grotesk', 'Helvetica Neue', Arial, sans-serif; }
@@ -66,29 +65,6 @@
     li { margin-bottom: 1.2rem; line-height: 1.7; }
     .mail { margin-top: 0; gap: 1.4rem 2rem; }
       .ferronnerie { display: block; height: 51px; margin: 2.5rem 0; color: #4a1518; opacity: .55; background: currentColor; -webkit-mask: url(/assets/ornements/grille-lorraine.svg?v=4) center / auto 100% repeat-x; mask: url(/assets/ornements/grille-lorraine.svg?v=4) center / auto 100% repeat-x; }
-
-    /* L'univers : cinq îles que l'on traverse en défilant (assets/js/cases/univers.js) ; sans lui, la liste reste telle quelle */
-    .univers .toile, .univers .etapes { display: none; }
-    html:has(.univers.vivant) { overflow-x: clip; }
-    .univers.vivant { position: relative; left: 50%; width: 100vw; margin: 5.5rem 0 0 -50vw; padding: 0; border: 0; height: 560vh; background: var(--bordeaux); color: var(--blanc); }
-    .vivant .scene { position: sticky; top: 0; height: 100vh; height: 100svh; overflow: hidden; }
-    .vivant .toile { display: block; position: absolute; right: 0; top: 0; width: 63%; height: 100%; -webkit-mask: linear-gradient(to right, transparent 3%, #000 26%); mask: linear-gradient(to right, transparent 3%, #000 26%); }
-    .vivant h2 { position: absolute; left: max(22px, 6vw); top: 6.4rem; margin: 0; }
-    .vivant ul { position: absolute; left: max(22px, 6vw); top: 50%; width: min(31vw, 520px); }
-    .vivant li { position: absolute; left: 0; top: 0; width: 100%; margin: 0; padding: 0; transform: translateY(-50%); opacity: 0; pointer-events: none; font: 400 clamp(1.25rem, 1.9vw, 1.85rem)/1.35 var(--grot); letter-spacing: -.01em; }
-    .vivant li.la { pointer-events: auto; }
-    .vivant li::before { display: none; }
-    .vivant .etapes { display: flex; gap: 14px; position: absolute; left: max(22px, 6vw); bottom: 3.4rem; }
-    .vivant .etapes i { width: 8px; height: 8px; background: currentColor; opacity: .3; transition: opacity .4s, scale .4s; }
-    .vivant .etapes i.la { opacity: 1; scale: 1.5; }
-    .univers.vivant + section { border-top: 0; padding-top: 1.5rem; }
-    @media (max-width: 860px), (max-aspect-ratio: 1/1) {
-      .vivant .toile { width: 100%; height: 56%; top: 7rem; -webkit-mask: linear-gradient(transparent, #000 12%, #000 86%, transparent); mask: linear-gradient(transparent, #000 12%, #000 86%, transparent); }
-      .vivant h2 { top: 5.6rem; font-size: 1.5rem; }
-      .vivant ul { top: calc(56% + 7.6rem); width: auto; right: 22px; }
-      .vivant li { transform: none; font-size: clamp(1.02rem, 4.7vw, 1.6rem); line-height: 1.32; }
-      .vivant .etapes { bottom: 1.6rem; }
-    }
 </style>
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Basilique Saint-Epvre", "item": "https://basiliquesaintepvre.com/"}, {"@type": "ListItem", "position": 2, "name": "Contact", "item": "https://basiliquesaintepvre.com/contact/"}]}</script>
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebPage", "@id": "https://basiliquesaintepvre.com/contact/#page", "url": "https://basiliquesaintepvre.com/contact/", "name": "Contact — Basilique Saint-Epvre de Nancy", "description": "Contacter l'auteur du site de la Basilique Saint-Epvre : rectifications, crédits, réutilisation du contenu.", "inLanguage": "fr-FR", "isPartOf": {"@type": "WebSite", "@id": "https://basiliquesaintepvre.com/#site", "url": "https://basiliquesaintepvre.com/", "name": "Basilique Saint-Epvre de Nancy"}, "about": {"@type": "Church", "@id": "https://basiliquesaintepvre.com/#basilique", "name": "Basilique Saint-Epvre", "url": "https://basiliquesaintepvre.com/"}, "primaryImageOfPage": {"@type": "ImageObject", "url": "https://basiliquesaintepvre.com/assets/img/site/1KsnaVUGmNyYVbxjMUoRgWTl4B44Ikh3n.jpg"}}</script>
@@ -113,19 +89,15 @@
     </div>
   </section>
 
-  <section class="univers">
-    <div class="scene">
-    <canvas class="toile" aria-hidden="true"></canvas>
+  <section>
     <h2>À propos de ce site</h2>
     <ul>
       <li>Un projet <strong>personnel</strong>, à but <strong>non lucratif</strong>, réalisé par <strong>Augustin Fleury</strong>, amateur passionné.</li>
-      <li>Ce site <strong>n’est pas celui de l’Oratoire</strong>, la communauté qui s’occupe de l’église, et n’y est pas affilié. Pour les horaires et la vie de la paroisse, voir le <a href="https://www.oratoire-nancy.org/messes-et-offices-a-st-epvre/" target="_blank" rel="noopener">site de l’Oratoire&nbsp;↗</a>.</li>
+      <li>Ce site <strong>n’est pas celui de l’Oratoire</strong>, la communauté qui s’occupe de l’église, et n’y est pas affilié. Pour les horaires et la vie de la paroisse, voir le <a href="https://www.oratoire-nancy.org/messes-et-offices-a-st-epvre/" target="_blank" rel="noopener">site de l’Oratoire ↗</a>.</li>
       <li>La forme de ce site a été pensée comme le prolongement architectural du monument, afin de garantir la cohérence esthétique de l’ensemble.</li>
       <li>Malgré le soin apporté aux sources et aux crédits, des oublis peuvent survenir.</li>
       <li>Pour une rectification, un ajout de crédit ou le retrait d'un contenu pour des raisons de droit d'auteur, écrivez-moi : après vérification, le contenu sera retiré si la demande est justifiée.</li>
     </ul>
-    <div class="etapes" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></div>
-    </div>
   </section>
 
   <section>
@@ -143,7 +115,6 @@
   <span>Nancy</span>
 </footer>
 
-<script>if (!document.documentElement.classList.contains('sans-3d')) ['volumes', 'decor', 'merveilles', 'univers'].forEach(function (n) { document.write('<script src="/assets/js/cases/' + n + '.js?v=17"><\/script>'); });</script>
 <script src="/assets/js/nav.js?v=44"></script>
 <script>
   document.getElementById('copier').addEventListener('click', function () {

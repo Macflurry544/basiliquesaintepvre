@@ -93,7 +93,7 @@
   }
 
   /* Easter eggs (assets/js/oeufs.js), chargés une fois la page en place */
-  function oeufs() { if (document.querySelector('script[src*="oeufs.js"]')) return; var so = document.createElement('script'); so.src = '/assets/js/oeufs.js?v=2'; so.async = true; document.body.appendChild(so); }
+  function oeufs() { if (document.querySelector('script[src*="oeufs.js"]')) return; var so = document.createElement('script'); so.src = '/assets/js/oeufs.js?v=3'; so.async = true; document.body.appendChild(so); }
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', oeufs); else oeufs();
 
   var closeSVG =

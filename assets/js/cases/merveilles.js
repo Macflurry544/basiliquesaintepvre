@@ -5,11 +5,12 @@ const disque = (v, x, y, z, r, n = 14) => v.repere([x,y,z], [1,0,0], [0,0,1], [0
 const anneau = (v, x, y, z, r, e = 1.2, n = 18) => { const P = i => [x+Math.cos(i/n*2*Math.PI)*r, y+Math.sin(i/n*2*Math.PI)*r, z]; for (let i = 0; i < n; i++) v.tige(P(i), P(i+1), e, 5); };
 // une rose : le cœur, les rayons, la couronne de quatre-feuilles
 function rose(v, x, y, z, r, n = 12, e = 1) { v.lumiere(FEU, () => disque(v, x, y, z, r, 24)); v.couleur(BL, () => { anneau(v, x, y, z+1, r, 1.7*e, 24); anneau(v, x, y, z+1, r*.24, 1.1*e, 10); for (let i = 0; i < n; i++) { const a = i/n*2*Math.PI, c = Math.cos(a), s = Math.sin(a); v.tige([x+c*r*.24, y+s*r*.24, z+1], [x+c*r*.72, y+s*r*.72, z+1], .8*e, 4); const b = a+Math.PI/n; anneau(v, x+Math.cos(b)*r*.8, y+Math.sin(b)*r*.8, z+1, r*.16, .7*e, 7); } }); }
-const pinacle = (v, x, y, z, r, h) => v.tour(x, y, z, [[r*1.25,0],[r*1.25,h*.05],[r,h*.09],[r,h*.42],[r*1.35,h*.46],[r*.8,h*.52],[r*.3,h*.9],[r*.55,h*.93],[0,h]], 8, r > 3);
+// un pinacle de Saint-Epvre : fût, gâblets, flèche à crochets, fleuron ; m : sa matière, si ce n'est pas la couleur en cours
+const pinacle = (v, x, y, z, r, h, m) => { const f = () => { v.tour(x, y, z, [[r*1.25,0],[r*1.25,h*.05],[r,h*.08],[r,h*.4],[r*1.3,h*.43],[r*.85,h*.48],[r*.12,h*.9]], 8, r > 3); if (r > 1.9) { for (let k = 0; k < 4; k++) { const a = k*Math.PI/2, c = Math.cos(a), d = Math.sin(a); for (let j = 0; j < 3; j++) { const q = r*(.92-j*.24); v.boule(x+c*q, y+h*(.54+j*.12), z+d*q, r*.2, 5); } } v.tige([x-r*.55,y+h*.93,z],[x+r*.55,y+h*.93,z],r*.17,4); v.tige([x,y+h*.93,z-r*.55],[x,y+h*.93,z+r*.55],r*.17,4); } v.tour(x, y+h*.88, z, [[r*.12,0],[r*.3,h*.05],[0,h*.12]], 5, false); }; m ? v.couleur(m, f) : f(); };
 
 // Saint-Epvre : la façade regarde vers +x ; mesures prises sur les planches, 1 m = 3,4
 function basilique(v) {
-  v.couleur(BL, () => { v.boite(-292,0,-52,292,3,104); for (let i = 0; i < 4; i++) v.boite(0,0,-34-i*1,18-i*4.4,3+i*2.6,68+i*2);
+  v.couleur(BL, () => { v.boite(-292,0,-52,292,3,104);
     v.boite(-250,3,-20,232,85,40); v.boite(-165,3,-40,130,39,80); v.boite(-250,3,-40,45,39,80); v.boite(-205,3,-68,40,85,136); v.boite(-34,3,-41,30,76,82);
     v.tour(-250,3,0,[[42,0],[42,38],[44,40],[44,42]],10); v.tour(-250,42,0,[[20,0],[20,46]],10);
     v.boite(-168,42,40,134,2,2.6); v.boite(-168,48,40,134,1.4,2.2); for (let x = -166; x < -36; x += 5) v.boite(x,43,41,1.1,6,1); });
@@ -17,23 +18,15 @@ function basilique(v) {
   v.couleur(NOIRC, () => { v.boite(-250,120.5,-.6,214,2,1.2); for (let x = -248; x < -38; x += 7) v.tige([x,122,0],[x,127,0],.5,4); });
   // les sept travées de la nef : fenêtres, gâbles, contreforts et arcs-boutants
   const travees = [...Array(7)].map((_, i) => -163+i*18.4).concat([-249, -228]);
-  v.repere([0,0,40],[1,0,0],[0,1,0],[0,0,1], () => { for (const x of travees) baie(v, x+4.5, 13, 9.5, 13); });
-  v.repere([0,0,20],[1,0,0],[0,1,0],[0,0,1], () => { for (const x of travees) { baie(v, x+4, 58, 10.5, 15); v.couleur(BL, () => { v.face([[x+1.5,86,1.4],[x+17,86,1.4],[x+9.25,106,1.4]]); v.tour(x+9.25,105,1,[[1.5,0],[.6,3],[1.4,5],[0,8]],6,false); }); v.couleur(NOIRC, () => disque(v, x+9.25, 92, 1.8, 2.6, 8)); } });
+  v.repere([0,0,40],[1,0,0],[0,1,0],[0,0,1], () => { for (const x of travees) verriere(v, x+4, 12, 10.5, 14, .6, .6, 2); });
+  v.repere([0,0,20],[1,0,0],[0,1,0],[0,0,1], () => { for (const x of travees) { verriere(v, x+4, 58, 10.5, 15, .6, .6, 2); v.couleur(BL, () => { v.face([[x+1.5,86,1.4],[x+17,86,1.4],[x+9.25,106,1.4]]); gableCrochets(v, x+1.5, 86, 15.5, 20, 1.8, BL, .7, 3); v.tour(x+9.25,105,1,[[1.5,0],[.6,3],[1.4,5],[0,8]],6,false); }); v.couleur(NOIRC, () => disque(v, x+9.25, 92, 1.8, 2.6, 8)); } });
   v.couleur(BL, () => { for (const x of travees.concat([-34.5])) { v.boite(x-1.7,3,40,3.6,46,8); pinacle(v, x, 49, 45, 2.4, 32); v.tige([x,64,45],[x,81,20],1.5,5); v.tige([x,54,45],[x,70,20],1.1,5); } });
   // le chevet et ses chapelles
   for (let i = 0; i < 5; i++) { const a = Math.PI/2 + i*Math.PI/5 + .02, c = Math.cos(a), s = Math.sin(a); v.couleur(BL, () => { v.boite(-250+c*46-2,3,s*46-2,4,46,4); pinacle(v, -250+c*46, 49, s*46, 2.2, 30); v.tige([-250+c*46,60,s*46],[-250+c*20,80,s*20],1.4,5); }); v.repere([-250+c*41,0,s*41],[-s,0,c],[0,1,0],[c,0,s], () => baie(v, 6, 12, 10, 15, 1)); }
   // le transept : sa rose, son portail, sa Vierge au sommet du gâble
-  v.repere([-205,0,68],[1,0,0],[0,1,0],[0,0,1], () => { v.couleur(BL, () => { v.face([[-1,88,.4],[41,88,.4],[20,122,.4]]); v.boite(-2,85,0,44,3,3); for (const x of [0, 40]) { v.boite(x-3,3,0,6,86,6); pinacle(v, x, 89, 3, 3.2, 40); } v.tour(20,121,0,[[2.4,0],[2.4,3],[2,4],[1.7,11],[0,16]],8,false); }); rose(v, 20, 63, .8, 14.5, 12, .55); v.couleur(NOIRC, () => disque(v, 20, 99, 1, 4.6, 10)); baie(v, 11, 6, 18, 17, .8, true, 1.5); v.couleur(BL, () => { petitArc(v, 8, 6, 24, 18, 2, 1.4); v.face([[5,24,4],[35,24,4],[20,54,2]], true); }); v.lumiere(FEU, () => ogive(12, 6, 16, 16, 4.6).forEach(f => v.face(f, false))); });
-  // la façade : trois portails sous leurs gâbles, les fenêtres hautes, la tour
-  v.repere([-4,0,41],[0,0,-1],[0,1,0],[1,0,0], () => { for (const x of [4, 60]) { baie(v, x+1, 6, 16, 14, 1, true, 1.3); v.couleur(BL, () => { petitArc(v, x-1, 6, 20, 14, 3, 1.3); for (const [a, b, c] of [[x-3, x+21, 47]]) { v.tige([a,24,3],[(a+b)/2,c,2],1.2,5); v.tige([b,24,3],[(a+b)/2,c,2],1.2,5); } v.face([[x-1,78,.6],[x+19,78,.6],[x+9,103,.6]]); pinacle(v, x+9, 101, 0, 1.4, 14); }); baie(v, x+3, 48, 12, 14, 1); v.couleur(NOIRC, () => disque(v, x+9, 85, 1.2, 3, 8)); } });
-  v.couleur(BL, () => { v.boite(-37,3,-19,40,150,38); for (const y of [44, 92, 104, 150]) v.boite(-39,y,-21,44,3,42); for (const a of [-37, 3]) for (const b of [-19, 19]) { v.boite(a-3.5,3,b-3.5,7,96,7); pinacle(v, a, 99, b, 4, 52); } });
-  const etages = () => { rose(v, 19, 72, 1, 11.5, 10, .5); for (const k of [6, 20.5]) baie(v, k, 108, 11.5, 26, 1, true, 1.2); for (let i = 0; i < 5; i++) v.couleur(BL, () => { v.tour(5+i*7, 94, 2, [[1.8,0],[1.5,6],[1,7]], 6, false); v.boule(5+i*7, 102, 2, 1.2, 6); }); };
-  v.repere([3,0,19],[0,0,-1],[0,1,0],[1,0,0], () => { etages(); baie(v, 7, 7, 24, 18, 4.5, true, 1.6); v.couleur(BL, () => { petitArc(v, 4, 7, 30, 19, 7, 1.7); petitArc(v, 1, 7, 36, 19, 5, 1.7); v.boite(1,3,4,3,24,5); v.boite(34,3,4,3,24,5); v.tige([-3,38,5],[19,76,3],1.7,5); v.tige([41,38,5],[19,76,3],1.7,5); pinacle(v, 19, 75, 3, 1.7, 14); }); });
-  v.repere([-37,0,19],[1,0,0],[0,1,0],[0,0,1], etages);
-  v.couleur(BL, () => { v.tour(-17,153,0,[[16,0],[16,20],[18,22],[18,24]],8); for (const a of [-34, 0]) for (const b of [-16.5, 16.5]) { v.tour(a,153,b,[[3.6,0],[3.6,24],[5,26],[3,29],[0,56]],8,false); }
-    v.tour(-17,177,0,[[14.5,0],[0,116]],8); for (let k = 0; k < 8; k++) for (let j = 0; j < 11; j++) { const a = k*Math.PI/4, y = 4+j*9.6, r = 14.5*(1-y/116)+.7; v.boule(-17+Math.cos(a)*r, 177+y, Math.sin(a)*r, 1.25, 5); } });
-  for (let k = 0; k < 8; k++) { const a = (k+.5)*Math.PI/4, c = Math.cos(a), s = Math.sin(a); v.lumiere(FEU, () => { for (const [y, h] of [[8,12],[28,10],[46,8]]) { const r = u => 13.4*(1-u/116)+.5, q = (u, l) => [-17+c*r(u)-s*l, 177+u, s*r(u)+c*l]; v.face([q(y,-1.5),q(y,1.5),q(y+h,.7),q(y+h,-.7)], false); } }); }
-  v.lumiere(OR, () => { v.tige([-17,291,0],[-17,312,0],.9,5); v.tige([-17,304,-5],[-17,304,5],.9,5); });
+  v.repere([-205,0,68],[1,0,0],[0,1,0],[0,0,1], () => { v.couleur(BL, () => { v.face([[-1,88,.4],[41,88,.4],[20,122,.4]]); v.boite(-2,85,0,44,3,3); for (const x of [0, 40]) { v.boite(x-3,3,0,6,86,6); pinacle(v, x, 89, 3, 3.2, 40); } v.tour(20,121,0,[[2.4,0],[2.4,3],[2,4],[1.7,11],[0,16]],8,false); }); roseTransept(v, 20, 63, .8, 15); v.couleur(NOIRC, () => disque(v, 20, 99, 1, 4.6, 10)); baie(v, 11, 6, 18, 17, .8, true, 1.5); v.couleur(BL, () => { petitArc(v, 8, 6, 24, 18, 2, 1.4); v.face([[5,24,4],[35,24,4],[20,54,2]], true); }); v.lumiere(FEU, () => ogive(12, 6, 16, 16, 4.6).forEach(f => v.face(f, false))); });
+  // la façade, la tour et la flèche de Morey
+  v.repere([-2,18,0],[0,0,-1],[0,1,0],[1,0,0], () => facadeMorey(v, .232, 12));
   v.couleur(NOIRC, () => { v.tour(-185,117,0,[[7,0],[7,5],[5,6],[5,24],[7.5,26],[4,30],[0,68]],8); for (let k = 0; k < 8; k++) { const a = k*Math.PI/4; v.tour(-185+Math.cos(a)*6.4,138,Math.sin(a)*6.4,[[1,0],[1,8],[0,16]],5,false); } });
 }
 

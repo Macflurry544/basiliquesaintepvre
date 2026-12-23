@@ -7,10 +7,11 @@
      · « vitrail »           la lumière des verrières traverse la page
      · « morey »             la façade de Morey se dresse en bas de l'écran
      · « gigout »            un mot sur le perdant du concours de 1862
+     · « ilots »             les îlots de Saint-Epvre, à visiter en défilant (ceux du site sur la page Contact)
      · code Konami           la carte de visite de Mgr Trouillet
    Au doigt ou à la souris :
      · 5 touches rapides sur le grand titre : cloches (Cloches), orgue (Grandes orgues),
-       vitrail (Vitraux), Trouillet (Trouillet), façade (Architecture), sinon cloches
+       vitrail (Vitraux), Trouillet (Trouillet), îlots (Architecture et Contact), façade (Formes), sinon cloches
      · 7 touches sur la rosace du pied de page : elle tourne, et Morey compte en nombres impairs
    ═══════════════════════════════════════════════════════════════════ */
 (function () {
@@ -166,6 +167,12 @@
     carte.querySelector('button').focus();
   }
 
+  // Pages cachées : sans 3D possible (ou animations réduites), l'œuf d'avant prend le relais
+  function ilots(sinon) {
+    var ok = false; try { ok = !reduit && !!document.createElement('canvas').getContext('webgl2'); } catch (e) {}
+    if (ok) location.href = /contact/.test(location.pathname) ? '/ilots/contact/' : '/ilots/architecture/'; else sinon();
+  }
+
   function rosace(r) {
     if (!reduit) { r.classList.remove('oe-tourne'); void r.offsetWidth; r.classList.add('oe-tourne'); }
     annoncer('7 travées, 5 chapelles, 3 travées de chœur : Morey ne comptait qu’en nombres impairs', 6000);
@@ -180,7 +187,7 @@
     if (touches.join(' ') === KONAMI) { touches = []; trouillet(); return; }
     if (e.key.length !== 1) return;
     tape = (tape + e.key.toLowerCase()).slice(-12);
-    var mots = { ding: cloches, merklin: orgue, bruckner: orgue, vitrail: vitrail, morey: facade, gigout: gigout };
+    var mots = { ding: cloches, merklin: orgue, bruckner: orgue, vitrail: vitrail, morey: facade, gigout: gigout, ilots: function () { ilots(facade); }, 'îlots': function () { ilots(facade); } };
     for (var m in mots) if (tape.slice(-m.length) === m) { tape = ''; mots[m](); break; }
   });
 
@@ -194,13 +201,13 @@
   }
   var page = location.pathname;
   if (h1) touchesRepetees(h1, 5,
-    /orgues/.test(page) ? orgue : /vitraux/.test(page) ? vitrail : /trouillet/.test(page) ? trouillet : /architecture|formes/.test(page) ? facade : cloches);
+    /orgues/.test(page) ? orgue : /vitraux/.test(page) ? vitrail : /trouillet/.test(page) ? trouillet : /architecture/.test(page) ? function () { ilots(facade); } : /contact/.test(page) ? function () { ilots(cloches); } : /formes/.test(page) ? facade : cloches);
   var r = document.querySelector('.pied .rosace-pied, .pied .rosace, .pied .orn');
   if (r) touchesRepetees(r, 7, function () { rosace(r); });
 
   /* ── Pour les curieux qui ouvrent la console ── */
   try {
-    console.log('%cSaint-Epvre%c\nVous regardez sous la voûte ? Essayez de taper « ding », « merklin », « vitrail » ou « morey » sur la page.',
+    console.log('%cSaint-Epvre%c\nVous regardez sous la voûte ? Essayez de taper « ding », « merklin », « vitrail », « morey » ou « ilots » sur la page.',
       'font:600 28px "Cabinet Grotesk",sans-serif;color:#4a1518;text-transform:uppercase', 'font:14px "Cabinet Grotesk",sans-serif;color:#213448');
   } catch (e) {}
 })();

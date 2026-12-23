@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <script src="/assets/js/leger.js?v=3"></script>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <meta name="robots" content="noindex">
+  <title>Contact — Basilique Saint-Epvre de Nancy</title>
+  <link rel="icon" href="/favicon.ico">
+  <link rel="stylesheet" href="/assets/css/polices.css?v=1">
+  <style>
+    /* Easter egg : page cachée, ouverte par assets/js/oeufs.js */
+    :root { --bordeaux: #4a1518; --blanc: #fff; --titre: 'Cabinet Grotesk', 'Helvetica Neue', Arial, sans-serif; }
+    * { box-sizing: border-box; }
+    html { background: var(--bordeaux); }
+    body { margin: 0; background: var(--bordeaux); color: var(--blanc); font: 400 19px/1.65 var(--titre); }
+    a { color: inherit; }
+    ul { list-style: none; margin: 0; padding: 0; }
+    h2 { margin: 0 0 1.2rem; font: 500 clamp(1.8rem, 3.1vw, 3.2rem)/1.02 var(--titre); letter-spacing: -.03em; }
+    h2 a { text-decoration: none; } h2 a:hover { text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: .12em; }
+    li p { margin: 0; }
+    .quitter { position: fixed; z-index: 5; top: calc(1.2rem + env(safe-area-inset-top, 0px)); right: max(22px, 6vw); display: flex; align-items: center; gap: .7rem; min-height: 44px; font: 500 1rem/1 var(--titre); text-decoration: none; }
+    .quitter span { display: grid; place-items: center; width: 44px; height: 44px; border: 1px solid rgba(255,255,255,.55); border-radius: 50%; font-size: 1.1rem; transition: background .3s, color .3s; }
+    .quitter:hover span, .quitter:focus-visible span { background: var(--blanc); color: var(--bordeaux); }
+    .univers .toile, .univers .etapes { display: none; }
+    .univers:not(.vivant) { max-width: 740px; margin: 0 auto; padding: 7rem 22px 5rem; } .univers:not(.vivant) li { margin-bottom: 2.4rem; }
+    .univers.vivant { position: relative; height: 560vh; }
+    .vivant .scene { position: sticky; top: 0; height: 100vh; height: 100svh; overflow: hidden; }
+    .vivant .toile { display: block; position: absolute; right: 0; top: 0; width: 63%; height: 100%; -webkit-mask: linear-gradient(to right, transparent 3%, #000 26%); mask: linear-gradient(to right, transparent 3%, #000 26%); }
+    .vivant h2 { position: absolute; left: max(22px, 6vw); top: 6.4rem; margin: 0; }
+    .vivant ul { position: absolute; left: max(22px, 6vw); top: 50%; width: min(31vw, 520px); }
+    .vivant li { position: absolute; left: 0; top: 0; width: 100%; margin: 0; padding: 0; transform: translateY(-50%); opacity: 0; pointer-events: none; font: 400 clamp(1.25rem, 1.9vw, 1.85rem)/1.35 var(--titre); letter-spacing: -.01em; }
+    .vivant li.la { pointer-events: auto; }
+    .vivant li::before { display: none; }
+    .vivant .etapes { display: flex; gap: 14px; position: absolute; left: max(22px, 6vw); bottom: 3.4rem; }
+    .vivant .etapes i { width: 8px; height: 8px; background: currentColor; opacity: .3; transition: opacity .4s, scale .4s; }
+    .vivant .etapes i.la { opacity: 1; scale: 1.5; }
+    @media (max-width: 860px), (max-aspect-ratio: 1/1) {
+      .vivant .toile { width: 100%; height: 56%; top: 7rem; -webkit-mask: linear-gradient(transparent, #000 12%, #000 86%, transparent); mask: linear-gradient(transparent, #000 12%, #000 86%, transparent); }
+      .vivant h2 { top: 5.6rem; font-size: 1.5rem; }
+      .vivant ul { top: calc(56% + 7.6rem); width: auto; right: 22px; }
+      .vivant li { transform: none; font-size: clamp(1.02rem, 4.7vw, 1.6rem); line-height: 1.32; }
+      .vivant .etapes { bottom: 1.6rem; }
+    }
+  </style>
+</head>
+<body>
+<a class="quitter" href="/contact/">Quitter <span aria-hidden="true">✕</span></a>
+<main>
+  <section class="univers">
+    <div class="scene">
+    <canvas class="toile" aria-hidden="true"></canvas>
+    <h2>À propos de ce site</h2>
+    <ul>
+      <li>Un projet <strong>personnel</strong>, à but <strong>non lucratif</strong>, réalisé par <strong>Augustin Fleury</strong>, amateur passionné.</li>
+      <li>Ce site <strong>n’est pas celui de l’Oratoire</strong>, la communauté qui s’occupe de l’église, et n’y est pas affilié. Pour les horaires et la vie de la paroisse, voir le <a href="https://www.oratoire-nancy.org/messes-et-offices-a-st-epvre/" target="_blank" rel="noopener">site de l’Oratoire&nbsp;↗</a>.</li>
+      <li>La forme de ce site a été pensée comme le prolongement architectural du monument, afin de garantir la cohérence esthétique de l’ensemble.</li>
+      <li>Malgré le soin apporté aux sources et aux crédits, des oublis peuvent survenir.</li>
+      <li>Pour une rectification, un ajout de crédit ou le retrait d'un contenu pour des raisons de droit d'auteur, écrivez-moi : après vérification, le contenu sera retiré si la demande est justifiée.</li>
+    </ul>
+    <div class="etapes" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></div>
+    </div>
+  </section>
+</main>
+<script>if (!document.documentElement.classList.contains('sans-3d')) ['volumes', 'decor', 'merveilles', 'morey', 'univers'].forEach(function (n) { document.write('<script src="/assets/js/cases/' + n + '.js?v=22"><\/script>'); });</script>
+<script>
+  // Quitter (ou Échap) ramène exactement où l'on était
+  (function () {
+    var q = document.querySelector('.quitter');
+    function partir(e) { if (e) e.preventDefault(); if (document.referrer.indexOf(location.origin + '/') === 0 && history.length > 1) history.back(); else location.href = q.href; }
+    q.addEventListener('click', partir);
+    addEventListener('keydown', function (e) { if (e.key === 'Escape') partir(); });
+  })();
+</script>
+</body>
+</html>

@@ -7,7 +7,7 @@
   h.classList.add('js');
   try { p = performance.getEntriesByType('navigation')[0]; lent = p ? p.responseStart - p.requestStart : 0; } catch (e) {}
   if (n.deviceMemory <= 2 || n.hardwareConcurrency <= 2) appareil = 'appareil ancien';
-  else try { if (Date.now() - localStorage.getItem('cases-lentes') < 7 * 864e5) appareil = 'appareil trop lent'; } catch (e) {}
+  else try { if (Date.now() - localStorage.getItem('3d-lente') < 864e5) appareil = 'appareil trop lent'; } catch (e) {}
   if (c.saveData) reseau = 'économie de données';
   else if (/2g$/.test(type)) reseau = 'connexion très lente';
   if (appareil || reseau) h.classList.add('sans-3d');

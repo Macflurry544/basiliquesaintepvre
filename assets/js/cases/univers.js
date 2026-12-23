@@ -1,4 +1,4 @@
-// Easter egg de la page Contact : cinq îles gothiques en suspension, une par information. On les traverse en faisant défiler, derrière un petit marcheur à la lanterne.
+// Page Contact : cinq îles gothiques en suspension, une par information. On les traverse en faisant défiler, derrière un petit marcheur à la lanterne.
 (() => {
   const section = document.querySelector('.univers'), html = document.documentElement;
   if (!section || !GL || html.classList.contains('sans-3d') || matchMedia('(prefers-reduced-motion: reduce)').matches) return;   // sinon : la liste, telle quelle
@@ -131,7 +131,7 @@
   function lire() { const b = section.getBoundingClientRect(), q = borne(-b.top / (b.height - innerHeight)); but = -.35 + q*4.7; entree = Math.max(entree, doux01((innerHeight*.75 - b.top) / (innerHeight*.7))); }
   function image(now) {
     attente = false; if (perdu || !vu) return; const dt = Math.min(100, now - avant || 16); avant = now;
-    charge += (dt - charge)*.08; if (charge > 24) { if (++lentes > 30) { lentes = 0; charge = 16; if (qualite > .5) qualite *= .82; else try { localStorage.setItem('cases-lentes', Date.now()); } catch (e) {} } } else lentes = 0;
+    charge += (dt - charge)*.08; if (charge > 40) { if (++lentes > 30) { lentes = 0; if (qualite > .5) { qualite *= .82; charge = 16; } else if (charge > 70) try { localStorage.setItem('3d-lente', Date.now()); } catch (e) {} } } else lentes = 0;   // 30 images par seconde suffisent (iPhone en économie d'énergie) ; on ne renonce qu'en dessous de 15
     lire(); p += (but - p) * (1 - Math.exp(-dt*.007)); lacet += (souris*.13 - lacet) * (1 - Math.exp(-dt*.004));
     const i = Math.floor(borne(p, 0, 3.999)), f = doux01((borne(p, 0, 4) - i - .28) / .5), A = CENTRES[i], B = CENTRES[i+1], c = [A[0]+(B[0]-A[0])*f, A[1]+(B[1]-A[1])*f]; { const dd = Math.hypot(c[0]-cam[0], c[1]-cam[1]); pas += dd; allure += (Math.min(1, dd/dt*4) - allure) * (1 - Math.exp(-dt*.01)); } cam = c; marche = (i+f)*PAS;
     const sens = B[0] > A[0] ? Math.PI/2 : 0, vise = p > 3.95 ? -Math.PI*.4 : sens; cap += (vise - cap) * (1 - Math.exp(-dt*.006));

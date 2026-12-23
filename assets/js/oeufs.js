@@ -7,11 +7,11 @@
      · « vitrail »           la lumière des verrières traverse la page
      · « morey »             la façade de Morey se dresse en bas de l'écran
      · « gigout »            un mot sur le perdant du concours de 1862
-     · « ilots »             les îlots de Saint-Epvre, à visiter en défilant (ceux du site sur la page Contact)
+     · « ilots »             les îlots de Saint-Epvre, à visiter en défilant
      · code Konami           la carte de visite de Mgr Trouillet
    Au doigt ou à la souris :
      · 5 touches rapides sur le grand titre : cloches (Cloches), orgue (Grandes orgues),
-       vitrail (Vitraux), Trouillet (Trouillet), îlots (Architecture et Contact), façade (Formes), sinon cloches
+       vitrail (Vitraux), Trouillet (Trouillet), îlots (Architecture), façade (Formes), sinon cloches
      · 7 touches sur la rosace du pied de page : elle tourne, et Morey compte en nombres impairs
    ═══════════════════════════════════════════════════════════════════ */
 (function () {
@@ -167,10 +167,10 @@
     carte.querySelector('button').focus();
   }
 
-  // Pages cachées : sans 3D possible (ou animations réduites), l'œuf d'avant prend le relais
+  // Page cachée : sans 3D possible (ou animations réduites), l'œuf d'avant prend le relais
   function ilots(sinon) {
     var ok = false; try { ok = !reduit && !!document.createElement('canvas').getContext('webgl2'); } catch (e) {}
-    if (ok) location.href = /contact/.test(location.pathname) ? '/ilots/contact/' : '/ilots/architecture/'; else sinon();
+    if (ok) location.href = '/ilots/architecture/'; else sinon();
   }
 
   function rosace(r) {
@@ -201,7 +201,7 @@
   }
   var page = location.pathname;
   if (h1) touchesRepetees(h1, 5,
-    /orgues/.test(page) ? orgue : /vitraux/.test(page) ? vitrail : /trouillet/.test(page) ? trouillet : /architecture/.test(page) ? function () { ilots(facade); } : /contact/.test(page) ? function () { ilots(cloches); } : /formes/.test(page) ? facade : cloches);
+    /orgues/.test(page) ? orgue : /vitraux/.test(page) ? vitrail : /trouillet/.test(page) ? trouillet : /architecture/.test(page) ? function () { ilots(facade); } : /formes/.test(page) ? facade : cloches);
   var r = document.querySelector('.pied .rosace-pied, .pied .rosace, .pied .orn');
   if (r) touchesRepetees(r, 7, function () { rosace(r); });
 

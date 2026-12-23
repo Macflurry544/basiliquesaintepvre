@@ -152,7 +152,7 @@
     v.lampes.push([X+60,205,Z+60,210], [X+50,90,Z+90,200], [130,60,110,190]);
     // les deux candélabres de Jacquot, les fidèles en demi-cercle
     for (const [x, z] of [[-66,-128],[-240,62]]) v.pose(x, 0, z, () => candelabreJacquot(v, .24, 90));
-    const genoux = (x, z, m) => v.pose(x, 0, z, () => { v.couleur(m, () => { v.repere([0,9,4],[1,0,0],[0,0,-1],[0,1,0], () => v.tour(0,0,0,[[0,-6],[10,0],[11,14],[8,34],[0,40]],12,false)); v.tour(0,4,2,[[11,0],[11,12],[8.5,28],[10,46],[8,53],[3.4,58]],14,false); for (const k of [-1, 1]) { v.tige([k*9,54,2],[k*9,40,9],2.8,7); v.tige([k*9,40,9],[k*1.4,48,16],2.4,7); } }); v.couleur([.94,.76,.64], () => { v.tige([0,47,16],[0,54,18],2,6); v.boule(0,68,4,7.4,14); }); v.couleur(NOIRC, () => v.boule(0,69.6,2.4,7.6,14)); }, vers(x, z));
+    const genoux = (x, z) => v.pose(x, 0, z, () => v.couleur(SILH, () => { for (const s of [-1, 1]) { membre(v, [s*4,34,1], [s*4.4,4,4], 4.8, 3.2); membre(v, [s*4.4,4,4], [s*4.2,3.4,-17], 3, 2); v.boule(s*4.2,3.6,-19.6,2.4,7); } tournure(v, 0, [[8.8,17],[9,20],[8,32],[6.2,43],[7.2,55],[7.6,61],[5.2,65.4],[2.6,68]]); for (const s of [-1, 1]) { membre(v, [s*8.6,60,0], [s*9.4,46,6], 3, 2.3); membre(v, [s*9.4,46,6], [s*1.2,55,14], 2.2, 1.5); } membre(v, [0,54,14.4], [0,61,16], 1.8, 1); v.mobile({ pivot: [0,68,0], axe: [1,0,0], a: () => .26 }, () => { v.tour(0,65,0,[[3,0],[2.6,6]],10,false); v.repere([0,76,.8],[.88,0,0],[0,1.14,0],[0,0,1], () => v.boule(0,0,0,6,14)); v.boule(0,77.4,-1,6.2,14); }); }), vers(x, z));
     [[-120,170,BORD],[-60,176,ARD],[0,166,NOIRC],[58,140,BORD],[104,100,ARD],[-30,222,NOIRC],[44,206,ARD],[112,164,BORD]].forEach(([x, z, m]) => genoux(x, z, m));
     // à l'écart, sur une table, les bijoux donnés par les paroissiennes
     table(v, 168, -76, 62, 84, 62); v.couleur(BOIS, () => { v.boite(182,62,-58,34,15,48); v.boite(182,77,-58,4,24,48); }); v.lumiere(OR, () => { for (let k = 0; k < 9; k++) v.boule(191+k*7 % 21, 78, -52+k*13 % 38, 2.6, 6); }); personnage(v, 214, 0, 40, Math.PI, { habit: BORD, robe: true, n: 15 });
@@ -162,12 +162,7 @@
 
   // ---------- le marcheur, sa lanterne, un peu de poussière dorée ----------
   { const m0 = v.mobiles.length, l0 = v.lampes.length;
-    v.mobile({ a: () => cap, d: () => [0, 2.2*allure*Math.abs(Math.sin(pas*.042)), 0], e: () => Math.max(.001, entree*1.08) }, () => {
-      for (const s of [-1, 1]) v.mobile({ pivot: [s*5,48,0], axe: [1,0,0], a: () => s*allure*.62*Math.sin(pas*.042) }, () => { v.couleur(NOIRC, () => { v.tige([s*5,50,0],[s*5,7,0],4,8); v.boite(s*5-4,1,-5,8,6,15); }); });
-      v.couleur(BORD, () => v.tour(0,0,0,[[17,34],[18,37],[13,62],[11,84],[5,95]],12)); v.mobile({ pivot: [0,90,-6], axe: [1,0,0], a: t => .16 + .34*allure + .05*Math.sin(t*2.2) }, () => v.couleur(BORD, () => { v.face([[-11,90,-7],[11,90,-7],[19,30,-15],[-19,30,-15]]); v.ligne([-4,88,-7.4],[-7,31,-15.4]); v.ligne([4,88,-7.4],[7,31,-15.4]); }));
-      v.couleur(BL, () => v.tour(0,90,0,[[8.5,0],[9,3],[6,7]],12)); v.couleur([.94,.76,.64], () => v.boule(0,103,0,8,14)); v.couleur(NOIRC, () => v.tour(0,103,-1.4,[[8.2,0],[8,4],[5,8],[0,9]],12)); { const nu = () => doux01((p - (N-1.45)) / .3); v.mobile({ pivot: [0,110,0], axe: [1,0,0], a: () => 1.25*nu(), d: () => [-8*nu(), -40*nu(), 22*nu()] }, () => { v.couleur(NOIRC, () => { v.tour(0,107,-.6,[[18,0],[17,2],[9,3],[8,12],[5,15],[0,15.6]],16); }); v.lumiere(OR, () => v.tour(0,110,-.6,[[9.2,0],[9,2.2]],14,false)); }); }
-      v.couleur(BORD, () => { v.tige([10,86,1],[17,72,10],3.2,7); v.tige([17,72,10],[19,78,24],2.8,7); v.tige([-10,86,1],[-17,68,6],3.2,7); v.tige([-17,68,6],[-19,62,18],2.8,7); }); v.couleur(BOIS, () => v.tige([-19,2,20],[-19,112,18],1.5,6)); v.couleur(BOIS, () => anneau(v, -19, 117, 18, 5, 1.3, 9));
-      v.mobile({ pivot: [19,78,24], axe: [1,0,0], a: t => .16*Math.sin(t*1.9) + allure*.2*Math.sin(pas*.042) }, () => { v.couleur(NOIRC, () => { v.tige([19,78,24],[19,68,24],.7,4); v.tour(19,60,24,[[7,0],[6,3],[2,8],[0,10]],6); v.tour(19,40,24,[[6.5,0],[6.5,2.4]],6); for (let k = 0; k < 6; k++) { const a = k*Math.PI/3; v.tige([19+Math.cos(a)*6,42,24+Math.sin(a)*6],[19+Math.cos(a)*6,60,24+Math.sin(a)*6],.6,4); } }); v.lumiere(FEU, () => v.tour(19,43,24,[[3.6,0],[4.6,6],[3,13],[0,17]],8,false)); }); });
+    pelerin(v, { cap: () => cap, pas: () => pas, allure: () => allure, entree: () => entree, nu: () => doux01((p - (N-1.45)) / .3) });
     // un oiseau l'accompagne, des lanternes montent dans la nuit
     oiseau(v, { d: t => [150*Math.sin(t*.55), 205+18*Math.sin(t*1.3), 130*Math.cos(t*.55)], a: t => t*.55+Math.PI/2, ph: .1, k: .7, e: () => Math.max(.001, 1-doux01((p - (N-1.7)) / .3)) });
     for (let k = 0; k < 7; k++) { const T = 26, q = t => ((t/T + k/7) % 1 + 1) % 1, b = k*2.4, X = (k % 2 ? 1 : -1)*(335 + k*41 % 60), Z = -X*.9 + Math.sin(b*1.7)*120; v.mobile({ pivot: [X,0,Z], a: t => t*.2+k, d: t => [18*Math.sin(t*.3+k), -420+q(t)*900, 0], e: t => Math.max(.001, Math.min(1, q(t)*6, (1-q(t))*6)) }, () => { v.lumiere(k % 2 ? FEU : OR, () => v.tour(X,0,Z,[[7,0],[11,10],[11,22],[5,28]],8)); v.couleur(NOIRC, () => { v.tour(X,-2,Z,[[7.6,0],[7.6,2]],8); v.tour(X,28,Z,[[5.6,0],[0,8]],8); }); }); }
@@ -176,14 +171,17 @@
   // ---------- défilement et affichage ----------
   section.classList.add('vivant');
   const toile = section.querySelector('canvas'), x2 = toile.getContext('2d'), textes = [...section.querySelectorAll('li')], points = [...section.querySelectorAll('.etapes i')];
-  let vu = false, attente = false, avant = 0, qualite = 1, charge = 16, lentes = 0, perdu = false, souris = 0, lacet = 0;
+  let vu = false, attente = false, avant = 0, qualite = 1, charge = 16, lentes = 0, bonnes = 0, baisses = 0, perdu = false, souris = 0, lacet = 0;
   function lire() { const b = section.getBoundingClientRect(), q = borne(-b.top / (b.height - innerHeight)); but = -.35 + q*(N-.3); entree = Math.max(entree, doux01((innerHeight*.75 - b.top) / (innerHeight*.7))); }
   function image(now) {
     attente = false; if (perdu || !vu) return; const dt = Math.min(100, now - avant || 16); avant = now;
-    charge += (dt - charge)*.08; if (charge > 40) { if (++lentes > 30) { lentes = 0; if (qualite > .5) { qualite *= .82; charge = 16; } else if (charge > 70) try { localStorage.setItem('3d-lente', Date.now()); } catch (e) {} } } else lentes = 0;   // 30 images par seconde suffisent (iPhone en économie d'énergie) ; on ne renonce qu'en dessous de 15
+    // netteté : elle baisse si l'animation passe sous 25 images par seconde, et remonte dès que ça va mieux ; un onglet masqué ou un à-coup isolé ne compte pas
+    if (dt < 90 || charge > 60) charge += (dt - charge)*.08;
+    if (charge > 40) { bonnes = 0; if (++lentes > 45) { lentes = 0; if (qualite > .7) { qualite = Math.max(.7, qualite*.85); baisses++; charge = 16; } else if (charge > 70) try { localStorage.setItem('3d-rame', Date.now()); } catch (e) {} } }
+    else { lentes = 0; if (qualite < 1 && charge < 22 && baisses < 5 && ++bonnes > 90) { bonnes = 0; qualite = Math.min(1, qualite*1.2); } }
     lire(); p += (but - p) * (1 - Math.exp(-dt*.007)); lacet += (souris*.13 - lacet) * (1 - Math.exp(-dt*.004));
     const i = Math.floor(borne(p, 0, N-1.001)), f = doux01((borne(p, 0, N-1) - i - .28) / .5), A = CENTRES[i], B = CENTRES[i+1], c = [A[0]+(B[0]-A[0])*f, A[1]+(B[1]-A[1])*f]; { const dd = Math.hypot(c[0]-cam[0], c[1]-cam[1]); pas += dd; allure += (Math.min(1, dd/dt*4) - allure) * (1 - Math.exp(-dt*.01)); } cam = c; marche = (i+f)*PAS;
-    const sens = B[0] > A[0] ? Math.PI/2 : 0, vise = p > N-1.05 ? -1.77 : sens; cap += (vise - cap) * (1 - Math.exp(-dt*.006));
+    const sens = B[0] > A[0] ? Math.PI/2 : 0, vise = p > N-1.05 ? -1.77 : p > -.15 && Math.abs(p - Math.round(p)) < .2 ? Math.PI/4 : sens; cap += (vise - cap) * (1 - Math.exp(-dt*.006));
     const la = groupes.filter(g => g.i === null || (g.i % 1 ? p > g.i - .45 && p < g.i + 1.15 : Math.abs(p - g.i) < 1.15)); v.mobiles = la.flatMap(g => g.mobiles);
     v.lampes = la.flatMap(g => { const k = g.k(), d = g.C ? [g.C[0]-cam[0], g.C[1]-cam[1]] : [0,0]; return k < .02 ? [] : g.lampes.map(l => [l[0]+d[0], l[1]*k, l[2]+d[1], l[3]*k, l[4]]); }).sort((a, b) => Math.hypot(a[0],a[2]) - Math.hypot(b[0],b[2])).slice(0, 8);
     const r = Math.min(devicePixelRatio || 1, 2)*qualite, w = Math.round(toile.clientWidth*r), h = Math.round(toile.clientHeight*r), t = now/1000, a = lacet + .1*Math.sin(t*.16), L = [.52,.62,.60];

@@ -595,20 +595,31 @@
 /* ── Gravures et photos de fond chargées à l'approche de l'écran (règle « proche » dans nav.css) ── */
 (function () {
   var SEL = '[style*="--src:url"]:not(.proche), [style*="background-image:url"]:not(.proche, .tard, i)';
+  // on ne montre l'image qu'une fois prête ; si sa case est déjà à l'écran, elle se fond au lieu de surgir
+  function montre(v) {
+    if (v.__c) return; v.__c = 1; if (io) io.unobserve(v);
+    var m = /url\(["']?([^"')]+)/.exec(v.getAttribute('style') || ''), im = new Image(), fait = false;
+    function pose() { if (fait) return; fait = true; requestAnimationFrame(function () { var b = v.getBoundingClientRect(); if (b.top < innerHeight && b.bottom > 0) v.classList.add('fondu'); v.classList.add('proche'); }); }
+    if (!m) { pose(); return; }
+    im.src = m[1]; if (im.decode) im.decode().then(pose, pose); else { im.onload = im.onerror = pose; }
+  }
   function charge(el) {
     // les voisins directs du même type (cartes d'un éventail) arrivent ensemble
     [].forEach.call(el.parentNode ? el.parentNode.children : [el], function (v) {
-      if (v === el || (v.className === el.className && v.matches(SEL))) { v.classList.add('proche'); if (io) io.unobserve(v); }
+      if (v === el || (v.className === el.className && v.matches(SEL))) montre(v);
     });
   }
   var io = 'IntersectionObserver' in window && new IntersectionObserver(function (es) {
     es.forEach(function (e) { if (e.isIntersecting && !e.target.classList.contains('proche')) charge(e.target); });
-  }, { rootMargin: '900px 0px' });
+  }, { rootMargin: '1600px 0px' });
   function suis(el) { if (io) io.observe(el); else el.classList.add('proche'); }
   function tout(r) { if (r.matches && r.matches(SEL)) suis(r); r.querySelectorAll(SEL).forEach(suis); }
   function demarre() {
     tout(document);
     new MutationObserver(function (ms) { ms.forEach(function (m) { m.addedNodes.forEach(function (n) { if (n.nodeType === 1) tout(n); }); }); }).observe(document.body, { childList: true, subtree: true });
+    // une fois la page ouverte, les gravures (légères) se préparent une par une, sans gêner le défilement ; pas en économie de données
+    function suivante() { var v = document.querySelector('[style*="--src:url"]:not(.proche, .fil)'); if (!v) return; v.classList.add('fil'); var m = /url\(["']?([^"')]+)/.exec(v.getAttribute('style') || ''), im = new Image(), apres = function () { setTimeout(suivante, 60); }; if (!m) { apres(); return; } im.onload = im.onerror = apres; im.src = m[1]; }
+    if (!(navigator.connection && (navigator.connection.saveData || /2g/.test(navigator.connection.effectiveType || '')))) { var lance = function () { setTimeout(suivante, 600); }; if (document.readyState === 'complete') lance(); else addEventListener('load', lance); }
     addEventListener('beforeprint', function () { document.querySelectorAll(SEL).forEach(function (e) { e.classList.add('proche'); }); });
   }
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', demarre); else demarre();

@@ -2,7 +2,7 @@
 <html lang="fr">
 <head>
   <meta charset="UTF-8">
-  <script src="/assets/js/leger.js?v=4"></script>
+  <script src="/assets/js/leger.js?v=5"></script>
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
   <title>Contact — Basilique Saint-Epvre de Nancy</title>
   <meta name="description" content="Contacter l'auteur du site de la Basilique Saint-Epvre : rectifications, crédits, réutilisation du contenu.">
@@ -22,7 +22,7 @@
   <meta name="twitter:card" content="summary_large_image">
   <link rel="preload" href="/assets/fonts/cabinet-grotesk/CabinetGrotesk-Variable.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="/assets/css/polices.css?v=1">
-  <link rel="stylesheet" href="/assets/css/nav.css?v=15">
+  <link rel="stylesheet" href="/assets/css/nav.css?v=18">
   <style>
     :root { --bordeaux: #4a1518; --navy: #213448; --papier: #fbf9f5; --blanc: #fff;
       --grot: 'Cabinet Grotesk', 'Helvetica Neue', Arial, sans-serif; --sans: 'Cabinet Grotesk', 'Helvetica Neue', Arial, sans-serif; }
@@ -150,12 +150,12 @@
   <span>Nancy</span>
 </footer>
 
-<script>if (!document.documentElement.classList.contains('sans-3d')) ['volumes', 'decor', 'merveilles', 'morey', 'univers'].forEach(function (n) { document.write('<script src="/assets/js/cases/' + n + '.js?v=24"><\/script>'); });</script>
+<script>if (!document.documentElement.classList.contains('sans-3d')) ['volumes', 'decor', 'merveilles', 'morey', 'univers'].forEach(function (n) { document.write('<script src="/assets/js/cases/' + n + '.js?v=30"><\/script>'); });</script>
 <script>
   // La flèche saute la visite d'un coup, sans la faire défiler
   document.querySelector('.passer').addEventListener('click', function (e) { e.preventDefault(); var s = document.getElementById('ecrire'); s.scrollIntoView({ behavior: 'instant' }); s.tabIndex = -1; s.focus({ preventScroll: true }); });
 </script>
-<script src="/assets/js/nav.js?v=44"></script>
+<script src="/assets/js/nav.js?v=45"></script>
 <script>
   document.getElementById('copier').addEventListener('click', function () {
     var b = this;

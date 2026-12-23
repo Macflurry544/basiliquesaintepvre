@@ -360,3 +360,6 @@ img.img-charge {
   [style*="--src:url"]:not(.proche) { --src: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg'/%3E") !important; }
   [style*="background-image:url"]:not(.proche, .tard, i) { background-image: none !important; }
 }
+@keyframes img-fondu { from { opacity: 0; } }
+.fondu { animation: img-fondu .5s ease-out; }
+@media (prefers-reduced-motion: reduce) { .fondu { animation: none; } }

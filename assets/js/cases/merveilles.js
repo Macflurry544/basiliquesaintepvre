@@ -71,5 +71,37 @@ function pontGothique(v, a, L, u) {
     });
     if (j === 0 && t) lampes.push([ax, 74, 0, 175, k]);
   }
+  // les deux bouts : un pilier d'entrée à lanterne ferme chaque rambarde, puis une balustrade longe le bord de l'île jusqu'à son pinacle d'angle
+  for (const [x, k, c] of [[a-3, 0, -1], [a+L+3, 8, 1]]) for (const z of [-52, 52]) { const s = Math.sign(z);
+    v.mobile({ pivot: [x,0,z], e: () => [1, Math.max(.001, u(k)), 1] }, () => {
+      v.couleur(BL, () => { v.boite(x-13,-14,z-13,26,20,26); v.boite(x-10,6,z-10,20,54,20); v.boite(x-12.5,50,z-12.5,25,4,25); v.boite(x-13,60,z-13,26,5,26); for (const [p, q] of [[-9,-9],[9,-9],[9,9],[-9,9]]) { v.tige([x+p,65,z+q],[x+p,90,z+q],1.8,6); v.tour(x+p,92,z+q,[[2.6,0],[2.6,5],[0,16]],6,false); } v.tour(x,90,z,[[15,0],[15,3.5],[9,9],[3,40],[4.6,43],[0,56]],8); for (let j = 0; j < 4; j++) for (let i = 0; i < 4; i++) v.boule(x+Math.cos(i*Math.PI/2)*(8.4-j*1.5), 101+j*8, z+Math.sin(i*Math.PI/2)*(8.4-j*1.5), 1.2, 5); });
+      v.lumiere(FEU, () => v.tour(x,66,z,[[0,0],[5.5,3],[6.5,11],[3.4,19],[0,23]],8,false));
+      for (const [o, X] of [[[x,0,z+10],[1,0,0]], [[x,0,z-10],[-1,0,0]], [[x+10,0,z],[0,0,-1]], [[x-10,0,z],[0,0,1]]]) v.repere(o, X, [0,1,0], [-X[2],0,X[0]], () => v.couleur(BL, () => { petitArc(v, -6, 10, 12, 20, .5, .9); for (const q of [-6, 6]) v.tige([q,10,.5],[q,30,.5],.9,4); anneau(v, 0, 44.5, .5, 4, .8, 8); }));
+      // l'aile de balustrade, posée sur l'île
+      v.repere([x+c*2,0,z+s*11],[0,0,s],[0,1,0],[c,0,0], () => v.couleur(BL, () => { const l = 52, n = 3; v.boite(0,0,-5,l,6,10); v.boite(0,42,-4,l,5,8); for (let i = 0; i <= n; i++) v.boite(i*l/n-1.5,6,-1.6,3,36,3.2); for (let i = 0; i < n; i++) { petitArc(v, i*l/n+1.5, 6, l/n-3, 13, 0, 1.1); anneau(v, (i+.5)*l/n, 35.6, 0, 4.4, .9, 8); } }));
+    }); }
   return lampes;
+}
+
+// le marcheur : une silhouette de voyageur, manteau, pèlerine, chapeau, plans roulés sur le dos ; seule sa lanterne est claire. E dit son pas, son allure, son cap
+function pelerin(v, E) {
+  const w = E.allure, ph = () => E.pas()*.042, sin = Math.sin, max = Math.max;
+  v.mobile({ a: E.cap, d: () => [0, 1.6*w()*Math.abs(sin(ph())), 0], e: () => max(.001, E.entree()*1.14) }, () => {
+    // les jambes plient au genou
+    for (const s of [-1, 1]) v.mobile({ pivot: [s*4,51,0], axe: [1,0,0], a: () => s*w()*.54*sin(ph()) + s*.05*(1-w()) }, () => { v.couleur(SILH, () => membre(v, [s*4,51,0], [s*4.3,27,.6], 4.8, 3.3));
+      v.mobile({ pivot: [s*4.3,27,.6], axe: [1,0,0], a: () => w()*.85*max(0, -s*Math.cos(ph())) }, () => v.couleur(SILH, () => { membre(v, [s*4.3,27,.6], [s*4.4,5,0], 3.3, 2.5); v.repere([s*4.4,2.5,-3],[1,0,.1*s],[0,0,1],[0,1,0], () => v.tour(0,0,0,[[2,0],[2.8,2.6],[2.6,7.4],[1.5,11],[0,11.8]],9,false)); })); });
+    v.mobile({ pivot: [0,50,0], axe: [1,0,0], a: t => .08*w() + .012*sin(t*1.6) }, () => {
+      v.couleur(SILH, () => { tournure(v, 0, [[8.6,31],[11,30.4],[10.8,34],[8.2,52],[6.4,63],[7.4,76],[7.6,84],[5,89],[2.8,92]]);
+        // la pèlerine, courte sur les épaules
+        tournure(v, 0, [[8.6,72.6],[11,71.6],[10.6,75],[9.2,82],[6.4,88],[3.4,91.4]], 1.24, .96); });
+      // le pan de la cape vole derrière lui quand il marche
+      v.mobile({ pivot: [0,87,-5], axe: [1,0,0], a: t => .05 + .42*w() + .02*sin(t*2.2) }, () => { v.couleur(SILH, () => v.face([[-8,87,-5.6],[8,87,-5.6],[10.6,58,-9.6],[-10.6,58,-9.6]], false)); v.mobile({ pivot: [0,58,-9.6], axe: [1,0,0], a: t => .22*w()*(1+sin(t*5)) }, () => v.couleur(SILH, () => { v.face([[-10.6,58,-9.6],[10.6,58,-9.6],[12,36,-10.6],[4,34,-10.8]], false); v.face([[-10.6,58,-9.6],[4,34,-10.8],[-4,36.5,-10.8],[-12,35,-10.6]], false); })); });
+      // les plans roulés, en travers du dos
+      v.couleur(SILH, () => { for (const [a, b] of [[[-9,58,-13],[11,101,-12]],[[-3,57,-14.4],[15.6,94,-13.4]]]) v.tige(a, b, 2.5, 10); });
+      // le bras à la lanterne, l'autre qui balance
+      v.couleur(SILH, () => { membre(v, [9.4,83,0], [14.4,68,4], 3.2, 2.5); membre(v, [14.4,68,4], [16.6,72.5,18], 2.4, 1.8); v.boule(17,73.4,20,2.2,8); });
+      v.mobile({ pivot: [-9.4,83,0], axe: [1,0,0], a: t => .55*w()*sin(ph()) + .03*sin(t*1.2) }, () => v.couleur(SILH, () => { membre(v, [-9.4,83,0], [-13,66.5,-1.6], 3.2, 2.5); membre(v, [-13,66.5,-1.6], [-12.4,51,4.4], 2.4, 1.8); v.boule(-12.3,49.4,5.2,2.1,8); }));
+      v.mobile({ pivot: [17,73,20], axe: [1,0,0], a: t => .13*sin(t*1.9) + w()*.2*sin(ph()) }, () => { const X = 17, Z = 20; v.couleur(SILH, () => { v.repere([X,67.6,Z],[0,0,1],[0,1,0],[1,0,0], () => anneau(v, 0, 0, 0, 4.8, .7, 12)); v.tour(X,55,Z,[[7,0],[5.8,3],[2.2,6.6],[1.4,8.6]],8); v.tour(X,36,Z,[[4.6,-2.2],[6.4,0],[6.4,2.4]],8); for (let k = 0; k < 6; k++) { const a = k*Math.PI/3; v.tige([X+Math.cos(a)*5.7,38,Z+sin(a)*5.7],[X+Math.cos(a)*5.7,55,Z+sin(a)*5.7],.5,4); } }); v.lumiere(FEU, () => v.tour(X,38.4,Z,[[3.4,0],[4.9,6],[3.4,12.6],[0,16]],8,false)); });
+      v.mobile({ pivot: [0,93,0], axe: [.2,1,0], a: t => (1-.7*w())*(.3*sin(t*.5) + .08*sin(t*1.7)) }, () => { v.couleur(SILH, () => { v.tour(0,89,0,[[3.2,0],[2.7,4],[2.9,9]],10,false); v.repere([0,101,.8],[.88,0,0],[0,1.14,0],[0,0,1], () => v.boule(0,0,0,6.3,16)); v.boule(0,100.2,7,1.15,6); v.boule(0,102,-1.4,6.4,14); });
+        const nu = E.nu || (() => 0); v.mobile({ pivot: [0,108,0], axe: [1,0,0], a: () => 1.25*nu(), d: () => [-6*nu(), -44*nu(), 20*nu()] }, () => v.mobile({ pivot: [0,106,-5], axe: [1,0,.3], a: () => -.14 }, () => v.couleur(SILH, () => { v.tour(0,104.6,0,[[6.6,0],[13.6,.3],[13.8,1.3],[7,2.2],[6.5,8.6],[5.2,11.6],[2,12.4],[0,12]],22,false); v.face([[6.4,107,-1],[10.6,115,-5],[12.6,125,-11],[8.4,117,-8]], false); }))); }); }); });
 }

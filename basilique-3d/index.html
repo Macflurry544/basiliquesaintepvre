@@ -21,7 +21,7 @@
   <meta name="twitter:card" content="summary_large_image">
   <link rel="preload" href="/assets/fonts/cabinet-grotesk/CabinetGrotesk-Variable.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="/assets/css/polices.css?v=1">
-  <link rel="stylesheet" href="/assets/css/nav.css?v=15">
+  <link rel="stylesheet" href="/assets/css/nav.css?v=18">
   <link rel="preload" href="/assets/3d/basilique.ply" as="fetch" crossorigin>
   <style>
   :root { --b: #4a1518; --n: #213448; --p: #fbf9f5; --g: 'Cabinet Grotesk', 'Helvetica Neue', Arial, sans-serif; --s: 'Cabinet Grotesk', 'Helvetica Neue', Arial, sans-serif; }
@@ -124,12 +124,12 @@
 </head>
 <body data-glossaire="non">
 <header class="tete">
-  <div class="ap g orn" style="--src:url(/assets/ornements/clocher.svg)" aria-hidden="true"></div>
+  <div class="ap g orn" style="--src:url(/assets/ornements/clocher.webp?v=1)" aria-hidden="true"></div>
   <h1>Saint-Epvre<br>en 3D</h1>
   <p>Un avion a survolé Nancy à l’hiver 2023-2024. Son laser a touché la basilique des dizaines de milliers de fois. Chaque impact est un point blanc. Faites défiler : vous pilotez le drone.</p>
   <div class="fleche" aria-hidden="true"></div>
   <span class="indic">Défiler pour décoller</span>
-  <div class="ap d orn" style="--src:url(/assets/ornements/clocher.svg)" aria-hidden="true"></div>
+  <div class="ap d orn" style="--src:url(/assets/ornements/clocher.webp?v=1)" aria-hidden="true"></div>
 </header>
 
 <div class="balade" id="balade">
@@ -170,7 +170,7 @@
   <span>Nancy</span>
 </footer>
 
-<script src="/assets/js/nav.js?v=44"></script>
+<script src="/assets/js/nav.js?v=45"></script>
 <script>
 /* Anecdotes repliées sur mobile */
 document.addEventListener('click', function (e) { var b = e.target.closest('.lire-btn'); if (!b) return; var c = b.closest('.chap'); var on = c.classList.toggle('ouvert'); b.setAttribute('aria-expanded', on); b.firstChild.textContent = on ? 'Réduire ' : 'Lire '; });

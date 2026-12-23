@@ -16,11 +16,13 @@ const GL = (() => {
       if(all(greaterThan(q,vec3(.001)))&&all(lessThan(q,vec3(.999)))){s=0.;vec2 e=1./vec2(textureSize(S,0));for(int i=-1;i<=1;i++)for(int j=-1;j<=1;j++)s+=texture(S,vec3(q.xy+vec2(i,j)*e*.8,q.z-.0006));s=smoothstep(.3,.7,s/9.);}
       float f=dot(n,L),w=fwidth(f)+.001;s*=smoothstep(-w,w,f-.03);
       vec3 b=vc.a>.5?feu:vec3(1.,.988,.97)*mix(.74,1.,smoothstep(.2,.9,gris)),t=vc.a>.5?b:b*mix(OMB,LUM,s)*(1.-.05*abs(n.x));
-      if(vc.a<.5){float m=0.;for(int i=0;i<nl;i++){vec3 v=lampes[i].xyz-vp;float d=length(v),q=max(0.,1.-d/lampes[i].w);m+=q*q*(.45+.55*max(0.,dot(n,v/d)));}m=1.-exp(-1.7*m);t=mix(t,b*teinte,m);}
+      if(vc.a<.5){float m=0.;for(int i=0;i<nl;i++){vec3 v=lampes[i].xyz-vp;float d=length(v),q=max(0.,1.-d/lampes[i].w);m+=q*q*(.45+.55*max(0.,dot(n,v/d)));}m=1.-exp(-1.7*m);t=mix(t,b*teinte,m);
+        if(gris<0.){float r=pow(1.-abs(dot(n,normalize(oeil-vp))),2.2);t=mix(vec3(.17,.115,.12)*mix(.8,1.,s),vec3(1.,.70,.42),clamp(r*(.22+.75*m),0.,1.));}}   // silhouettes (teinte négative) : sombres, à contre-jour, un liseré du côté des lampes
+      
       vec2 e=gl_FragCoord.xy/taille;if(vc.a<.5)t=mix(t,vec3(.93,.92,.90),.10*smoothstep(.55,1.5,e.x+e.y*.8));t+=(g1(floor(gl_FragCoord.xy/1.5))-.5)*.045;o=vec4(mix(ENC,t,k)*a,a);}`);
   const ombre = prog(VS, `in vec3 vp,vn;in vec4 vc;in vec2 vu;out vec4 o;void main(){o=vec4(1.);}`);
   const trait = prog(`layout(location=0) in vec3 p;layout(location=1) in vec3 n;layout(location=2) in vec3 m;uniform mat4 P,M;uniform float pousse,horizon;uniform vec3 oeil;out float d,va;
-    void main(){vec4 w=M*vec4(p,1.);if(w.y>1.5){float k=clamp(pousse*1.15-clamp((w.x+w.z)/1000.,0.,1.)*.15,0.,1.);k=k*k*k*(k*(k*6.-15.)+10.);w.y=w.y*k-(1.-k)*3.;}va=1.;if(horizon>=0.){float r=clamp(horizon*1.9-length(w.xz-250.)/900.*.9,0.,1.);r=r*r*(3.-2.*r);va=r;if(w.y>.9)w.y=w.y*r-(1.-r)*5.;}vec3 v=oeil-w.xyz;d=length(v);if(dot(n,n)>0.&&dot(mat3(M)*n,v)*dot(mat3(M)*m,v)>0.){gl_Position=vec4(2.,2.,2.,1.);return;}gl_Position=P*w;gl_Position.z-=.0007;}`,
+    void main(){vec4 w=M*vec4(p,1.);if(w.y>1.5){float k=clamp(pousse*1.15-clamp((w.x+w.z)/1000.,0.,1.)*.15,0.,1.);k=k*k*k*(k*(k*6.-15.)+10.);w.y=w.y*k-(1.-k)*3.;}va=1.;if(horizon>=0.){float r=clamp(horizon*1.9-length(w.xz-250.)/900.*.9,0.,1.);r=r*r*(3.-2.*r);va=r;if(w.y>.9)w.y=w.y*r-(1.-r)*5.;}vec3 v=oeil-w.xyz;d=length(v);if(dot(n,n)>0.&&dot(mat3(M)*n,oeil)*dot(mat3(M)*m,oeil)>0.){gl_Position=vec4(2.,2.,2.,1.);return;}gl_Position=P*w;gl_Position.z-=.0007;}`,
     MASQUE + `in float d;uniform vec3 ENC;out vec4 o;void main(){o=vec4(ENC*.86,.86)*voile()+d*0.;}`);
   const T = matchMedia('(pointer:coarse)').matches ? 2048 : 4096, carte = gl.createTexture(); gl.bindTexture(gl.TEXTURE_2D, carte); gl.texStorage2D(gl.TEXTURE_2D, 1, gl.DEPTH_COMPONENT24, T, T);
   for (const [k, v] of [[gl.TEXTURE_MIN_FILTER, gl.LINEAR], [gl.TEXTURE_MAG_FILTER, gl.LINEAR], [gl.TEXTURE_WRAP_S, gl.CLAMP_TO_EDGE], [gl.TEXTURE_WRAP_T, gl.CLAMP_TO_EDGE], [gl.TEXTURE_COMPARE_MODE, gl.COMPARE_REF_TO_TEXTURE], [gl.TEXTURE_COMPARE_FUNC, gl.LEQUAL]]) gl.texParameteri(gl.TEXTURE_2D, k, v);

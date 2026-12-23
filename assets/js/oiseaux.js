@@ -1,9 +1,9 @@
-// Les oiseaux : parfois, quand le défilement s'arrête, un vol traverse la page (repris du portfolio). Chargé par nav.js.
+// Les oiseaux : rarement, quand le défilement s'arrête, un vol traverse la page (repris du portfolio). Chargé par nav.js.
 // Pas de vol sur les pages consacrées aux morts de la guerre, ni avec les animations réduites ou l'économie de données.
 if (!/1914/.test(location.pathname) && !(navigator.connection && navigator.connection.saveData)) {
-  const calme = matchMedia('(prefers-reduced-motion: reduce)'), REPOS = 700, PAUSE = 25000, CHANCE = .55;
-  let toile, c, vol = null, minuterie, dernier = 0, premier = true;
-  try { dernier = Number(sessionStorage.getItem('oiseaux')) || 0; premier = !dernier; } catch (e) {}   // la pause vaut d'une page à l'autre
+  const calme = matchMedia('(prefers-reduced-motion: reduce)'), REPOS = 700, PAUSE = 15*60000, CHANCE = .08;   // rare : un arrêt de défilement sur douze environ, et un quart d'heure au moins entre deux vols
+  let toile, c, vol = null, minuterie, dernier = 0;
+  try { dernier = Number(localStorage.getItem('oiseaux')) || 0; } catch (e) {}   // la pause vaut d'une page à l'autre
   const h = (a, b) => a + Math.random() * (b - a);
 
   function envol() {
@@ -14,7 +14,7 @@ if (!/1914/.test(location.pathname) && !(navigator.connection && navigator.conne
     // une formation en V un peu défaite : le meneur devant, les autres en retrait sur deux branches
     const oiseaux = Array.from({ length: n }, (_, i) => { const r = Math.ceil(i / 2), k = i % 2 ? 1 : -1; return { x: -r * 38 * t + h(-9, 9), y: k * r * 21 * t + h(-8, 8), e: h(8.5, 13) * t, f: h(7.5, 9.5), p: h(0, 6.3), o: h(.4, .8) }; });
     vol = { sens, y, H, L, oiseaux, pente: h(-.16, -.04), courbe: h(18, 46), v: h(150, 200) * (L < 700 ? .8 : 1.1), fond: Math.ceil(n / 2) * 38 * t + 40, debut: performance.now(), haut: scrollY };
-    dernier = Date.now(); try { sessionStorage.setItem('oiseaux', dernier); } catch (e) {} requestAnimationFrame(vole);
+    dernier = Date.now(); try { localStorage.setItem('oiseaux', dernier); } catch (e) {} requestAnimationFrame(vole);
   }
 
   function vole(now) {
@@ -41,6 +41,6 @@ if (!/1914/.test(location.pathname) && !(navigator.connection && navigator.conne
 
   addEventListener('scroll', () => {
     clearTimeout(minuterie);
-    minuterie = setTimeout(() => { if (Date.now() - dernier < PAUSE || !(premier || Math.random() < CHANCE)) return; premier = false; envol(); }, REPOS);
+    minuterie = setTimeout(() => { if (Date.now() - dernier < PAUSE || Math.random() >= CHANCE) return; envol(); }, REPOS);
   }, { passive: true });
 }

@@ -2,16 +2,45 @@
   "version": "0.0.1",
   "configurations": [
     {
+      "name": "Saint Epvre",
+      "runtimeExecutable": "/opt/homebrew/bin/python3.11",
+      "runtimeArgs": [
+        "-m",
+        "http.server",
+        "8010",
+        "--directory",
+        "/Users/augustinfleury/Desktop/basiliquesaintepvretemoraire"
+      ],
+      "port": 8010
+    },
+    {
       "name": "Python HTTP Server",
       "runtimeExecutable": "/opt/homebrew/bin/python3.11",
-      "runtimeArgs": ["-m", "http.server", "8000", "--directory", "/Users/augustinfleury/Desktop/basiliquesaintepvre"],
+      "runtimeArgs": [
+        "-m",
+        "http.server",
+        "8000",
+        "--directory",
+        "/Users/augustinfleury/Desktop/basiliquesaintepvre"
+      ],
       "port": 8000
     },
     {
       "name": "npx serve",
       "runtimeExecutable": "/usr/local/bin/npx",
-      "runtimeArgs": ["serve", "-l", "3000", "/Users/augustinfleury/Desktop/basiliquesaintepvre"],
+      "runtimeArgs": [
+        "serve",
+        "-l",
+        "3000",
+        "/Users/augustinfleury/Desktop/basiliquesaintepvre"
+      ],
       "port": 3000
+    },
+    {
+      "name": "Tutti",
+      "runtimeExecutable": "/Users/augustinfleury/.nvm/versions/node/v24.15.0/bin/npm",
+      "runtimeArgs": ["--prefix", "/Users/augustinfleury/Desktop/tutti", "run", "dev", "--", "--port", "4321"],
+      "port": 4321
     }
   ]
 }

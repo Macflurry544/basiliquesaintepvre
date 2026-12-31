@@ -20,7 +20,7 @@ Informations pratiques : tous les horaires de messes et d’ouverture se trouven
 - [Les cloches](https://basiliquesaintepvre.com/les-cloches/)
 - [Inscriptions](https://basiliquesaintepvre.com/inscriptions/)
 - [Sauvegarde et restauration](https://basiliquesaintepvre.com/sauvegarde-et-restauration/)
-- [Basilique en 3D](https://basiliquesaintepvre.com/basilique-3d/)
+- [Basilique en 3D](https://basiliquesaintepvre.com/basilique-3d/): maquette de la basilique, dehors, dedans et en coupe
 
 ## Personnes et récits
 

@@ -1,0 +1,117 @@
+/* Chaire, stalles, autels latéraux et tambour : mobilier de chêne, d'après les planches de 1890, les vues à 360° et les photographies */
+import { porteNef } from './portes.js';
+import { M, PI, cos, sin, hypot, pose, arc, ogive, rect, rond, lobes, lancette, boudin, crochets, fleuron, pinacle, balustrade, feuille, chapeau } from './outils.js';
+import { redents, gablet, frise, clocheton } from './autel.js';
+import { pose3 } from './sculptures.js';
+const OR = 23, CHENE = 26;
+/* rinceau : tige ondulante et volutes alternées, dans le plan xy, de y = 0 à h */
+export function rinceau(g, w, h, z, r = .012, n = Math.max(2, Math.round(h/w*1.15)), retrait = 0) {
+  const p = h/n, t = []; for (let i = 0; i <= n*5; i++) { const u = i/5, k = 1-retrait*u/n; t.push([-w*.13*k*sin(u*PI), u*p, z]); } g.fil(t, r, 4);
+  for (let i = 0; i < n; i++) { const s = i%2 ? -1 : 1, k = 1-retrait*(i+.5)/n, R = Math.min(w*.30*k, p*.50), cx = s*(R-w*.11*k), cy = (i+.52)*p, v = [], N = 17; for (let j = 0; j <= N; j++) { const q = j/N, a = PI-q*3.3*PI, e = R*(1-.78*q); v.push([cx+s*cos(a)*e, cy+sin(a)*e, z]); } g.fil(v, r*.8, 4);
+    const f = v[N], F = R*.13; g.boule(f[0], f[1], z, F*.7, 5); for (let j = 0; j < 5; j++) g.boule(f[0]+cos(j*1.257)*F*1.25, f[1]+sin(j*1.257)*F*1.25, z, F*.55, 4); for (const j of [2, 4, 6, 9]) { const d = [v[j][0]-cx, v[j][1]-cy], l = hypot(...d); feuille(g, v[j], [0, 0, .5], [d[0]/l+(v[j+1][0]-v[j][0])*6, d[1]/l+(v[j+1][1]-v[j][1])*6, 0].map((x, _, q) => x/hypot(...q)), R*.30, .8); }
+    feuille(g, [-s*w*.13*k, cy, z], [0, 0, .5], [-s*.8, .6, 0], R*.34, .8); }
+}
+const abs2 = u => Math.min(1, Math.abs(u));
+/* panneau à plis de serviette */
+export const serviette = (g, x0, y0, x1, y1, z) => { const n = 5, p = (x1-x0)/n; g.boite(x0, y0, z-.02, x1, y1, z); for (let i = 0; i < n; i++) { const x = x0+(i+.5)*p; g.tige([x, y0+.05, z], [x, y1-.05, z], p*.36, 6); g.boule(x, y1-.05, z, p*.36, 5); g.boule(x, y0+.05, z, p*.36, 5); } };
+
+export function chaire(mod, g) {
+  const o = (r, k = 8) => Array.from({ length: k }, (_, i) => [cos(i*2*PI/k+PI/k)*r, sin(i*2*PI/k+PI/k)*r]), R = .98, q = R*cos(PI/8), a = R*sin(PI/8), F = (k, f) => g.dans(pose(0, 0, 0, k*PI/4), () => f(k));
+  g.en(M.BOIS, () => {
+    /* pied : pilier à huit colonnettes, chapiteau, encorbellement feuillu */
+    g.prisme(o(.62), 0, .20); g.prisme(o(.55), .20, .32, o(.46)); g.prisme(o(.33), .3, 1.75); for (let k = 0; k < 8; k++) { const t = k*PI/4+PI/8, x = cos(t)*.36, z = sin(t)*.36; g.tour([[.12,.30],[.12,.36],[.075,.44],[.075,1.72]], 9, x, 0, z); chapeau(g, x, 1.66, z, .075, .24, 5); }
+    g.prisme(o(.52), 1.9, 2.0); g.prisme(o(.50), 2.0, 2.14, o(.62)); g.prisme(o(.64), 2.14, 2.20); g.prisme(o(.62), 2.20, 2.36, o(.80)); g.prisme(o(.83), 2.36, 2.42); g.prisme(o(.80), 2.42, 2.56, o(R)); g.prisme(o(R+.05), 2.56, 2.66); g.prisme(o(R+.05), 2.66, 2.72, o(R));
+    for (let k = 0; k < 8; k++) F(k, () => { for (const [r, y, n, h] of [[.60, 2.10, 4, .10], [.78, 2.31, 5, .11], [.96, 2.50, 6, .11]]) { const b = r*sin(PI/8), z = r*cos(PI/8); for (let i = 0; i < n; i++) feuille(g, [-b+(i+.5)*2*b/n, y, z], [0, -.35, .9], [0, .8, .3], h*.8); } g.dans(pose(0, 0, 0, PI/8), () => { g.tour([[0,-.16],[.05,-.10],[.09,.02],[.10,.08]], 7, 0, 2.60, R+.02); fleuron(g, 0, 2.46, R+.03, -.20); }); });
+    /* cuve : un évangéliste par niche, colonnettes dorées aux angles */
+    for (let k = 0; k < 8; k++) { if (k === 6) continue; F(k, () => { const porte = k === 7, devant = !porte && k !== 5; if (porte) return;
+      g.decoupe(rect(-a, 2.70, a, 3.86), [ogive(0, 2.78, 3.34, a*1.42, a*1.16, 7)], q-.10, q); g.moulure(ogive(0, 2.78, 3.34, a*1.42, a*1.16, 7).slice(1, -1), boudin(.02, q, .022, 5)); g.boite(-a, 2.70, q-.30, a, 3.86, q-.24); g.boite(-a, 2.68, q-.26, a, 2.78, q+.05);
+      for (const s of [-1, 1]) { const x = s*a*.99; g.tour([[.075,0],[.075,.05],[.045,.10],[.045,.52]], 8, x, 2.78, q+.01); chapeau(g, x, 3.28, q+.01, .045, .14, 5); g.en(OR, () => { for (let i = 0; i < 6; i++) g.tige([x-.045, 2.90+i*.062, q+.03], [x+.045, 2.935+i*.062, q+.03], .007, 3); }); }
+      g.en(OR, () => { for (const s of [-1, 1]) for (const [x, y] of [[a*.72, 3.70], [a*.80, 3.60], [a*.54, 3.77]]) feuille(g, [s*x, y, q+.005], [0, 0, 1], [-s*.6, .7, 0], .035); g.moulure(ogive(0, 2.80, 3.34, a*1.30, a*1.06, 7).slice(1, -1), boudin(0, q+.005, .007, 4)); });
+      if (devant) { pose3(mod, 'int', g, ['evangeliste', 'evjeune', 'andre', 'jacques', 'pierre'][k%5], .82, 0, 2.80, q-.07, 0, .008); /* socle, clous dorés du fond */ g.prisme(o(.15, 6).map(([x, z]) => [x, z+q-.09]), 2.76, 2.81); g.en(OR, () => { for (let i = 0; i < 5; i++) for (let j = 0; j < 9; j++) g.boule((i-2)*a*.27+(j%2 ? a*.13 : 0), 2.92+j*.085, q-.235, .008, 4); }); }
+      else g.en(OR, () => g.dans(pose(0, 2.84, 0), () => rinceau(g, a*1.1, .72, q-.23, .009)));
+      g.boite(-a-.04, 3.84, q-.12, a+.04, 3.90, q+.03); g.boite(-a-.07, 3.96, q-.16, a+.07, 4.02, q+.09); for (let i = 0; i < 6; i++) feuille(g, [-a+(i+.5)*a/3, 3.90, q+.03], [0, .2, 1], [i%2 ? .5 : -.5, .6, 0], .05); }); }
+    /* dossier : pilier à lancettes dorées qui porte l'abat-voix */
+    g.boite(-1.02, 2.4, -.42, -.84, 5.45, .42); for (const s of [-1, 1]) { g.boite(-1.06, 2.4, s*.42-.05, -.78, 5.40, s*.42+.05); g.tige([-.78, 2.5, s*.40], [-.78, 5.0, s*.40], .045, 7); chapeau(g, -.78, 4.98, s*.40, .045, .18, 5); for (let i = 0; i < 9; i++) g.boule(-.76, 2.6+i*.17, s*.46, .022, 4); }
+    g.dans(pose(-.84, 0, 0, PI/2), () => { g.decoupe(rect(-.36, 4.05, .36, 5.35), [-.18, 0, .18].map(x => lancette(x, 4.12, 4.92, .072)).concat([-.18, 0, .18].map(x => lobes(x, 5.17, 4, .035, .034, PI/2, 3))), 0, .05); g.en(OR, () => { for (const x of [-.18, 0, .18]) for (let i = 0; i < 7; i++) g.moulure(rond(x, 4.20+i*.115, .042, 8), boudin(0, .012, .006, 3), 0, true); }); });
+  });
+  /* abat-voix : corniche feuillue, dessous peint de rinceaux entre huit nervures, angelots aux angles */
+  const RA = 1.42, QA = RA*cos(PI/8), AA = RA*sin(PI/8), YA = 5.72; g.en(M.BOIS, () => { g.prisme(o(RA), YA, YA+.05); g.prisme(o(RA+.06), YA+.12, YA+.20); g.prisme(o(RA), YA+.05, YA+.12); g.prisme(o(RA+.02), YA+.20, YA+.42, o(.74)); g.prisme(o(.40), YA-.52, YA, o(RA-.06));
+    for (let k = 0; k < 8; k++) F(k, () => { for (let i = 0; i < 11; i++) feuille(g, [-AA+(i+.5)*2*AA/11, YA+.08, QA+.01], [0, .1, 1], [i%2 ? .6 : -.6, .7, 0], .05); for (let i = 0; i < 13; i++) g.boule(-AA+(i+.5)*2*AA/13, YA+.225, QA+.02, .026, 4);
+      /* tour ajourée, premier étage */ const b = .72*sin(PI/8), z = .72*cos(PI/8); g.decoupe(rect(-b, YA+.36, b, YA+.92), [lobes(0, YA+.64, 4, .075, .075)], z-.05, z); g.boite(-b-.03, YA+.90, z-.10, b+.03, YA+.98, z+.05); for (let i = 0; i < 4; i++) fleuron(g, -b+(i+.5)*b/2, YA+.96, z, .12);
+      const c = .46*sin(PI/8), d = .46*cos(PI/8); g.decoupe(rect(-c, YA+.95, c, YA+2.55), [lancette(0, YA+1.05, YA+2.05, c*.50)], d-.05, d); g.decoupe([[-c*1.05, YA+2.20], ...arc(0, YA+2.20, c*1.5, c*1.3, 5), [c*1.05, YA+2.20], [0, YA+2.98]], [], d, d+.06); crochets(g, [-c, YA+2.25, d+.03], [0, YA+2.98, d+.03], 4, .035, -.03); crochets(g, [c, YA+2.25, d+.03], [0, YA+2.98, d+.03], 4, .035, .03); fleuron(g, 0, YA+2.95, d+.03, .18);
+      g.dans(pose(0, 0, 0, PI/8), () => { /* arcs-boutants et pinacles */ g.dans(pose(0, YA+.90, .66), () => pinacle(g, .085, 1.15, .85, 4)); g.fil([[0, YA+1.45, .64], [0, YA+1.78, .60], [0, YA+2.02, .50]], .028, 4); g.dans(pose(0, YA+2.4, .47), () => pinacle(g, .06, .35, .60, 3)); if (k%2) return; g.tour([[.03,0],[.03,.18],[.07,.26],[.07,.30]], 6, 0, YA+.28, 1.12); });
+      /* étage haut et flèche */ const e = .26*sin(PI/8), f = .26*cos(PI/8); g.decoupe(rect(-e, YA+2.5, e, YA+3.75), [lancette(0, YA+2.75, YA+3.35, e*.5)], f-.03, f); g.decoupe([[-e*1.1, YA+3.50], [e*1.1, YA+3.50], [0, YA+4.0]], [], f, f+.04); g.dans(pose(0, 0, 0, PI/8), () => { g.dans(pose(0, YA+3.55, .27), () => pinacle(g, .045, .20, .42, 3)); for (let i = 0; i < 9; i++) { const u = (i+.5)/9.6; feuille(g, [0, YA+3.75+u*1.55, .24*(1-u)+.012], [0, .3, 1], [0, 1, .2], .07*(1-.45*u)); } }); });
+    g.prisme(o(.40), YA+.9, YA+2.6); g.prisme(o(.19), YA+2.5, YA+3.8); g.prisme(o(.24), YA+3.72, YA+5.32, o(.02)); fleuron(g, 0, YA+5.25, 0, .42); });
+  g.en(OR, () => { for (let k = 0; k < 8; k++) { g.dans(pose(0, 0, 0, k*PI/4+PI/8), () => g.tige([0, YA-.53, .41], [0, YA-.01, RA-.05], .014, 4)); const L = hypot(.98*cos(PI/8), .52), th = Math.atan2(.52, .98*cos(PI/8)); const m = pose(0, 0, 0, k*PI/4).multiply(pose(0, YA-.52-.006, .40*cos(PI/8))); m.multiply(new m.constructor().makeRotationX(PI/2-th)); g.dans(m, () => rinceau(g, .52, L*.92, -.004, .011, 3, -.75)); } });
+  /* du dossier à l'abat-voix : deux voussures peintes et leurs nervures */ { const L = 8, V = (t, s) => { const e = t*PI/2; return [-.78+1.02*(1-cos(e)), 4.98+.66*sin(e), s*(.40+.62*(1-cos(e)))]; }; g.en(M.BOIS, () => { for (let i = 0; i < L; i++) g.quad(V(i/L,-1), V(i/L,1), V((i+1)/L,1), V((i+1)/L,-1)); }); g.en(OR, () => { for (const s of [-1, -.33, .33, 1]) g.fil(Array.from({ length: L+1 }, (_, i) => { const p = V(i/L, s); return [p[0]+.015, p[1]-.02, p[2]]; }), .013, 4); for (let i = 1; i < L; i++) for (const s of [-.66, 0, .66]) { const p = V(i/L, s), w = []; for (let j = 0; j <= 7; j++) { const e = j*.75+i, r = .062*(1-j*.09); w.push([p[0]+.02, p[1]-.02+cos(e)*r, p[2]+sin(e)*r]); } g.fil(w, .006, 3); } }); }
+  for (let k = 0; k < 8; k += 2) g.dans(pose(0, 0, 0, k*PI/4+PI/8), () => pose3(mod, 'int', g, 'trompette', .52, 0, YA+.57, 1.12, 0, .034, CHENE));
+  /* escalier (vue à 360° de la nef) : il quitte la cuve vers le bas-côté, quatorze degrés, limons pleins, arcades à deux lancettes et quatre-feuilles
+     sous un arc surbaissé, colonnettes de soutien ; le bas est coffré de panneaux jusqu'au sol et finit entre deux poteaux */
+  const N = 14, LG = .45, axe = [[-.52,.52],[-1.02,.98],[-1.66,1.22],[-2.40,1.30],[-3.16,1.34],[-3.90,1.50]], CR = (t) => { const n = axe.length-1, u = Math.min(n-1e-6, Math.max(0, t*n)), k = Math.floor(u), f = u-k, q = i => axe[Math.max(0, Math.min(n, i))], [a, b, c, d] = [q(k-1), q(k), q(k+1), q(k+2)]; return [0, 1].map(m => .5*(2*b[m]+(c[m]-a[m])*f+(2*a[m]-5*b[m]+4*c[m]-d[m])*f*f+(3*b[m]-a[m]-3*c[m]+d[m])*f*f*f)); };
+  const bord = (t, s, d = 0) => { const [x, z] = CR(t), [x1, z1] = CR(Math.min(1, t+.004)), [x0, z0] = CR(Math.max(0, t-.004)), l = hypot(x1-x0, z1-z0), e = s*(LG+d); return [x+(z1-z0)/l*-e, z-(x1-x0)/l*-e]; }, YS = t => 2.66-2.66*t;
+  g.en(M.BOIS, () => {
+    for (let i = 0; i < N; i++) { const t0 = i/N, t1 = (i+1)/N, y = 2.66*(1-(i+.0)/N)-2.66/N*0, h = 2.66/N, [a, b, c, d] = [bord(t0,-1), bord(t0,1), bord(t1,1), bord(t1,-1)], V = ([x, z], q) => [x, q, z]; if (i === N-1) { g.quad(V(a,y-h), V(b,y-h), V(b,y), V(a,y)); }
+      const Y1 = y-h; g.quad(V(a,Y1), V(b,Y1), V(c,Y1), V(d,Y1)); g.quad(V(a,Y1), V(b,Y1), V(b,y), V(a,y)); g.tige(V(a,Y1+h-.012).map((q, k) => q), V(b,Y1+h-.012), .016, 5); if (Y1 > .75) { const u = q => Math.max(0, q-.22); g.quad(V(a,u(y)), V(b,u(y)), V(c,u(Y1)), V(d,u(Y1))); } }
+    /* une travée de garde-corps par deux degrés, montée sur un repère incliné : les arcs suivent la rampe comme sur l'original */
+    const T = 7; for (const s of [-1, 1]) for (let k = 0; k < T; k++) { const t0 = k/T, t1 = (k+1)/T, p = bord(t0, s, .03), q = bord(t1, s, .03), w = hypot(q[0]-p[0], q[1]-p[1]), y0 = YS(t0), y1 = YS(t1), dx = (q[0]-p[0])/w, dz = (q[1]-p[1])/w, B = pose(0, 0, 0); B.set(dx, 0, -dz*s*0-dz, p[0], (y1-y0)/w, 1, 0, y0, dz, 0, dx, p[1], 0, 0, 0, 1);
+      g.dans(B, () => { const b = .06, l = w/2-.075, c = w/2; /* limon mouluré */ g.boite(0, -.30, -.035, w, .10, .035); for (const [y, r] of [[-.29,.034],[.09,.030],[1.02,.034]]) g.tige([0,y,0],[w,y,0],r,6); g.moulure(rect(.10, -.21, w-.10, .02), boudin(0, .036, .010, 4), 0, true); g.moulure(rect(.10, -.21, w-.10, .02), boudin(0, -.036, .010, 4), 0, true);
+        /* arcade à jour : deux lancettes, un quatre-feuilles */ g.decoupe(rect(0, .10, w, 1.02), [lancette(c-l*.47, .15, .60, l*.36), lancette(c+l*.47, .15, .60, l*.36), lobes(c, .79, 4, .052, .050, PI/2, 5)], -.028, .028); for (const f of [-1, 1]) { g.moulure([[c-l,.14],...arc(c, .62, 2*l, .32, 8),[c+l,.14]], boudin(0, f*.030, .015, 4)); g.moulure(rond(c, .79, .105, 16), boudin(0, f*.030, .010, 4), 0, true); g.tige([c,.15,f*.030],[c,.58,f*.030],.013,5); chapeau(g, c, .56, f*.030, .012, .05, 4); }
+        /* main courante */ g.boite(0, 1.04, -.055, w, 1.075, .055); g.tige([0,1.095,0],[w,1.095,0],.048,8); for (let i = 0; i < 6; i++) g.en(OR, () => g.boule((i+.5)*w/6, 1.00, s*.040, .010, 4)); }); }
+    /* poteaux aux joints, culots pendants */ for (const s of [-1, 1]) for (let k = 0; k <= T; k++) { const t = k/T, [x, z] = bord(t, s, .03), y = YS(t), fin = k === T; if (fin) { g.prisme([[x-.10,z-.10],[x+.10,z-.10],[x+.10,z+.10],[x-.10,z+.10]], 0, .16); g.prisme([[x-.075,z-.075],[x+.075,z-.075],[x+.075,z+.075],[x-.075,z+.075]], .16, 1.24); for (const [y0, y1, e] of [[.16,.21,.09],[.52,.57,.088],[1.18,1.24,.10]]) g.boite(x-e, y0, z-e, x+e, y1, z+e); g.dans(pose(x, 1.22, z), () => pinacle(g, .15, .08, .46, 3)); continue; }
+      g.tour([[0,-.52],[.035,-.47],[.022,-.42],[.055,-.36],[.055,-.30],[.044,-.28],[.044,.95],[.058,.98],[.058,1.08],[.046,1.12],[.050,1.15],[0,1.19]], 8, x, y, z); }
+    /* deux paires de colonnettes sous la volée */ for (const t of [.17, .40]) for (const s of [-1, 1]) { const [x, z] = bord(t, s, -.06), y = YS(t)-.34; g.tour([[.11,0],[.11,.10],[.075,.16],[.075,.22],[.052,.28],[.052,y-.24],[.066,y-.22],[.052,y-.19]], 9, x, 0, z); chapeau(g, x, y-.16, z, .052, .18, 5); g.boite(x-.10, y-.02, z-.10, x+.10, y+.05, z+.10); }
+    /* coffre du bas : trois panneaux qui s'abaissent avec la volée */ for (const s of [-1, 1]) for (let k = 4; k < T; k++) { const p = bord(k/T, s, .02), q = bord((k+1)/T, s, .02), y0 = YS(k/T)-.24, y1 = Math.max(.06, YS((k+1)/T)-.24); g.quad([p[0],0,p[1]], [q[0],0,q[1]], [q[0],y1,q[1]], [p[0],y0,p[1]]); g.tige([p[0],.05,p[1]], [q[0],.05,q[1]], .035, 5); const w = hypot(q[0]-p[0], q[1]-p[1]); if (y1 > .3) g.dans(pose((p[0]+q[0])/2, 0, (p[1]+q[1])/2, -Math.atan2(q[1]-p[1], q[0]-p[0])), () => { for (const f of [-1, 1]) g.moulure([[-w*.38,.14],[w*.38,.14],[w*.38,y1-.10],[-w*.38,y0-.14]], boudin(0, f*.012, .013, 4), 0, true); }); }
+    { const a = bord(4/T, -1), b = bord(4/T, 1), y = YS(4/T)-.24; g.quad([a[0],0,a[1]], [b[0],0,b[1]], [b[0],y,b[1]], [a[0],y,a[1]]); }
+  });
+}
+
+/* ---- stalles : une travée large de 1, haute de 6 ; +z vers le chœur ---- */
+const dorsal = ouvert => g => g.en(M.BOIS, () => {
+  const h = .5, y0 = ouvert ? 2.62 : 1.62; if (!ouvert) { g.boite(-h, 0, -.40, h, 1.52, -.30); for (const x of [-.25, .25]) serviette(g, x-.19, .30, x+.19, 1.40, -.40-.012); g.dans(pose(0, 0, -.70, PI), () => { for (const x of [-.25, .25]) serviette(g, x-.19, .30, x+.19, 1.40, -.28); }); }
+  if (!ouvert) g.boite(-h, 1.50, -.46, h, 1.62, -.20); g.boite(-h, 3.62, -.46, h, 3.70, -.18); frise(g, -h, h, 3.78, .10, -.18); g.boite(-h, 3.86, -.48, h, 3.94, -.12);
+  /* claire-voie : trois lancettes, quatre-feuilles */
+  const L = []; for (const x of [-.30, 0, .30]) { L.push(lancette(x, y0+.08, 2.98, .095), lobes(x, 3.40, 4, .058, .058, PI/2, 4)); } for (const x of [-.15, .15]) L.push(lobes(x, 3.20, 4, .032, .032, PI/2, 3)); g.decoupe(rect(-h, y0, h, 3.64), L, -.36, -.28); for (const s of [-1, 1]) for (const x of [-.45, -.15, .15, .45]) { g.tige([x, y0+.06, -.32+s*.05], [x, 2.98, -.32+s*.05], .020, 6); chapeau(g, x, 2.95, -.32+s*.05, .020, .08, 4); }
+  /* arc trilobé, gâble, quatre-feuilles */
+  for (const [z0, z1] of [[-.34, -.24]]) { g.decoupe([[-h, 3.92], ...arc(0, 3.94, .82, .62, 8), [h, 3.92], [h, 4.12], [0, 5.50], [-h, 4.12]], [lobes(0, 4.86, 4, .085, .085), lobes(0, 5.14, 3, .03, .03)], z0, z1); redents(g, 0, 3.94, .82, .62, z0+.03, z1-.02); g.moulure(rond(0, 4.86, .175, 20), boudin(0, z1, .018, 5), 0, true); }
+  g.moulure(arc(0, 3.94, .82, .62, 8), boudin(.03, -.24, .025, 5)); g.moulure([[-h, 4.12], [0, 5.50], [h, 4.12]], [[0,-.38],[.05,-.38],[.05,-.18],[0,-.18]]); for (const s of [-1, 1]) { crochets(g, [s*h, 4.14, -.28], [0, 5.50, -.28], 7, .075, s*.09); feuille(g, [s*.31, 4.30, -.23], [0, 0, 1], [s*.5, .8, 0], .10); } fleuron(g, 0, 5.44, -.28, .56);
+  /* toit d'écailles derrière le gâble */ g.quad([-h, 3.94, -.36], [0, 5.3, -.36], [0, 5.3, -.62], [-h, 3.94, -.62]); g.quad([h, 3.94, -.36], [0, 5.3, -.36], [0, 5.3, -.62], [h, 3.94, -.62]);
+  /* siège et miséricorde */ if (!ouvert) { g.boite(-h+.05, .56, -.30, h-.05, .62, .22); g.boite(-h, 0, -.35, h, .16, .95); g.tour([[0,-.18],[.09,-.10],[.14,0]], 7, 0, .56, .02); }
+});
+const joue = (bord = false) => g => g.en(M.BOIS, () => { /* montant entre deux stalles : accoudoir, volutes feuillues en bas et en haut, ange sur colonnette */
+  g.boite(-.05, 0, -.42, .05, 3.9, -.22); g.boite(-.045, .16, -.30, .045, 1.02, .42); g.boite(-.07, 1.0, -.30, .07, 1.08, .50); g.tige([0, .16, .40], [0, 1.0, .40], .035, 6); g.boule(0, 1.13, .42, .07, 7);
+  const vol = (y, s, R, z0) => { const v = []; for (let i = 0; i <= 20; i++) { const a = PI*.5+i*.42, r = R*(1-i*.042); v.push([0, y+s*(cos(a-PI*.5)*r*.9), z0+sin(a-PI*.5)*r]); } for (let i = 0; i < 20; i++) g.tige(v[i], v[i+1], .036-.0010*i, 6); for (const i of [2, 5, 8, 11]) for (const q of [-1, 1]) { const u = [v[i][1]-y, v[i][2]-z0], l = hypot(...u) || 1; feuille(g, [q*.02, v[i][1]+u[0]/l*.02, v[i][2]+u[1]/l*.02], [q*.5, u[0]/l*.86, u[1]/l*.86], [0, -s*u[1]/l, s*u[0]/l], .085); } g.boule(0, v[20][1], v[20][2], .05, 6); };
+  if (!bord) vol(1.90, 1, .24, -.02); g.fil([[0, 2.10, -.10], [0, 2.32, -.20], [0, 2.5, -.23]], .035, 5); if (!bord) vol(3.46, 1, .17, -.02); g.boite(-.06, 3.62, -.44, .06, 3.94, -.06);
+  g.tige([0, 3.94, -.16], [0, 4.42, -.16], .040, 6); chapeau(g, 0, 4.38, -.16, .040, .15, 5); g.dans(pose(0, 3.9, -.62), () => pinacle(g, .10, .75, .65, 3)); });
+const devant = g => g.en(M.BOIS, () => { /* appui : panneau à feuillages, pupitre, banc */
+  g.boite(-.5, 0, 1.22, .5, .92, 1.30); g.quad([-.5, 1.0, 1.14], [.5, 1.0, 1.14], [.5, .93, 1.44], [-.5, .93, 1.44]); g.quad([-.5, .96, 1.14], [.5, .96, 1.14], [.5, .89, 1.44], [-.5, .89, 1.44]); g.boite(-.5, 0, 1.18, .5, .10, 1.36); g.boite(-.5, .38, 1.52, .5, .43, 1.84); g.boite(-.03, 0, 1.55, .03, .4, 1.8);
+  for (const x of [-.33, 0, .33]) { g.decoupe(rect(x-.15, .14, x+.15, .86), [ogive(x, .20, .66, .20, .14, 5)], 1.30, 1.335); g.dans(pose(x, .22, 0), () => rinceau(g, .17, .52, 1.306, .010, 4)); } });
+const bout = g => g.en(M.BOIS, () => { g.boite(-.05, 0, 1.12, .05, 1.04, 1.52); g.boite(-.07, 1.02, 1.10, .07, 1.08, 1.54); const v = Array.from({ length: 19 }, (_, i) => { const a = i*.42, r = .12*(1-i*.042); return [0, 1.16+cos(a)*r, 1.34+sin(a)*r]; }); g.fil(v, .028, 5); });
+export function stalles(mod, g, l, passage) {
+  const n = 5, p = l/n, m = (x, k = p) => g.r.clone().multiply(pose(x, 0, 0, 0, k, 1, 1));
+  for (let i = 0; i < n; i++) { const x = -l/2+(i+.5)*p, o = passage && i === 2; mod.place(o ? 'dorsal-o' : 'dorsal', 'int', m(x), dorsal(o)); if (o) pose3(mod, 'int', g, 'vierge', .72, x, 2.72, -.16, 0, .024, CHENE); else mod.place('devant', 'int', m(x), devant); }
+  for (let i = 0; i <= n; i++) { const x = -l/2+i*p; mod.place(i && i < n ? 'joue' : 'joue-b', 'int', m(x, 1), i && i < n ? joue() : joue(true)); pose3(mod, 'int', g, i%2 ? 'trompette' : 'ange', .66, x, 4.53, -.16, 0, .034, CHENE); if (i === 0 || i === n || (passage && (i === 2 || i === 3))) mod.place('bout', 'int', m(x, 1), bout); }
+  for (const s of passage ? [[-l/2, -p/2], [p/2, l/2]] : [[-l/2, l/2]]) g.en(M.BOIS, () => g.boite(s[0], 0, -.46, s[1], .24, 1.0));
+}
+
+/* ---- autels latéraux : table, prédelle, retable à niche centrale ---- */
+export function autelLateral(mod, g, w, nom, scenes = ['orant', 'epvre', 'evjeune']) {
+  const c = w*.17, S = (n, h, x, y, z, ry = 0, t = 0) => pose3(mod, 'int', g, n, h, x, y, z, ry, h > 1 ? .011 : .034, t);
+  g.en(M.DALLES, () => { g.boite(-w/2-.6, 0, -.6, w/2+.6, .14, 1.15); g.boite(-w/2-.3, .14, -.6, w/2+.3, .28, .80); });
+  g.en(M.BOIS, () => { g.boite(-w/2+.05, .28, -.42, w/2-.05, 1.10, .28); const n = 5, p = (w-.1)/n; for (let i = 0; i < n; i++) { const x = -w/2+.05+(i+.5)*p; g.decoupe(rect(x-p/2, .30, x+p/2, 1.10), [ogive(x, .40, .78, p*.72, p*.5, 6)], .28, .35); g.en(OR, () => g.dans(pose(x, .46, 0), () => rinceau(g, p*.5, .42, .285, .009, 3))); if (i) { g.tige([x-p/2, .34, .37], [x-p/2, .98, .37], .022, 6); chapeau(g, x-p/2, .95, .37, .022, .09, 4); } } });
+  g.boite(-w/2-.06, 1.10, -.46, w/2+.06, 1.19, .44); g.en(M.BLANC, () => { g.boite(-w/2-.02, 1.19, -.10, w/2+.02, 1.20, .45); g.boite(-w/2-.02, 1.02, .445, w/2+.02, 1.20, .455); for (let i = 0; i < 24; i++) g.boule(-w/2+(i+.5)*w/24, 1.02, .45, .03, 5); });
+  g.en(M.BOIS, () => { g.boite(-w/2, 1.19, -.46, w/2, 1.50, -.12); g.en(OR, () => frise(g, -w/2+.04, w/2-.04, 1.34, .09, -.115)); g.boite(-w/2-.04, 1.48, -.48, w/2+.04, 1.54, -.08);
+    /* deux panneaux à bas-relief sous un rideau d'arceaux */
+    const b = w/2-c, H = 2.62; for (const s of [-1, 1]) { const x = s*(c+b/2); g.boite(x-b/2, 1.54, -.46, x+b/2, H, -.36); g.decoupe(rect(x-b/2, 1.54, x+b/2, H), [rect(x-b/2+.09, 1.62, x+b/2-.09, H-.16)], -.30, -.16); const n = 5, p = (b-.18)/n; for (let i = 0; i < n; i++) gablet(g, { x: x-b/2+.09+(i+.5)*p, w: p*.84, ys: H-.36, h: p*.7, y0: H-.40, pointe: H-.10, l: p, z: -.20, e: .03, crocs: 2, r: .012, jour: 0, fl: .08, red: false });
+      g.en(OR, () => g.moulure(rect(x-b/2+.09, 1.62, x+b/2-.09, H-.16), boudin(0, -.155, .010, 4), 0, true)); g.boite(x-b/2, H, -.46, x+b/2, H+.06, -.12); g.decoupe(rect(x-b/2, H+.06, x+b/2, H+.24), Array.from({ length: 6 }, (_, i) => lobes(x-b/2+(i+.5)*b/6, H+.15, 4, .028, .028, PI/2, 3)), -.30, -.24); g.boite(x-b/2, H+.24, -.34, x+b/2, H+.28, -.20); S(scenes[0], .52, x-s*b*.20, 1.64, -.28, s*.9); S(scenes[1], .66, x+s*b*.04, 1.64, -.32, -s*.3); S(scenes[2], .62, x+s*b*.24, 1.64, -.30, -s*.6); }
+    /* clochetons, statuettes */
+    for (const s of [-1, 1]) for (const [x, h] of [[c, .5], [w/2, .5]]) { g.boite(s*x-.075, 1.54, -.40, s*x+.075, 1.70, -.08); S(x === c ? 'evjeune' : 'evangeliste', h, s*x, 1.72, -.20); for (const q of [-1, 1]) g.tige([s*x+q*.075, 1.7, -.10], [s*x+q*.075, 2.32, -.10], .014, 5); g.dans(pose(s*x, 2.30, -.20), () => clocheton(g, .17, .42, .95, 5)); }
+    /* niche centrale */
+    g.boite(-c, 1.54, -.48, c, 3.05, -.40); g.dans(pose(0, 0, 0), () => gablet(g, { w: c*1.62, ys: 2.95, h: c*1.4, y0: 2.80, pointe: 4.35, l: c*2.0, z: -.20, e: .10, crocs: 7, r: .05, jour: 4, fl: .42 })); g.en(OR, () => { for (let i = 0; i < 7; i++) for (let j = 0; j < 3; j++) g.moulure(lobes((j-1)*c*.46+(i%2 ? c*.23 : 0), 1.72+i*.19, 4, .030, .028, PI/2, 3), boudin(0, -.395, .006, 3), 0, true); }); g.tour([[.13,0],[.16,.05],[.10,.12],[.14,.24],[.17,.28]], 8, 0, 1.54, -.22);
+  });
+  g.en(M.BOIS, () => { for (const s of [-1, 1]) { g.boite(s*c*.9-c*.09, 1.54, -.40, s*c*.9+c*.09, 2.82, -.12); g.tige([s*c*.78, 1.56, -.10], [s*c*.78, 2.80, -.10], .022, 6); chapeau(g, s*c*.78, 2.76, -.10, .022, .10, 5); } });
+  S(nom, 1.28, 0, 1.83, -.22);
+  for (const s of [-1, 1]) { S('angeorant', .58, s*(w/2-.10), 1.20, .14, -s*.8); for (const x of [.34, .62]) { const X = s*w*x*.62; g.en(OR, () => g.tour([[.06,0],[.06,.02],[.02,.07],[.03,.16],[.018,.2],[.05,.28]], 7, X, 1.20, .12)); g.tige([X, 1.48, .12], [X, 1.84, .12], .018, 6); } }
+}
+
+/* tambour de la porte d'entrée */
+export function tambour(mod, g) { g.dans(pose(0, 0, 47.2, PI), () => porteNef(mod, g)); }

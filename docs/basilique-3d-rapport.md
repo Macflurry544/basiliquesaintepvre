@@ -1,3 +1,39 @@
+# Saint-Epvre en 3D : la maquette
+
+Date : 31 décembre 2026. Page : `/basilique-3d/`. Code : `assets/js/basilique-3d.js` (parcours, visite libre) et `assets/js/maquette/` (maquette et rendu). La maquette remplace à l’écran le nuage de points décrit plus bas.
+
+## Principe
+
+- Tout est dessiné par le code, en mètres : aucun modèle téléchargé, aucune texture. Fond bordeaux, volumes blancs et gris, traits fins calculés sur l’image.
+- `plan.js` : cotes ; `murs.js` : murs et fenêtres communs ; `dehors.js`, `ile.js` : extérieur et parvis ; `dedans.js`, `mobilier.js`, `chene.js`, `fer.js`, `chaire.js`, `autel.js`, `orgue.js`, `console.js`, `peinture.js`, `ecrits.js` : intérieur ; `hauteurs.js` : charpente, beffroi, cloches ; `sculptures.js` : lecture des sculptures ; `visite.js` : lieux, flèches au sol, plan, apparitions ; `outils.js` : tracés ; `rendu.js` : affichage.
+- Vingt étapes : dix dehors, huit dedans, une coupe, une vue du dessus. Puis visite libre dehors, dedans (à pied, sur quatre niveaux : pavé, tribune, charpente, beffroi) ou en coupe.
+- Flèches de la visite : des marques peintes dans la scène, multipliées avec le pavé. Un relevé des obstacles est tiré de la maquette au chargement (tranche vue de dessus, cases de 10 cm) : on ne traverse ni chaises ni grilles.
+- Apparitions : cinq personnages de l’histoire de l’église, rares, jamais près des autels ni des objets du culte. En local, `?apparition=fond` (ou un autre lieu) en force une.
+- Téléphones : sculptures et verrières allégées, ombres et définition réduites.
+
+## L’atelier des sculptures
+
+`docs/maquette-atelier/` : les figures sont modelées par le calcul (volumes à distance signée), puis écrites dans `assets/3d/`.
+
+- `node faire.mjs 1` : version ordinateur (`figures.bin.gz`) ; `node faire.mjs 1.75` : version téléphone (`figures-leger.bin.gz`) ; `node faire.mjs fantomes` : apparitions.
+- `node faire.mjs 1 trouillet` ne refait que cette pièce et garde les autres. La refaire aussi en 1.75, puis changer le numéro de version dans `sculptures.js`.
+
+## Sources
+
+- Monographie de 1890, texte, planches et cotes (domaine public) : [texte](https://archive.org/details/gri_33125013356007), album `gri_33125013355942`. Coupe transversale de Morey pour la charpente ; phototypie et lithographie du monument de Mgr Trouillet (statue d’Ernest Bussière, Exposition universelle de 1889) ; photographie du bourdon.
+- Vues à 360° de l’intérieur publiées sur Google Maps : accord de leur auteur, rapporté par le responsable du site le 31 décembre 2026. Modèle visuel seulement ; aucune image ni aucun maillage n’est repris dans la page.
+- Verrières : photographies de Denis Krieger, avec son accord, réduites en niveaux de gris.
+- Grand orgue : Inventaire des orgues (Association des organistes de Nancy) et Wikimedia Commons (PICT0257). Orgue de chœur : orguesfrance.com.
+- Beffroi : photographie des cloches déjà présente sur le site.
+- LiDAR HD de l’IGN : contrôle des dimensions.
+
+## Limites
+
+- Interprétés, faute d’image : profil en long de la charpente, passerelles, disposition du beffroi, diamètres de sept cloches (seul le poids du bourdon, 3 372 kg, est publié), position de la console de l’orgue de chœur, quelques statues, identification de l’autel de 1914-1918, hauteur de l’estrade de l’organiste.
+- La crypte et les sacristies ne sont pas représentées.
+
+---
+
 # Saint-Epvre en 3D : rapport de fabrication du nuage de points
 
 Date : 17 novembre 2026. Page : `/basilique-3d/`. Fichiers : `assets/3d/basilique.laz`, `assets/3d/basilique.ply`, `assets/js/basilique-3d.js`.
